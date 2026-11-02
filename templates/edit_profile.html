@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #243b65;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #263247;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd3df;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3867d6;
+        }
+
+        input[readonly] {
+            background: #eef1f6;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        .note {
+            color: #777;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .error {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            background: #ffe8e8;
+            color: #b42318;
+            font-size: 14px;
+        }
+
+        .success {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            background: #e8f5e9;
+            color: #26733a;
+            font-size: 14px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button, .cancel-button {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button {
+            background: #3867d6;
+            color: white;
+        }
+
+        button:hover {
+            background: #2853b5;
+        }
+
+        .cancel-button {
+            background: #e7eaf0;
+            color: #263247;
+        }
+
+        .cancel-button:hover {
+            background: #d9dee8;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 22px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit  Profile</h2>
+    <p class="subtitle">Update your personal information.</p>
+
+    {% if error %}
+    <div class="error">
+        {% if error == "empty" %}
+            Please fill in all required fields.
+        {% elif error == "gender" %}
+            Please select a valid gender.
+        {% elif error == "mobile" %}
+            Enter a valid mobile number.
+        {% elif error == "password" %}
+            Password must contain at least 8 characters.
+        {% elif error == "email" %}
+            Email is already registered.
+        {% else %}
+            Profile update failed. Please try again.
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if request.query_params.get("updated") == "1" %}
+    <div class="success">
+        Profile updated successfully!
+    </div>
+    {% endif %}
+
+    <form action="/profile/update" method="POST">
+
+        
+
+        <div class="form-group">
+            <label for="firstname">First Name</label>
+            <input
+                type="text"
+                id="firstname"
+                name="firstname"
+                value="{{ user.firstname }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="lastname">Last Name</label>
+            <input
+                type="text"
+                id="lastname"
+                name="lastname"
+                value="{{ user.lastname }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+                <option value="true"
+                    {% if user.gender %}selected{% endif %}>
+                    Male
+                </option>
+
+                <option value="false"
+                    {% if not user.gender %}selected{% endif %}>
+                    Female
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ user.email }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="mobile_no">Mobile Number</label>
+            <input
+                type="tel"
+                id="mobile_no"
+                name="mobile_no"
+                value="{{ user.mobile_no }}"
+                pattern="[0-9]{10,15}"
+                maxlength="15"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">New Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                placeholder="Enter new password"
+                autocomplete="new-password"
+            >
+            <div class="note">
+                Leave blank if you do not want to change your password.
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button type="submit">Save Changes</button>
+
+           
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #263248;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #19345c;
+        }
+
+        .back {
+            color: white;
+            background: #263c70;
+            padding: 11px 17px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            background: #19345c;
+        }
+
+        /* SUMMARY */
+        .summary {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .summary h2 {
+            margin: 0 0 8px;
+            color: #526b9e;
+            font-size: 30px;
+        }
+
+        .summary p {
+            margin: 0;
+        }
+
+      
+        .search {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd3df;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: #263c70;
+        }
+
+        .search-info {
+            margin: -10px 0 15px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* TABLE */
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e7eaf0;
+        }
+
+        th {
+            background: #263c70;
+            color: white;
+        }
+
+        tbody tr:hover {
+            background: #f6f8fc;
+        }
+
+        /* DELETE BUTTON */
+        .delete {
+            background: #d94343;
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete:hover {
+            background: #b92f2f;
+        }
+
+    
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: #718096;
+        }
+
+        .no-results {
+            display: none;
+            padding: 25px;
+            text-align: center;
+            color: #718096;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <h1>User Management</h1>
+
+        <a href="/admin/dashboard" class="back">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- TOTAL USERS -->
+    <div class="summary">
+
+        <h2>{{ users|length }}</h2>
+
+        <p>Total Registered Developers</p>
+
+    </div>
+
+    <!-- SEARCH -->
+    <input
+        type="text"
+        id="searchInput"
+        class="search"
+        placeholder="Search by username, name, or email..."
+        autocomplete="off"
+    >
+
+    <p class="search-info" id="searchInfo">
+        Search developers using their username, first name,
+        last name or email address.
+    </p>
+
+    <div class="table-container">
+
+        <table id="usersTable">
+
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Gender</th>
+                    <th>Email</th>
+                    <th>Mobile Number</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="usersTableBody">
+
+                {% for user in users %}
+
+                <tr class="user-row">
+
+                    <td>{{ user.username }}</td>
+
+                    <td>{{ user.firstname }}</td>
+
+                    <td>{{ user.lastname }}</td>
+
+                    <td>
+                        {% if user.gender %}
+                            Male
+                        {% else %}
+                            Female
+                        {% endif %}
+                    </td>
+
+                    <td>{{ user.email }}</td>
+
+                    <td>{{ user.mobile_no }}</td>
+
+                    <td>
+
+                        <form
+                            action="/admin/users/delete/{{ user.username }}"
+                            method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this user account?');"
+                        >
+
+                            <button type="submit" class="delete">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No registered users found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <!-- NO SEARCH RESULTS -->
+        <div class="no-results" id="noResults">
+            No matching developers found.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    const searchInput = document.getElementById("searchInput");
+    const userRows = document.querySelectorAll(".user-row");
+    const noResults = document.getElementById("noResults");
+    const searchInfo = document.getElementById("searchInfo");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue = this.value.trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        userRows.forEach(function (row) {
+
+            const username = row.cells[0].innerText.toLowerCase();
+            const firstname = row.cells[1].innerText.toLowerCase();
+            const lastname = row.cells[2].innerText.toLowerCase();
+            const email = row.cells[4].innerText.toLowerCase();
+
+            const matches =
+                username.includes(searchValue) ||
+                firstname.includes(searchValue) ||
+                lastname.includes(searchValue) ||
+                email.includes(searchValue);
+
+            if (matches) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+
+        });
+
+        if (userRows.length > 0 && visibleCount === 0) {
+            noResults.style.display = "block";
+        } else {
+            noResults.style.display = "none";
+        }
+
+        if (searchValue !== "") {
+            searchInfo.innerText =
+                visibleCount + " developer(s) found.";
+        } else {
+            searchInfo.innerText =
+                "Search developers using their username, first name, last name or email address.";
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

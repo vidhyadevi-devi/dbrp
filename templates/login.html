@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            color: #2e2540;
+            background: linear-gradient(135deg, #1b1035, #3f2d6e, #5b2a86, #1b1035);
+            background-size: 300% 300%;
+            animation: bg 14s ease infinite;
+        }
+
+        @keyframes bg {
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.97);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes shake {
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .card {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            width: min(980px, 100%);
+            min-height: 540px;
+            background: #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px #000000aa, 0 0 80px #b03fd855;
+            animation: rise .9s ease both;
+        }
+
+        .photo {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 36px;
+            color: #fff;
+            background-color: #3f2d6e;
+            background-image: url("/static/images/login-photo.jpg");
+            background-position: 50% 75%;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .photo::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #1b1035ee 5%, #3f2d6e55 55%, transparent);
+        }
+
+        .photo > * {
+            position: relative;
+        }
+
+        .photo h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .photo p {
+            color: #e8def8;
+            font-size: 14px;
+            margin-bottom: 14px;
+            max-width: 320px;
+        }
+
+        .points {
+            list-style: none;
+            display: grid;
+            gap: 7px;
+            font-size: 14px;
+        }
+
+        .points li::before {
+            content: "✓";
+            margin-right: 9px;
+            font-weight: 700;
+            color: #b8f5df;
+        }
+
+        .form {
+            padding: 46px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .back {
+            align-self: flex-start;
+            color: #7c5cbf;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 16px 0 4px;
+            background: linear-gradient(90deg, #4b3678, #b03fd8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            color: #7a6d8f;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .error {
+            background: #fde4e4;
+            color: #b42318;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            animation: shake .45s;
+        }
+
+        form {
+            display: grid;
+            gap: 16px;
+        }
+
+        label {
+            display: grid;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4b3678;
+        }
+
+        .box {
+            position: relative;
+        }
+
+        .ico {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            opacity: .75;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 44px 13px 42px;
+            border: 1.8px solid #ddd3ee;
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #fbf9ff;
+            transition: .25s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #9b4de0;
+            background: #fff;
+            box-shadow: 0 0 0 4px #9b4de022;
+        }
+
+        .eye {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: 0;
+            cursor: pointer;
+            font-size: 17px;
+            opacity: .65;
+        }
+
+        .btn {
+            margin-top: 4px;
+            padding: 14px;
+            border: 0;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #7c5cbf, #b03fd8, #7c5cbf);
+            background-size: 200% auto;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background-position: right center;
+            box-shadow: 0 16px 34px #b03fd855;
+        }
+
+        .switch {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #7a6d8f;
+            text-align: center;
+        }
+
+        .switch a {
+            color: #7c5cbf;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .switch a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 820px) {
+            .card {
+                grid-template-columns: 1fr;
+            }
+
+            .photo {
+                min-height: 220px;
+                padding: 24px;
+            }
+
+            .points {
+                display: none;
+            }
+
+            .form {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="card">
+
+        <section class="photo">
+            <h2>Welcome back!</h2>
+
+            <p>
+                Log in to see your burnout risk,
+                charts and wellness tips.
+            </p>
+
+            <ul class="points">
+                <li>Check your latest burnout risk</li>
+                <li>Track your work patterns</li>
+                <li>Request a mentor session</li>
+            </ul>
+        </section>
+
+        <section class="form">
+
+            <a href="/" class="back">← Back to Home</a>
+
+            <h1>Welcome back</h1>
+
+            <p class="sub">
+                Login to continue to your dashboard.
+            </p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST" action="/login">
+
+                <label>
+                    Username
+
+                    <span class="box">
+                        <span class="ico">👤</span>
+
+                        <input
+                            type="text"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+                    </span>
+                </label>
+
+                <label>
+                    Password
+
+                    <span class="box">
+                        <span class="ico">🔒</span>
+
+                        <input
+                            type="password"
+                            id="pw"
+                            name="password"
+                            placeholder="Your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="eye"
+                            onclick="togglePw()"
+                            aria-label="Show password"
+                            id="eyeButton"
+                        >
+                            👁️
+                        </button>
+                    </span>
+                </label>
+
+                <button class="btn" type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="switch">
+                New here?
+                <a href="/register">Create an account</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <script>
+        function togglePw() {
+            const field = document.getElementById("pw");
+            const eyeButton = document.getElementById("eyeButton");
+
+            if (field.type === "password") {
+                field.type = "text";
+                eyeButton.setAttribute("aria-label", "Hide password");
+            } else {
+                field.type = "password";
+                eyeButton.setAttribute("aria-label", "Show password");
+            }
+        }
+    </script>
+
+</body>
+</html>

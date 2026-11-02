@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Developer Burnout Risk Predictor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+    <script src="{{ url_for('static', path='/js/script.js') }}" defer></script>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- Navbar: Home, Register, Login, Contact -->
+    <header class="site-header" id="site-header">
+        <div class="container navbar">
+            <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-label="Open navigation" aria-expanded="false"
+                aria-controls="main-navigation" hidden>
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="navigation" id="main-navigation" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/register">Register</a>
+                <a href="/login">Login</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero -->
+        <section class="hero college-hero" id="home">
+            <div class="hero-orb orb-one" aria-hidden="true"></div>
+            <div class="hero-orb orb-two" aria-hidden="true"></div>
+
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        DEVELOPER HEALTH &amp; WELLNESS
+                    </div>
+
+                    <h1>
+                        Developer Burnout
+                        <span class="gradient-text">Risk Predictor</span>
+                    </h1>
+
+                    <p class="hero-tagline">Code better. Live balanced.</p>
+
+                    <p class="hero-description">
+                        Enter your work hours, screen time, sleep and breaks.
+                        Get your burnout risk as Low, Medium or High and simple
+                        steps to feel better.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="/register" class="button">
+                            Get Started <span aria-hidden="true">↗</span>
+                        </a>
+                        <a href="#features" class="secondary-link">
+                            Explore Features <span aria-hidden="true">↓</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual college-visual">
+                    <div class="visual-halo" aria-hidden="true"></div>
+
+                    <img src="{{ url_for('static', path='/images/home-photo.jpg') }}"
+                        alt="A smiling developer holding a CODE note"
+                        class="homepage-image" width="800" height="620" fetchpriority="high">
+
+                    <div class="floating-card break-card">
+                        <span class="mini-icon mint" aria-hidden="true">☕</span>
+                        <div>
+                            <strong>Take a moment for yourself.</strong>
+                            <span class="card-subtitle">Pause. Breathe. Reset.</span>
+                        </div>
+                    </div>
+
+                    <div class="floating-card risk-card">
+                        <span class="mini-icon lavender" aria-hidden="true">◎</span>
+                        <div>
+                            <strong>Risk: Low</strong>
+                            <span class="card-subtitle">Keep it up!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+      
+        <section class="stats-strip">
+            <div class="container stats-grid">
+                <div class="stat reveal"><strong data-count="3">0</strong><span>Risk levels</span></div>
+                <div class="stat reveal"><strong data-count="7">0</strong><span>Habits tracked</span></div>
+                <div class="stat reveal"><strong data-count="3">0</strong><span>User modules</span></div>
+                <div class="stat reveal"><strong data-count="100" data-suffix="%">0</strong><span>Free to use</span></div>
+            </div>
+        </section>
+
+        
+        <section class="section features-section" id="features">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="eyebrow">OUR FEATURES</span>
+                    <h2>Everything you need to <span class="gradient-text inline">stay balanced</span></h2>
+                </div>
+
+                <div class="wow-grid">
+                    <article class="wow-card reveal g1">
+                        <span class="wow-num">01</span>
+                        <span class="wow-icon" aria-hidden="true">🎯</span>
+                        <h3>Risk Prediction</h3>
+                        <p>Enter your work hours, screen time, sleep and breaks to see your burnout risk: Low, Medium or High.</p>
+                    </article>
+
+                    <article class="wow-card reveal g2">
+                        <span class="wow-num">02</span>
+                        <span class="wow-icon" aria-hidden="true">📊</span>
+                        <h3>Visual Reports</h3>
+                        <p>Beautiful graphs and charts of your work hours, screen time and task patterns.</p>
+                    </article>
+
+                    <article class="wow-card reveal g3">
+                        <span class="wow-num">03</span>
+                        <span class="wow-icon" aria-hidden="true">🌿</span>
+                        <h3>Mental Wellness</h3>
+                        <p>Relaxing games, a wellness questionnaire and clear wellness results.</p>
+                    </article>
+
+                    <article class="wow-card reveal g4">
+                        <span class="wow-num">04</span>
+                        <span class="wow-icon" aria-hidden="true">🤝</span>
+                        <h3>Mentor Support</h3>
+                        <p>Request sessions with available mentors and professional counsellors.</p>
+                    </article>
+
+                    <article class="wow-card reveal g5">
+                        <span class="wow-num">05</span>
+                        <span class="wow-icon" aria-hidden="true">💡</span>
+                        <h3>Smart Recommendations</h3>
+                        <p>Personal suggestions and motivation based on your burnout risk level.</p>
+                    </article>
+
+                    <article class="wow-card reveal g6">
+                        <span class="wow-num">06</span>
+                        <span class="wow-icon" aria-hidden="true">🔔</span>
+                        <h3>Notifications</h3>
+                        <p>Timely reminders for breaks, wellness activities and appointments.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   
+    <footer class="site-footer college-footer" id="contact">
+        <div class="container">
+            <p class="footer-project-name">Developer Burnout Risk Predictor</p>
+            <p>Understand your habits. Care for your well-being.</p>
+            <p><strong>Contact:</strong> your-email@example.com</p>
+            <small>Risk estimates are informational, not a medical diagnosis.</small>
+        </div>
+    </footer>
+</body>
+</html>

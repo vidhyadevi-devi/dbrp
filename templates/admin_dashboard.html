@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #26334a;
+}
+
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    background: #19345c;
+    padding: 30px 18px;
+}
+
+.sidebar h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 45px;
+    font-size: 23px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    color: #e2eaf5;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #31527f;
+}
+
+
+.sidebar a.logout {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+    background: #a33c4b;
+    justify-content: center;
+    color: white;
+}
+
+.sidebar a.logout:hover {
+    background: #862d3b;
+}
+
+.logout svg {
+    margin-right: 9px;
+}
+
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+}
+
+/* TOPBAR */
+.topbar {
+    background: white;
+    padding: 23px 28px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    box-shadow: 0 3px 12px #0000000a;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    color: #19345c;
+}
+
+.admin-badge {
+    background: #eaf0fb;
+    color: #31527f;
+    padding: 10px 17px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 3px 15px #26334a0c;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px #26334a18;
+}
+
+.icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    font-size: 34px;
+}
+
+.blue {
+    background: #e8f0fc;
+}
+
+.green {
+    background: #e6f5ee;
+}
+
+.orange {
+    background: #fff0df;
+}
+
+.card h3 {
+    color: #263d60;
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.card a {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #315f9b;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.card a:hover {
+    background: #19345c;
+}
+
+.mentor a {
+    background: #24845b;
+}
+
+.mentor a:hover {
+    background: #176b47;
+}
+
+.appointment a {
+    background: #c47b27;
+}
+
+.appointment a:hover {
+    background: #a56218;
+}
+
+
+@media(max-width: 750px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar a.logout {
+        position: static;
+        margin-top: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <h2>Dashboard</h2>
+
+    <a href="/admin/dashboard" class="active">
+        🏠 &nbsp; Dashboard
+    </a>
+
+    <a href="/admin/users">
+        👥 &nbsp; User Management
+    </a>
+
+    <a href="/admin/mentors">
+        🤝 &nbsp; Mentor Management
+    </a>
+
+    <a href="/admin/appointments">
+        📅 &nbsp; Appointment Management
+    </a>
+
+   
+    <a href="/admin/logout" class="logout">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="19"
+             height="19"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+
+            <polyline points="16 17 21 12 16 7"/>
+
+            <line x1="21" y1="12" x2="9" y2="12"/>
+
+        </svg>
+
+        Logout
+
+    </a>
+
+</aside>
+
+
+
+<main class="main">
+
+   
+    <header class="topbar">
+
+        <h1>Dashboard</h1>
+
+        <span class="admin-badge">
+            Administrator
+        </span>
+
+    </header>
+
+
+   
+    <section class="cards">
+
+        
+        <div class="card">
+
+            <div class="icon blue">
+                👥
+            </div>
+
+            <h3>User Management</h3>
+
+            <a href="/admin/users">
+                Manage Users →
+            </a>
+
+        </div>
+
+
+       
+        <div class="card mentor">
+
+            <div class="icon green">
+                🤝
+            </div>
+
+            <h3>Counsellor &amp; Mentor Management</h3>
+
+            <a href="/admin/mentors">
+                Manage Mentors →
+            </a>
+
+        </div>
+
+
+       
+        <div class="card appointment">
+
+            <div class="icon orange">
+                📅
+            </div>
+
+            <h3>Appointment Management</h3>
+
+            <a href="/admin/appointments">
+                Manage Appointments →
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

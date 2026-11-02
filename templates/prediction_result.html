@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burnout Prediction Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #263238;
+        }
+
+        .risk {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        .High { color: #dc2626; }
+        .Medium { color: #d97706; }
+        .Low { color: #16a34a; }
+
+        .details p {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 12px 18px;
+            margin: 5px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Burnout Prediction Result</h1>
+
+        <p>Hello, {{ user.firstname }}!</p>
+
+        <div class="risk {{ prediction.risk_level }}">
+            {{ prediction.risk_level }} Risk
+        </div>
+
+        <div class="details">
+            <h3>Your Submitted Details</h3>
+
+            <p>Day Type: {{ prediction.day_type }}</p>
+            <p>Work Hours: {{ prediction.work_hours }}</p>
+            <p>Screen Time: {{ prediction.screen_time }}</p>
+            <p>Meetings: {{ prediction.meetings }}</p>
+            <p>Breaks Taken: {{ prediction.breaks }}</p>
+            <p>After-hours Work: {{ prediction.after_hours_work }}</p>
+            <p>Sleep Hours: {{ prediction.sleep_hours }}</p>
+            <p>Task Completion: {{ prediction.task_completion }}%</p>
+        </div>
+
+        <div class="buttons">
+            <a href="/predict">Predict Again</a>
+            <a href="/dashboard">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>
+```

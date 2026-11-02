@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            padding: 30px 15px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #243b65;
+            margin-bottom: 25px;
+        }
+
+        .field {
+            padding: 13px;
+            margin-bottom: 12px;
+            background: #f5f7fb;
+            border-radius: 7px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            color: #68758a;
+            margin-bottom: 6px;
+        }
+
+        .field p {
+            margin: 0;
+            font-weight: bold;
+            color: #263247;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        a {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 7px;
+            background: #3867d6;
+            color: white;
+        }
+
+        a.back {
+            background: #e7eaf0;
+            color: #263247;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Developer Profile</h2>
+
+    <div class="field">
+        <label>Username</label>
+        <p>{{ user.username }}</p>
+    </div>
+
+    <div class="field">
+        <label>First Name</label>
+        <p>{{ user.firstname }}</p>
+    </div>
+
+    <div class="field">
+        <label>Last Name</label>
+        <p>{{ user.lastname }}</p>
+    </div>
+
+    <div class="field">
+        <label>Gender</label>
+        <p>
+            {% if user.gender %}
+                Male
+            {% else %}
+                Female
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="field">
+        <label>Email Address</label>
+        <p>{{ user.email }}</p>
+    </div>
+
+    <div class="field">
+        <label>Mobile Number</label>
+        <p>{{ user.mobile_no }}</p>
+    </div>
+
+    <div class="field">
+        <label>Password</label>
+        <p>********</p>
+    </div>
+
+    <div class="buttons">
+        <a href="/profile/edit">Edit Profile</a>
+        <a href="/dashboard" class="back">Back</a>
+    </div>
+
+</div>
+
+</body>
+</html>

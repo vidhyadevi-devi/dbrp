@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/js/dashboard.js" defer></script>
+</head>
+
+<body data-dash='{{ {"labels": labels, "work": work, "screen": screen, "sleep": sleep, "risks": (history|map(attribute="risk_level")|list), "latestRisk": (latest.risk_level if latest else "")}|tojson }}'>
+
+<div class="layout">
+
+   
+    <aside class="sidebar" id="sidebar">
+
+        <div class="profile-mini">
+            <span class="avatar">
+                {{ user.firstname[0]|upper }}
+            </span>
+
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <p>Developer</p>
+            </div>
+        </div>
+
+      
+        <nav class="menu">
+
+            <button type="button" class="menu-single" data-panel="overview">
+                <span class="mi">🏠</span>
+                Dashboard Home
+            </button>
+
+           
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>User Profile</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <button type="button" class="submenu-link" data-panel="view-profile">
+                        View Profile
+                    </button>
+
+                    <a href="/profile/edit" class="submenu-link">
+                        Edit Profile
+                    </a>
+                </div>
+            </div>
+
+          
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>🎯 Risk Prediction</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/predict" class="submenu-link">
+                        Enter Work Details
+                    </a>
+
+                    <a href="/prediction-result" class="submenu-link">
+                        Prediction Result
+                    </a>
+                </div>
+            </div>
+
+           
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>📊 Visualization</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/visualization" class="submenu-link">
+                        Charts &amp; Graphs
+                    </a>
+
+                    <button type="button" class="submenu-link" data-panel="history">
+                        History Table
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>🤝 Mentor Support</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <button type="button" class="submenu-link" data-panel="mentors">
+                        Available Mentors
+                    </button>
+
+                    <button type="button" class="submenu-link" data-panel="request-session">
+                        Request Session
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>💡 Recommendations</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <button type="button" class="submenu-link" data-panel="suggestions">
+                        Suggestions
+                    </button>
+
+                    <button type="button" class="submenu-link" data-panel="notifications">
+                        Notifications
+                    </button>
+                </div>
+            </div>
+
+        </nav>
+
+       
+        <a href="/logout" class="logout">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 width="18"
+                 height="18"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="M10 17l5-5-5-5"></path>
+                <path d="M15 12H3"></path>
+                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+            </svg>
+            <span>Logout</span>
+        </a>
+
+    </aside>
+
+   
+    <div class="main">
+
+      
+        <header class="topbar">
+            <h1 id="panel-title">Dashboard</h1>
+
+            <div class="top-right">
+
+                {% if latest %}
+                <span class="risk-badge risk-{{ latest.risk_level|lower }}">
+                    Risk: {{ latest.risk_level }}
+                </span>
+                {% endif %}
+
+                <span class="hello">
+                    Welcome, {{ user.firstname }}
+                </span>
+
+                <span class="avatar">
+                    {{ user.firstname[0]|upper }}
+                </span>
+
+            </div>
+        </header>
+
+        <main class="content">
+
+            <section class="panel" id="overview">
+
+                <div class="hero">
+
+                    <div class="hero-text">
+                        <span class="greet" id="greet">Hello</span>
+
+                        <h2>
+                            Welcome,
+                            <span class="uname">
+                                {{ user.firstname }} {{ user.lastname }}
+                            </span>!
+                        </h2>
+
+                        <p>
+                            Monitor your work habits, check your burnout
+                            risk and understand your work patterns.
+                        </p>
+
+                        <div class="hero-btns">
+                            <a href="/predict" class="go">
+                                Check My Risk
+                            </a>
+
+                            <a href="/visualization" class="go">
+                                View Visualization
+                            </a>
+                        </div>
+                    </div>
+
+                    
+                </div>
+
+             
+                <div class="cards">
+
+                    <div class="card">
+                        <div class="ci">🎯</div>
+                        <h3>Current Risk</h3>
+
+                        {% if latest %}
+                        <strong class="risk-badge risk-{{ latest.risk_level|lower }}">
+                            {{ latest.risk_level }}
+                        </strong>
+                        {% else %}
+                        <strong>--</strong>
+                        {% endif %}
+                    </div>
+
+                    <div class="card">
+                        <div class="ci">🗂️</div>
+                        <h3>Entries Saved</h3>
+                        <strong>{{ total }}</strong>
+                    </div>
+
+                    <div class="card">
+                        <div class="ci">💻</div>
+                        <h3>Last Work Hours</h3>
+                        <strong>{{ latest.work_hours if latest else '--' }}</strong>
+                    </div>
+
+                    <div class="card">
+                        <div class="ci">🌙</div>
+                        <h3>Last Sleep Hours</h3>
+                        <strong>{{ latest.sleep_hours if latest else '--' }}</strong>
+                    </div>
+
+                </div>
+
+                <!-- TIP -->
+                {% if tip %}
+                <div class="tip">
+                    💡 {{ tip }}
+                </div>
+                {% else %}
+                <div class="tip">
+                    💡 Open Risk Prediction and enter your work details
+                    to check your first result.
+                </div>
+                {% endif %}
+
+                <h3 class="sec-title">Quick Actions</h3>
+
+                <div class="tiles">
+
+                    <a href="/predict" class="tile">
+                        <div class="ci">🎯</div>
+                        <h3>Check My Risk</h3>
+                        <p>Enter your work details.</p>
+                    </a>
+
+                    <a href="/visualization" class="tile">
+                        <div class="ci">📊</div>
+                        <h3>View Charts</h3>
+                        <p>View your work patterns.</p>
+                    </a>
+
+                    <button type="button" class="tile" data-go="mentors">
+                        <div class="ci">🤝</div>
+                        <h3>Find a Mentor</h3>
+                        <p>View mentor information.</p>
+                    </button>
+
+                    <button type="button" class="tile" data-go="suggestions">
+                        <div class="ci">💡</div>
+                        <h3>View Suggestions</h3>
+                        <p>Open recommendations.</p>
+                    </button>
+
+                </div>
+            </section>
+
+            <section class="panel" id="view-profile">
+
+                <div class="box profile-card">
+
+                    <div class="avatar">
+                        {{ user.firstname[0]|upper }}
+                    </div>
+
+                    <h2>My Profile</h2>
+                    <p class="muted">Your account information</p>
+
+                    <ul class="info">
+                        <li><b>Username:</b> {{ user.username }}</li>
+                        <li><b>First Name:</b> {{ user.firstname }}</li>
+                        <li><b>Last Name:</b> {{ user.lastname }}</li>
+                        <li>
+                            <b>Gender:</b>
+                            {% if user.gender %}Male{% else %}Female{% endif %}
+                        </li>
+                        <li><b>Email:</b> {{ user.email }}</li>
+                        <li><b>Mobile:</b> {{ user.mobile_no }}</li>
+                    </ul>
+
+                    <a href="/profile/edit" class="btn">
+                        Edit Profile
+                    </a>
+
+                </div>
+            </section>
+
+           
+            <section class="panel" id="history">
+
+                <div class="box">
+                    <h2>Recent Results</h2>
+
+                    {% if history %}
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Entry</th>
+                                    <th>Day</th>
+                                    <th>Work</th>
+                                    <th>Screen</th>
+                                    <th>Sleep</th>
+                                    <th>Breaks</th>
+                                    <th>Risk</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for p in history %}
+                                <tr>
+                                    <td>{{ p.id }}</td>
+                                    <td>{{ p.day_type }}</td>
+                                    <td>{{ p.work_hours }}</td>
+                                    <td>{{ p.screen_time }}</td>
+                                    <td>{{ p.sleep_hours }}</td>
+                                    <td>{{ p.breaks }}</td>
+                                    <td>
+                                        <span class="risk-badge risk-{{ p.risk_level|lower }}">
+                                            {{ p.risk_level }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="muted">No prediction history available.</p>
+                    {% endif %}
+                </div>
+
+            </section>
+
+          
+            <section class="panel" id="mentors">
+                <div class="box">
+                    <h2>Available Mentors</h2>
+                    
+
+                    <button type="button" class="btn" data-go="request-session">
+                        Request a Session
+                    </button>
+                </div>
+            </section>
+
+           
+            <section class="panel" id="request-session">
+                <div class="box">
+                    <h2>Request a Session</h2>
+                    
+                </div>
+            </section>
+
+           
+            <section class="panel" id="suggestions">
+                <div class="box">
+                    <h2>Suggestions</h2>
+                    
+                </div>
+            </section>
+
+          
+            <section class="panel" id="notifications">
+                <div class="box">
+                    <h2>Notifications</h2>
+                    
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

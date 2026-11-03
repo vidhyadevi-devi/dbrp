@@ -95,23 +95,28 @@
             font-size: 14px;
         }
 
+        /* BUTTON CONTAINER */
         .buttons {
             display: flex;
             gap: 12px;
             margin-top: 30px;
         }
 
-        button, .cancel-button {
+        /* COMMON BUTTON STYLE */
+        button, .dashboard-button {
             flex: 1;
             padding: 13px;
             border: none;
             border-radius: 7px;
             font-size: 15px;
+            font-weight: normal;
             text-align: center;
             text-decoration: none;
             cursor: pointer;
+            transition: background 0.3s ease;
         }
 
+        /* SAVE CHANGES BUTTON */
         button {
             background: #3867d6;
             color: white;
@@ -121,13 +126,17 @@
             background: #2853b5;
         }
 
-        .cancel-button {
-            background: #e7eaf0;
-            color: #263247;
+        /* GO TO DASHBOARD BUTTON */
+        .dashboard-button {
+            background: #3867d6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .cancel-button:hover {
-            background: #d9dee8;
+        .dashboard-button:hover {
+            background: #2853b5;
         }
 
         @media (max-width: 500px) {
@@ -146,7 +155,7 @@
 
 <div class="container">
 
-    <h2>Edit  Profile</h2>
+    <h2>Edit Profile</h2>
     <p class="subtitle">Update your personal information.</p>
 
     {% if error %}
@@ -174,8 +183,6 @@
     {% endif %}
 
     <form action="/profile/update" method="POST">
-
-        
 
         <div class="form-group">
             <label for="firstname">First Name</label>
@@ -248,15 +255,23 @@
                 placeholder="Enter new password"
                 autocomplete="new-password"
             >
+
             <div class="note">
                 Leave blank if you do not want to change your password.
             </div>
         </div>
 
+        <!-- BUTTONS -->
         <div class="buttons">
-            <button type="submit">Save Changes</button>
 
-           
+            <button type="submit">
+                Save Changes
+            </button>
+
+            <a href="/dashboard" class="dashboard-button">
+                Go to Dashboard
+            </a>
+
         </div>
 
     </form>

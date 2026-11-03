@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -71,27 +70,6 @@
             margin: 0;
         }
 
-      
-        .search {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ccd3df;
-            border-radius: 7px;
-            margin-bottom: 20px;
-            font-size: 15px;
-            outline: none;
-        }
-
-        .search:focus {
-            border-color: #263c70;
-        }
-
-        .search-info {
-            margin: -10px 0 15px;
-            color: #718096;
-            font-size: 13px;
-        }
-
         /* TABLE */
         .table-container {
             overflow-x: auto;
@@ -135,15 +113,8 @@
             background: #b92f2f;
         }
 
-    
+        /* EMPTY MESSAGE */
         .empty {
-            padding: 25px;
-            text-align: center;
-            color: #718096;
-        }
-
-        .no-results {
-            display: none;
             padding: 25px;
             text-align: center;
             color: #718096;
@@ -181,23 +152,10 @@
 
     </div>
 
-    <!-- SEARCH -->
-    <input
-        type="text"
-        id="searchInput"
-        class="search"
-        placeholder="Search by username, name, or email..."
-        autocomplete="off"
-    >
-
-    <p class="search-info" id="searchInfo">
-        Search developers using their username, first name,
-        last name or email address.
-    </p>
-
+    <!-- USERS TABLE -->
     <div class="table-container">
 
-        <table id="usersTable">
+        <table>
 
             <thead>
                 <tr>
@@ -211,11 +169,11 @@
                 </tr>
             </thead>
 
-            <tbody id="usersTableBody">
+            <tbody>
 
                 {% for user in users %}
 
-                <tr class="user-row">
+                <tr>
 
                     <td>{{ user.username }}</td>
 
@@ -267,67 +225,9 @@
 
         </table>
 
-        <!-- NO SEARCH RESULTS -->
-        <div class="no-results" id="noResults">
-            No matching developers found.
-        </div>
-
     </div>
 
 </div>
-
-<script>
-
-    const searchInput = document.getElementById("searchInput");
-    const userRows = document.querySelectorAll(".user-row");
-    const noResults = document.getElementById("noResults");
-    const searchInfo = document.getElementById("searchInfo");
-
-    searchInput.addEventListener("input", function () {
-
-        const searchValue = this.value.trim().toLowerCase();
-
-        let visibleCount = 0;
-
-        userRows.forEach(function (row) {
-
-            const username = row.cells[0].innerText.toLowerCase();
-            const firstname = row.cells[1].innerText.toLowerCase();
-            const lastname = row.cells[2].innerText.toLowerCase();
-            const email = row.cells[4].innerText.toLowerCase();
-
-            const matches =
-                username.includes(searchValue) ||
-                firstname.includes(searchValue) ||
-                lastname.includes(searchValue) ||
-                email.includes(searchValue);
-
-            if (matches) {
-                row.style.display = "";
-                visibleCount++;
-            } else {
-                row.style.display = "none";
-            }
-
-        });
-
-        if (userRows.length > 0 && visibleCount === 0) {
-            noResults.style.display = "block";
-        } else {
-            noResults.style.display = "none";
-        }
-
-        if (searchValue !== "") {
-            searchInfo.innerText =
-                visibleCount + " developer(s) found.";
-        } else {
-            searchInfo.innerText =
-                "Search developers using their username, first name, last name or email address.";
-        }
-
-    });
-
-</script>
 
 </body>
 </html>

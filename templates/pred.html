@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Enter Work Details</title>
 
     <style>
@@ -49,7 +51,9 @@
             font-size: 15px;
         }
 
-        button {
+        /* COMMON BUTTON STYLE */
+        button, .back-link {
+            display: block;
             width: 100%;
             margin-top: 25px;
             padding: 13px;
@@ -58,19 +62,18 @@
             background: #4b65d1;
             color: white;
             font-size: 16px;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
             cursor: pointer;
         }
 
-        button:hover {
+        button:hover, .back-link:hover {
             background: #354db5;
         }
 
         .back-link {
-            display: block;
-            text-align: center;
             margin-top: 18px;
-            color: #4b65d1;
-            text-decoration: none;
         }
     </style>
 </head>
@@ -96,38 +99,80 @@
             </select>
 
             <label>Work hours</label>
-            <input type="number" name="work_hours"
-                   min="0" max="24" step="0.1" required>
+            <input
+                type="number"
+                name="work_hours"
+                min="0"
+                max="24"
+                step="0.1"
+                required
+            >
 
             <label>Screen time (hrs)</label>
-            <input type="number" name="screen_time_hours"
-                   min="0" max="24" step="0.1" required>
+            <input
+                type="number"
+                name="screen_time_hours"
+                min="0"
+                max="24"
+                step="0.1"
+                required
+            >
 
             <label>Meetings count</label>
-            <input type="number" name="meetings_count"
-                   min="0" step="1" required>
+            <input
+                type="number"
+                name="meetings_count"
+                min="0"
+                step="1"
+                required
+            >
 
             <label>Breaks taken</label>
-            <input type="number" name="breaks_taken"
-                   min="0" step="1" required>
+            <input
+                type="number"
+                name="breaks_taken"
+                min="0"
+                step="1"
+                required
+            >
 
             <label>After-hours work (hours)</label>
-            <input type="number" name="after_hours_work"
-                   min="0" max="24" step="0.1" required>
+            <input
+                type="number"
+                name="after_hours_work"
+                min="0"
+                max="24"
+                step="0.1"
+                required
+            >
 
             <label>Sleep hours</label>
-            <input type="number" name="sleep_hours"
-                   min="0" max="24" step="0.1" required>
+            <input
+                type="number"
+                name="sleep_hours"
+                min="0"
+                max="24"
+                step="0.1"
+                required
+            >
 
             <label>Task completion (%)</label>
-            <input type="number" name="task_completion_rate"
-                   min="0" max="100" step="0.1" required>
+            <input
+                type="number"
+                name="task_completion_rate"
+                min="0"
+                max="100"
+                step="0.1"
+                required
+            >
 
             <button type="submit">Predict My Risk</button>
 
         </form>
 
-        <a href="/dashboard" class="back-link">Back to Dashboard</a>
+        <a href="/dashboard" class="back-link">
+            Back to Dashboard
+        </a>
 
     </div>
 

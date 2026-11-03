@@ -1,4 +1,5 @@
-
+import hashlib
+import hmac
 import os
 from pathlib import Path
 
@@ -16,6 +17,10 @@ import models
 from database import Base, engine, get_db
 
 
+# --------------------------------------------------
+# ADMIN AND MENTOR LOGIN DETAILS
+# --------------------------------------------------
+
 ADMIN_USERNAME = "admin"
 ADMIN_PASSWORD = "Admin@123"
 
@@ -23,10 +28,17 @@ MENTOR_USERNAME = "mentor"
 MENTOR_PASSWORD = "Mentor@123"
 
 
+# --------------------------------------------------
+# LOAD MACHINE LEARNING MODEL
+# --------------------------------------------------
+
 MODEL_PATH = Path(__file__).resolve().parent / "burnout_model.pkl"
 model = joblib.load(MODEL_PATH)
 
 
+# --------------------------------------------------
+# FASTAPI APPLICATION
+# --------------------------------------------------
 
 app = FastAPI(title="Developer Burnout Risk Predictor")
 
@@ -49,6 +61,43 @@ templates = Jinja2Templates(directory="templates")
 Base.metadata.create_all(bind=engine)
 
 
+# --------------------------------------------------
+# PASSWORD HASHING
+# --------------------------------------------------
+
+def hash_password(password: str) -> str:
+    salt = os.urandom(16).hex()
+
+    digest = hashlib.pbkdf2_hmac(
+        "sha256",
+        password.encode("utf-8"),
+        salt.encode("utf-8"),
+        100_000
+    ).hex()
+
+    return f"{salt}${digest}"
+
+
+def verify_password(password: str, stored: str) -> bool:
+    try:
+        salt, digest = stored.split("$")
+
+        check = hashlib.pbkdf2_hmac(
+            "sha256",
+            password.encode("utf-8"),
+            salt.encode("utf-8"),
+            100_000
+        ).hex()
+
+        return hmac.compare_digest(check, digest)
+
+    except (ValueError, AttributeError):
+        return False
+
+
+# --------------------------------------------------
+# GET CURRENT LOGGED-IN USER
+# --------------------------------------------------
 
 def current_user(request: Request, db: Session):
     username = request.session.get("username")
@@ -59,6 +108,9 @@ def current_user(request: Request, db: Session):
     return db.get(models.User, username)
 
 
+# --------------------------------------------------
+# HOME PAGE
+# --------------------------------------------------
 
 @app.get("/")
 def home(request: Request):
@@ -68,6 +120,9 @@ def home(request: Request):
     )
 
 
+# --------------------------------------------------
+# USER REGISTRATION
+# --------------------------------------------------
 
 @app.get("/register")
 def register_page(request: Request):
@@ -151,9 +206,10 @@ def register(
             status_code=400
         )
 
-    # Store password directly
-    stored_password = password
+    # Hash password
+    stored_password = hash_password(password)
 
+    # Create user
     user = models.User(
         username=username,
         firstname=firstname,
@@ -164,6 +220,7 @@ def register(
         password=stored_password
     )
 
+    # Create login record
     login_record = models.Login(
         username=username,
         password=stored_password
@@ -186,25 +243,25 @@ def register(
             status_code=400
         )
 
-    request.session.clear()
-    request.session["username"] = username
-
+    # Registration does not log the user in automatically.
+    # Redirect to login page after successful registration.
     return RedirectResponse(
-        url="/dashboard",
+        url="/login?registered=1",
         status_code=303
     )
 
 
+# --------------------------------------------------
+# USER LOGIN
+# --------------------------------------------------
 
 @app.get("/login")
 def login_page(request: Request):
-
     return templates.TemplateResponse(
         request=request,
         name="login.html",
         context={"error": None}
     )
-
 
 
 @app.post("/login")
@@ -217,6 +274,7 @@ def login(
 
     username = username.strip()
 
+    # Admin login
     if (
         username == ADMIN_USERNAME
         and password == ADMIN_PASSWORD
@@ -230,7 +288,7 @@ def login(
             status_code=303
         )
 
-    
+    # Mentor login
     if (
         username == MENTOR_USERNAME
         and password == MENTOR_PASSWORD
@@ -244,10 +302,13 @@ def login(
             status_code=303
         )
 
-   
+    # Normal user login
     login_record = db.get(models.Login, username)
 
-    if not login_record or password != login_record.password:
+    if not login_record or not verify_password(
+        password,
+        login_record.password
+    ):
 
         return templates.TemplateResponse(
             request=request,
@@ -265,6 +326,9 @@ def login(
     )
 
 
+# --------------------------------------------------
+# USER LOGOUT
+# --------------------------------------------------
 
 @app.get("/logout")
 def logout(request: Request):
@@ -277,6 +341,9 @@ def logout(request: Request):
     )
 
 
+# --------------------------------------------------
+# USER DASHBOARD
+# --------------------------------------------------
 
 @app.get("/dashboard")
 def dashboard(
@@ -347,6 +414,10 @@ def dashboard(
     )
 
 
+# --------------------------------------------------
+# PREDICTION FORM
+# --------------------------------------------------
+
 @app.get("/predict")
 def prediction_form(
     request: Request,
@@ -367,6 +438,10 @@ def prediction_form(
         context={"user": user}
     )
 
+
+# --------------------------------------------------
+# MAKE BURNOUT PREDICTION
+# --------------------------------------------------
 
 @app.post("/predict")
 def make_prediction(
@@ -443,6 +518,9 @@ def make_prediction(
     )
 
 
+# --------------------------------------------------
+# PREDICTION RESULT
+# --------------------------------------------------
 
 @app.get("/prediction-result")
 def prediction_result(
@@ -474,6 +552,10 @@ def prediction_result(
         }
     )
 
+
+# --------------------------------------------------
+# VISUALIZATION
+# --------------------------------------------------
 
 @app.get("/visualization")
 def visualization(
@@ -520,6 +602,9 @@ def visualization(
     )
 
 
+# --------------------------------------------------
+# ADMIN DASHBOARD
+# --------------------------------------------------
 
 @app.get("/admin/dashboard")
 def admin_dashboard(request: Request):
@@ -537,6 +622,9 @@ def admin_dashboard(request: Request):
     )
 
 
+# --------------------------------------------------
+# ADMIN LOGOUT
+# --------------------------------------------------
 
 @app.get("/admin/logout")
 def admin_logout(request: Request):
@@ -549,6 +637,9 @@ def admin_logout(request: Request):
     )
 
 
+# --------------------------------------------------
+# ADMIN USER MANAGEMENT
+# --------------------------------------------------
 
 @app.get("/admin/users")
 def admin_users(
@@ -573,6 +664,9 @@ def admin_users(
     )
 
 
+# --------------------------------------------------
+# ADMIN DELETE USER
+# --------------------------------------------------
 
 @app.post("/admin/users/delete/{username}")
 def admin_delete_user(
@@ -609,7 +703,9 @@ def admin_delete_user(
     )
 
 
-
+# --------------------------------------------------
+# MENTOR DASHBOARD
+# --------------------------------------------------
 
 @app.get("/mentor/dashboard")
 def mentor_dashboard(request: Request):
@@ -642,6 +738,9 @@ def mentor_logout(request: Request):
     )
 
 
+# --------------------------------------------------
+# VIEW PROFILE
+# --------------------------------------------------
 
 @app.get("/profile/view")
 def view_profile(
@@ -667,6 +766,10 @@ def view_profile(
     )
 
 
+# --------------------------------------------------
+# EDIT PROFILE
+# --------------------------------------------------
+
 @app.get("/profile/edit")
 def edit_profile(
     request: Request,
@@ -691,6 +794,9 @@ def edit_profile(
     )
 
 
+# --------------------------------------------------
+# UPDATE PROFILE
+# --------------------------------------------------
 
 @app.post("/profile/update")
 def update_profile(
@@ -761,10 +867,11 @@ def update_profile(
     user.mobile_no = mobile_no
 
     if password:
-        user.password = password
+        hashed_password = hash_password(password)
+        user.password = hashed_password
 
         if login_record:
-            login_record.password = password
+            login_record.password = hashed_password
 
     try:
         db.commit()

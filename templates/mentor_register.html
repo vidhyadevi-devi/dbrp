@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 570px;
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .left-panel {
+            width: 45%;
+            background:
+                linear-gradient(rgba(55, 40, 110, 0.65),
+                                rgba(55, 40, 110, 0.75)),
+                url('/static/images/auth-photo.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 45px;
+        }
+
+        .left-panel h1 {
+            font-size: 36px;
+            margin-bottom: 18px;
+        }
+
+        .left-panel p {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .right-panel {
+            width: 55%;
+            padding: 35px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h2 {
+            color: #5b3c99;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #444;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 65px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 6px rgba(118, 75, 162, 0.25);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 55px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #777;
+            user-select: none;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(118, 75, 162, 0.3);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #764ba2;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            font-size: 14px;
+            color: #b42318;
+            background: #fee4e2;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .container {
+                max-width: 480px;
+            }
+
+            .left-panel {
+                display: none;
+            }
+
+            .right-panel {
+                width: 100%;
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-panel">
+        <h1>Become a Mentor</h1>
+
+        <p>
+            Guide. Inspire. Support.
+            <br><br>
+            Join our mentor community and help individuals
+            understand burnout, improve their well-being,
+            and build a healthier work-life balance.
+        </p>
+    </div>
+
+    <div class="right-panel">
+
+        <h2>Mentor Registration</h2>
+
+        <p class="subtitle">
+            Create your mentor account and profile to get started.
+        </p>
+
+        {% if error %}
+            <div class="message">{{ error }}</div>
+        {% endif %}
+
+        <form action="/mentor/register" method="POST"
+              onsubmit="return validateForm()">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                    minlength="3"
+                    autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="full_name">Full Name</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Mentor Role</label>
+                <select id="role" name="role" required>
+                    <option value="">Select your mentor role</option>
+                    <option value="Technical Mentor">Technical Mentor</option>
+                    <option value="Professional Counsellor">Professional Counsellor</option>
+                    <option value="Mental Counsellor">Mental Counsellor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="availability">General Availability</label>
+                <textarea
+                    id="availability"
+                    name="availability"
+                    placeholder="Example: Monday to Friday, 10 AM to 5 PM"
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                        minlength="8"
+                        autocomplete="new-password">
+
+                    <span class="toggle-password"
+                          onclick="togglePassword('password', this)">
+                        Show
+                    </span>
+                </div>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create Mentor Account
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="/login">Login here</a>
+        </div>
+
+        <div class="login-link">
+            <a href="/">Back to Home</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function togglePassword(fieldId, element) {
+        const passwordField = document.getElementById(fieldId);
+
+        if (passwordField.type === "password") {
+            passwordField.type = "text";
+            element.textContent = "Hide";
+        } else {
+            passwordField.type = "password";
+            element.textContent = "Show";
+        }
+    }
+
+    function validateForm() {
+        const password = document.getElementById("password").value;
+
+        if (password.length < 8) {
+            alert("Password must contain at least 8 characters.");
+            return false;
+        }
+
+        return true;
+    }
+</script>
+
+</body>
+</html>

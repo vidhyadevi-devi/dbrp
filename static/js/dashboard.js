@@ -1,7 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    
-
     try {
         window.DASH = JSON.parse(document.body.dataset.dash || '{}');
     } catch (error) {
@@ -17,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
     D.risks = Array.isArray(D.risks) ? D.risks : [];
     D.latestRisk = D.latestRisk || '';
 
-   
+    /* PANEL TITLES */
 
     var titles = {
         overview: 'Dashboard',
@@ -26,10 +24,15 @@ document.addEventListener('DOMContentLoaded', function () {
         mentors: 'Available Mentors',
         'request-session': 'Request Session',
         suggestions: 'Suggestions',
-        notifications: 'Notifications'
+        notifications: 'Notifications',
+
+        /* MENTAL WELLNESS */
+        'wellness-games': 'Wellness Games',
+        'wellness-questionnaire': 'Wellness Questionnaire',
+        'wellness-results': 'Wellness Results'
     };
 
-   
+    /* SHOW DASHBOARD PANEL */
 
     function show(id) {
 
@@ -65,7 +68,8 @@ document.addEventListener('DOMContentLoaded', function () {
         window.scrollTo(0, 0);
     }
 
-    
+    /* SIDEBAR GROUP OPEN AND CLOSE */
+
     document.querySelectorAll('.group-head').forEach(function (button) {
 
         button.addEventListener('click', function () {
@@ -88,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    
+    /* SIDEBAR MENU NAVIGATION */
 
     document.querySelectorAll('.menu button[data-panel]').forEach(function (button) {
 
@@ -97,8 +101,8 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    
-    
+    /* QUICK ACTION NAVIGATION */
+
     document.querySelectorAll('[data-go]').forEach(function (button) {
 
         button.addEventListener('click', function () {
@@ -106,7 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    
+    /* DRAW CHARTS */
 
     function drawCharts() {
 
@@ -114,7 +118,8 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-      
+        /* WORK, SCREEN TIME AND SLEEP CHART */
+
         var lineCanvas = document.getElementById('lineChart');
 
         if (lineCanvas && !lineCanvas.dataset.chartCreated) {
@@ -158,7 +163,8 @@ document.addEventListener('DOMContentLoaded', function () {
             lineCanvas.dataset.chartCreated = 'true';
         }
 
-        
+        /* RISK DISTRIBUTION CHART */
+
         var riskCanvas = document.getElementById('riskChart');
 
         if (riskCanvas && !riskCanvas.dataset.chartCreated) {
@@ -207,6 +213,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    /* TIME-BASED GREETING */
 
     var greeting = document.getElementById('greet');
 
@@ -223,7 +230,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-   
+    /* OPEN REQUESTED PANEL */
 
     var requestedPanel = new URLSearchParams(
         window.location.search
@@ -231,7 +238,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     show(requestedPanel || 'overview');
 
-   
+    /* INITIALIZE CHARTS */
+
     drawCharts();
 
 });

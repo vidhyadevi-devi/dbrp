@@ -6,391 +6,440 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mentor Dashboard</title>
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
     <style>
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
         }
 
         body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
             background: #f4f5fb;
-            color: #26324b;
+            color: #333;
         }
 
         .sidebar {
-            width: 250px;
+            width: 260px;
             height: 100vh;
             position: fixed;
             top: 0;
             left: 0;
             background: linear-gradient(180deg, #302b63, #24204f);
-            padding: 30px 18px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 4px 0 18px rgba(0,0,0,0.08);
-        }
-
-        .sidebar h2 {
             color: white;
-            text-align: center;
-            font-size: 25px;
-            margin-bottom: 55px;
-        }
-
-        .nav-links {
+            padding: 25px 15px;
+            overflow-y: auto;
+            z-index: 1000;
             display: flex;
             flex-direction: column;
-            gap: 13px;
         }
 
-        .nav-links a,
-        .logout a {
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+            color: #c8b6ff;
+        }
+
+        .brand h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .menu-link,
+        .menu-toggle {
             display: flex;
             align-items: center;
-            gap: 13px;
-            color: #e8e7ff;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            color: #e7e5f5;
             text-decoration: none;
-            padding: 15px 13px;
+            border: none;
+            background: transparent;
             border-radius: 10px;
             font-size: 14px;
+            text-align: left;
+        }
+
+        .menu-link:hover,
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+        }
+
+        .menu-link.active {
+            background: #7867d8;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-link i,
+        .menu-toggle i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .menu-toggle {
+            font-weight: 600;
+            cursor: default;
+            margin-top: 2px;
+            margin-bottom: 4px;
+        }
+
+        .submenu {
+            display: block;
+            padding-left: 15px;
+            margin: 0 0 8px;
+        }
+
+        .submenu .menu-link {
+            font-size: 13px;
+            padding: 10px 12px;
+            margin-bottom: 5px;
+        }
+
+        .submenu .menu-link i {
+            font-size: 12px;
+        }
+
+        .logout-link {
+            margin-top: auto;
+            margin-bottom: 15px;
+            background: #dc4f68;
+            color: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+            text-decoration: none;
             transition: 0.3s;
         }
 
-        .nav-links a:hover,
-        .nav-links a.active {
-            background: #514b91;
+        .logout-link:hover {
+            background: #c93e57;
             color: white;
-            transform: translateX(4px);
-        }
-
-        .nav-icon {
-            font-size: 19px;
-            width: 25px;
-            text-align: center;
-        }
-
-        .logout {
-            margin-top: auto;
-        }
-
-        .logout a {
-            justify-content: center;
-            background: #e74c68;
-            color: white;
-            font-weight: 600;
-        }
-
-        .logout a:hover {
-            background: #c93653;
             transform: translateY(-2px);
         }
 
-        .logout svg {
-            width: 19px;
-            height: 19px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
         .main-content {
-            margin-left: 250px;
-            padding: 35px;
+            margin-left: 260px;
+            padding: 30px;
             min-height: 100vh;
         }
 
         .topbar {
             background: white;
-            padding: 22px 28px;
+            padding: 18px 25px;
             border-radius: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 5px 20px rgba(40, 35, 90, 0.06);
-            margin-bottom: 32px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
         }
 
-        .topbar h1 {
-            font-size: 25px;
+        .topbar h4 {
+            margin: 0;
             color: #302b63;
+            font-weight: 700;
         }
 
-        .mentor-badge {
-            background: #eeeaff;
-            color: #5144a5;
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .welcome {
-            background: linear-gradient(115deg, #5144a5, #7969d5);
-            padding: 30px;
-            border-radius: 18px;
-            color: white;
-            margin-bottom: 32px;
-            box-shadow: 0 8px 22px rgba(81, 68, 165, 0.17);
-        }
-
-        .welcome h2 {
-            font-size: 25px;
-            margin-bottom: 9px;
-        }
-
-        .welcome p {
-            font-size: 14px;
-            color: #eeebff;
-        }
-
-        .section-title {
-            margin-bottom: 20px;
-            color: #302b63;
-            font-size: 21px;
-        }
-
-        .card-container {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
-        }
-
-        .card {
+        .stat-card {
             background: white;
-            border-radius: 17px;
-            padding: 30px 22px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(40, 35, 90, 0.06);
-            transition: 0.3s;
-            border: 1px solid #f0eff8;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            height: 100%;
+            transition: 0.25s;
         }
 
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 28px rgba(40, 35, 90, 0.12);
+        .stat-card:hover {
+            transform: translateY(-5px);
         }
 
-        .card-icon {
-            width: 68px;
-            height: 68px;
-            margin: 0 auto 18px;
-            border-radius: 18px;
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
-        }
-
-        .icon-one { background: #eeeaff; }
-        .icon-two { background: #e4f7f0; }
-        .icon-three { background: #fff0e5; }
-        .icon-four { background: #e6f2ff; }
-
-        .card h3 {
-            color: #302b63;
-            font-size: 18px;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #777d91;
-            font-size: 13px;
-            line-height: 1.6;
-            min-height: 42px;
+            font-size: 21px;
             margin-bottom: 18px;
         }
 
-        .card a {
-            display: inline-block;
+        .purple {
+            background: #eeeaff;
+            color: #6654c0;
+        }
+
+        .blue {
+            background: #e5f2ff;
+            color: #2681cc;
+        }
+
+        .green {
+            background: #e5f8ed;
+            color: #28a164;
+        }
+
+        .orange {
+            background: #fff1df;
+            color: #e99531;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #302b63;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #777;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .section-title {
+            color: #302b63;
+            font-weight: 700;
+            margin: 30px 0 18px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: 0.25s;
             text-decoration: none;
-            color: white;
-            padding: 11px 23px;
-            border-radius: 8px;
+            display: block;
+            color: #333;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(48, 43, 99, 0.10);
+            color: #302b63;
+        }
+
+        .action-card i {
+            font-size: 25px;
+            color: #7867d8;
+            margin-bottom: 15px;
+        }
+
+        .action-card h5 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .action-card p {
             font-size: 13px;
-            font-weight: 600;
-            transition: 0.3s;
+            color: #777;
+            margin: 0;
         }
 
-        .btn-one { background: #6255b8; }
-        .btn-two { background: #22966d; }
-        .btn-three { background: #df873d; }
-        .btn-four { background: #3484c8; }
-
-        .card a:hover {
-            filter: brightness(0.9);
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 850px) {
-            .sidebar {
-                width: 210px;
-            }
-
-            .main-content {
-                margin-left: 210px;
-                padding: 22px;
-            }
-
-            .card-container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .sidebar {
-                width: 75px;
-                padding: 25px 9px;
-            }
-
-            .sidebar h2 {
-                font-size: 0;
-                margin-bottom: 35px;
-            }
-
-            .sidebar h2::after {
-                content: "M";
-                font-size: 25px;
-            }
-
-            .nav-links a,
-            .logout a {
-                justify-content: center;
-                padding: 14px 5px;
-                font-size: 0;
-            }
-
-            .nav-icon {
-                font-size: 20px;
-            }
-
-            .main-content {
-                margin-left: 75px;
-                padding: 15px;
-            }
-
-            .topbar {
-                padding: 17px;
-            }
-
-            .topbar h1 {
-                font-size: 20px;
-            }
-
-            .mentor-badge {
-                font-size: 11px;
-                padding: 8px 10px;
-            }
-
-            .welcome {
-                padding: 22px;
-            }
-
-            .welcome h2 {
-                font-size: 20px;
-            }
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            padding: 25px 0 10px;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
+<div class="sidebar">
 
-        <h2>Mentor</h2>
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fas fa-user-graduate"></i>
+        </div>
+        <h3>Mentor Dashboard</h3>
+    </div>
 
-        <nav class="nav-links">
-            <a href="/mentor/dashboard" class="active">
-                <span class="nav-icon">🏠</span>
-                Dashboard
-            </a>
+    <a href="/mentor/dashboard" class="menu-link active">
+        <i class="fas fa-home"></i>
+        <span>Dashboard Home</span>
+    </a>
 
-            <a href="/mentor/profile">
-                <span class="nav-icon">👤</span>
-                Manage Profile
-            </a>
+    <div class="menu-toggle">
+        <i class="fas fa-user-circle"></i>
+        <span>Mentor Profile</span>
+    </div>
 
-            <a href="/mentor/availability">
-                <span class="nav-icon">📅</span>
-                Set Availability
-            </a>
+    <div class="submenu">
 
-            <a href="/mentor/requests">
-                <span class="nav-icon">📩</span>
-                View Session Requests
-            </a>
+        <a href="/mentor/view-profile" class="menu-link">
+            <i class="fas fa-eye"></i>
+            <span>View Profile</span>
+        </a>
 
-            <a href="/mentor/responses">
-                <span class="nav-icon">💬</span>
-                Respond to Sessions
-            </a>
-        </nav>
+        <a href="/mentor/edit-profile" class="menu-link">
+            <i class="fas fa-edit"></i>
+            <span>Edit Profile</span>
+        </a>
 
-        <div class="logout">
-            <a href="/mentor/logout">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M10 17l5-5-5-5"></path>
-                    <path d="M15 12H3"></path>
-                    <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
-                </svg>
-                Logout
+    </div>
+
+    <div class="menu-toggle">
+        <i class="fas fa-calendar-check"></i>
+        <span>Sessions</span>
+    </div>
+
+    <div class="submenu">
+
+        <a href="/mentor/availability" class="menu-link">
+            <i class="fas fa-clock"></i>
+            <span>Set Availability</span>
+        </a>
+
+        <a href="/mentor/requests" class="menu-link">
+            <i class="fas fa-envelope"></i>
+            <span>View Requests</span>
+        </a>
+
+        <a href="/mentor/questionnaires" class="menu-link">
+            <i class="fas fa-clipboard-list"></i>
+            <span>View Questionnaires</span>
+        </a>
+
+        <a href="/mentor/responses" class="menu-link">
+            <i class="fas fa-reply"></i>
+            <span>Respond to Sessions</span>
+        </a>
+
+    </div>
+
+    <a href="/mentor/logout" class="menu-link logout-link">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+    </a>
+
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <h4>
+            <i class="fas fa-chart-line me-2"></i>
+            Mentor Dashboard
+        </h4>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>1</h3>
+                <p>Mentor Profile</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-calendar"></i>
+                </div>
+                <h3>0</h3>
+                <p>Session Requests</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>0</h3>
+                <p>Sessions Responded</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>--</h3>
+                <p>Availability Status</p>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="section-title">
+        <i class="fas fa-bolt me-2"></i>
+        Quick Actions
+    </h4>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <a href="/mentor/view-profile" class="action-card">
+                <i class="fas fa-eye"></i>
+                <h5>View Profile</h5>
             </a>
         </div>
 
-    </aside>
-
-    <!-- Main Content -->
-    <main class="main-content">
-
-        <div class="topbar">
-            <h1>Dashboard</h1>
-            <span class="mentor-badge">Mentor Account</span>
+        <div class="col-md-6 col-lg-4">
+            <a href="/mentor/edit-profile" class="action-card">
+                <i class="fas fa-user-edit"></i>
+                <h5>Edit Profile</h5>
+                </a>
         </div>
 
-        <section class="welcome">
-            <h2>Welcome, Mentor! 👋</h2>
-            <p>Manage your profile, availability and developer session requests.</p>
-        </section>
-
-        <h2 class="section-title">Mentor Services</h2>
-
-        <div class="card-container">
-
-            <div class="card">
-                <div class="card-icon icon-one">👤</div>
-                <h3>Manage Mentor Profile</h3>
-                <p>View and update your personal and professional details.</p>
-                <a href="/mentor/profile" class="btn-one">Manage Profile →</a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon icon-two">📅</div>
-                <h3>Set Availability</h3>
-                <p>Manage your available dates and timings for mentoring sessions.</p>
-                <a href="/mentor/availability" class="btn-two">Set Availability →</a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon icon-three">📩</div>
-                <h3>View Session Requests</h3>
-                <p>View session requests received from developers.</p>
-                <a href="/mentor/requests" class="btn-three">View Requests →</a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon icon-four">💬</div>
-                <h3>Respond to Sessions</h3>
-                <p>Accept, reject or respond to developer session requests.</p>
-                <a href="/mentor/responses" class="btn-four">Respond Now →</a>
-            </div>
-
+        <div class="col-md-6 col-lg-4">
+            <a href="/mentor/availability" class="action-card">
+                <i class="fas fa-calendar-alt"></i>
+                <h5>Set Availability</h5>
+            </a>
         </div>
 
-    </main>
+        <div class="col-md-6 col-lg-4">
+            <a href="/mentor/requests" class="action-card">
+                <i class="fas fa-envelope-open-text"></i>
+                <h5>View Requests</h5>
+                </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a href="/mentor/questionnaires" class="action-card">
+                <i class="fas fa-clipboard-list"></i>
+                <h5>View Questionnaires</h5>
+               </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a href="/mentor/responses" class="action-card">
+                <i class="fas fa-reply-all"></i>
+                <h5>Respond to Sessions</h5>
+                </a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Developer Burnout Risk Predictor &copy; 2026
+    </div>
+
+</div>
 
 </body>
 </html>

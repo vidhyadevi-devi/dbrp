@@ -1,6 +1,3 @@
-
-/* RESET */
-
 * {
     margin: 0;
     padding: 0;
@@ -271,7 +268,9 @@ button {
     outline: 2px solid #ffe9a8;
     outline-offset: 2px;
 }
+
 /* LOGOUT BUTTON */
+
 .sidebar a.logout {
     display: flex;
     align-items: center;
@@ -293,13 +292,11 @@ button {
     transition: background-color 0.2s ease;
 }
 
-/* HOVER EFFECT */
 .sidebar a.logout:hover {
     background-color: #bd354b;
     color: #ffffff;
 }
 
-/* LOGOUT ICON */
 .sidebar a.logout svg {
     width: 18px;
     height: 18px;
@@ -1051,4 +1048,69 @@ tbody tr:hover { background: #faf7ff; }
 .table-wrap::-webkit-scrollbar-thumb {
     background: #b9a4d4;
     border-radius: 10px;
+}
+
+/* ========================================
+   MENTAL WELLNESS MODULE
+======================================== */
+
+/* Wellness panel headings */
+
+#wellness-games h2,
+#wellness-questionnaire h2,
+#wellness-results h2 {
+    color: var(--purple-dark);
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+/* Wellness panel descriptions */
+
+#wellness-games .muted,
+#wellness-questionnaire .muted,
+#wellness-results .muted {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* Placeholder area for features to be added later */
+
+.wellness-placeholder {
+    margin-top: 22px;
+    padding: 30px;
+    background: var(--purple-light);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.wellness-placeholder h3 {
+    color: var(--purple-dark);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.wellness-placeholder p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Wellness submenu active state */
+
+.submenu-link[data-panel="wellness-games"].active,
+.submenu-link[data-panel="wellness-questionnaire"].active,
+.submenu-link[data-panel="wellness-results"].active {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* Wellness submenu hover */
+
+.submenu-link[data-panel="wellness-games"]:hover,
+.submenu-link[data-panel="wellness-questionnaire"]:hover,
+.submenu-link[data-panel="wellness-results"]:hover {
+    background: #ffffff1a;
+    color: var(--white);
 }

@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> View Requests</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f5fb;
+            color: #333;
+        }
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(180deg, #302b63, #24204f);
+            color: white;
+            padding: 25px 15px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+            color: #c8b6ff;
+        }
+
+        .brand h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .menu-link,
+        .menu-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            color: #e7e5f5;
+            text-decoration: none;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .menu-link:hover,
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+        }
+
+        .menu-link.active {
+            background: #7867d8;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-link i,
+        .menu-toggle i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .menu-toggle {
+            font-weight: 600;
+            cursor: default;
+            margin-top: 2px;
+            margin-bottom: 4px;
+        }
+
+        .submenu {
+            display: block;
+            padding-left: 15px;
+            margin: 0 0 8px;
+        }
+
+        .submenu .menu-link {
+            font-size: 13px;
+            padding: 10px 12px;
+            margin-bottom: 5px;
+        }
+
+        .submenu .menu-link i {
+            font-size: 12px;
+        }
+
+        .logout-link {
+            margin-top: auto;
+            margin-bottom: 15px;
+            background: #dc4f68;
+            color: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .logout-link:hover {
+            background: #c93e57;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .topbar h4 {
+            margin: 0;
+            color: #302b63;
+            font-weight: 700;
+        }
+
+        .section-title {
+            color: #302b63;
+            font-weight: 700;
+            margin: 30px 0 18px;
+        }
+
+        /* SESSION REQUEST CARDS */
+
+        .request-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            margin-bottom: 20px;
+            transition: 0.25s;
+        }
+
+        .request-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(48, 43, 99, 0.08);
+        }
+
+        .request-card h5 {
+            color: #302b63;
+            font-weight: 700;
+        }
+
+        .request-info {
+            color: #666;
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        .request-info p {
+            margin-bottom: 10px;
+        }
+
+        .request-info strong {
+            color: #302b63;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-pending {
+            background: #fff1df;
+            color: #d88720;
+        }
+
+        .status-accepted {
+            background: #e5f8ed;
+            color: #28a164;
+        }
+
+        .status-rejected {
+            background: #ffe5e9;
+            color: #dc4f68;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-accept {
+            background: #28a164;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-accept:hover {
+            background: #218653;
+            color: white;
+        }
+
+        .btn-reject {
+            background: #dc4f68;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-reject:hover {
+            background: #c93e57;
+            color: white;
+        }
+
+        .empty-card {
+            background: white;
+            padding: 45px 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .empty-card i {
+            font-size: 45px;
+            color: #7867d8;
+            margin-bottom: 18px;
+        }
+
+        .empty-card h5 {
+            color: #302b63;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: #7867d8;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: 0.25s;
+        }
+
+        .back-btn:hover {
+            background: #6252bd;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            padding: 25px 0 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR: SAME AS MENTOR DASHBOARD -->
+
+<div class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fas fa-user-graduate"></i>
+        </div>
+        <h3>Mentor Dashboard</h3>
+    </div>
+
+    <a href="/mentor/dashboard" class="menu-link">
+        <i class="fas fa-home"></i>
+        <span>Dashboard Home</span>
+    </a>
+
+    <div class="menu-toggle">
+        <i class="fas fa-user-circle"></i>
+        <span>Mentor Profile</span>
+    </div>
+
+    <div class="submenu">
+
+        <a href="/mentor/view-profile" class="menu-link">
+            <i class="fas fa-eye"></i>
+            <span>View Profile</span>
+        </a>
+
+        <a href="/mentor/edit-profile" class="menu-link">
+            <i class="fas fa-edit"></i>
+            <span>Edit Profile</span>
+        </a>
+
+    </div>
+
+    <div class="menu-toggle">
+        <i class="fas fa-calendar-check"></i>
+        <span>Sessions</span>
+    </div>
+
+    <div class="submenu">
+
+        <a href="/mentor/availability" class="menu-link">
+            <i class="fas fa-clock"></i>
+            <span>Set Availability</span>
+        </a>
+
+        <a href="/mentor/requests" class="menu-link active">
+            <i class="fas fa-envelope"></i>
+            <span>View Requests</span>
+        </a>
+
+        <a href="/mentor/questionnaires" class="menu-link">
+            <i class="fas fa-clipboard-list"></i>
+            <span>View Questionnaires</span>
+        </a>
+
+        <a href="/mentor/responses" class="menu-link">
+            <i class="fas fa-reply"></i>
+            <span>Respond to Sessions</span>
+        </a>
+
+    </div>
+
+    <a href="/mentor/logout" class="menu-link logout-link">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+    </a>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <div class="topbar">
+        <h4>
+            <i class="fas fa-envelope-open-text me-2"></i>
+            Mentor Session Requests
+        </h4>
+    </div>
+
+
+    <h4 class="section-title">
+        <i class="fas fa-calendar-check me-2"></i>
+        User Session Requests
+    </h4>
+
+
+    {% if requests_list %}
+
+        {% for item in requests_list %}
+
+        <div class="request-card">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <h5 class="mb-0">
+                    <i class="fas fa-user-circle me-2"></i>
+                    {{ item.user.firstname }} {{ item.user.lastname }}
+                </h5>
+
+                {% set current_status = item.status|lower %}
+
+                {% if current_status == "accepted" %}
+
+                    <span class="status status-accepted">
+                        Accepted
+                    </span>
+
+                {% elif current_status == "rejected" %}
+
+                    <span class="status status-rejected">
+                        Rejected
+                    </span>
+
+                {% else %}
+
+                    <span class="status status-pending">
+                        {{ item.status }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="request-info">
+
+                <p>
+                    <strong>Username:</strong>
+                    {{ item.username }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ item.user.email }}
+                </p>
+
+                <p>
+                    <strong>Requested Day:</strong>
+                    {{ item.availability_slot.day }}
+                </p>
+
+                <p>
+                    <strong>Session Time:</strong>
+                    {{ item.availability_slot.start_time }}
+                    - {{ item.availability_slot.end_time }}
+                </p>
+
+                <p>
+                    <strong>Session Duration:</strong>
+                    {{ item.availability_slot.session_duration }} minutes
+                </p>
+
+                <p>
+                    <strong>Requested At:</strong>
+                    {{ item.requested_at }}
+                </p>
+
+                <p>
+                    <strong>Message:</strong>
+
+                    {% if item.message %}
+                        {{ item.message }}
+                    {% else %}
+                        No message provided.
+                    {% endif %}
+                </p>
+
+            </div>
+
+
+            {% if current_status == "pending" %}
+
+            <div class="action-buttons">
+
+                <form method="POST"
+                      action="/mentor/requests/{{ item.request_id }}/accept">
+
+                    <button type="submit" class="btn-accept">
+                        <i class="fas fa-check me-2"></i>
+                        Accept
+                    </button>
+
+                </form>
+
+
+                <form method="POST"
+                      action="/mentor/requests/{{ item.request_id }}/reject">
+
+                    <button type="submit" class="btn-reject">
+                        <i class="fas fa-times me-2"></i>
+                        Reject
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-card">
+
+            <i class="fas fa-inbox"></i>
+
+            <h5>No Session Requests Yet</h5>
+
+            <p class="text-muted mb-0">
+                When users request a session with you,
+                their requests will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <a href="/mentor/dashboard" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Back to Dashboard
+    </a>
+
+
+    <div class="footer">
+        Developer Burnout Risk Predictor &copy; 2026
+    </div>
+
+</div>
+
+</body>
+</html>

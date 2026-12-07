@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,89 +6,516 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Burnout Prediction Result</title>
 
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/js/dashboard.js" defer></script>
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f4f6;
-            margin: 0;
-            padding: 40px 15px;
+        /* Dashboard Home menu link */
+        .menu .menu-single {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px 14px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: #5d477b;
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: 0.2s ease;
         }
 
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: white;
+        .menu .menu-single:hover {
+            background: #684f89;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .menu .menu-single .mi {
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        /* Result page content */
+        .result-page-content {
+            width: 100%;
+            max-width: 1500px;
+            box-sizing: border-box;
+        }
+
+        .result-box {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
             padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+            box-sizing: border-box;
         }
 
-        h1 {
+        .result-box h2 {
+            margin: 0 0 10px;
+            color: var(--purple-dark);
+            font-size: 25px;
             text-align: center;
-            color: #263238;
         }
 
-        .risk {
+        .result-description {
+            margin: 0 0 25px;
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .welcome-message {
+            margin: 20px 0;
+            color: var(--text);
+            font-size: 15px;
+            text-align: center;
+        }
+
+        /* Risk result */
+        .risk-result {
+            padding: 22px;
+            margin: 22px 0 28px;
+            border-radius: 13px;
             text-align: center;
             font-size: 28px;
-            font-weight: bold;
-            margin: 25px 0;
+            font-weight: 800;
         }
 
-        .High { color: #dc2626; }
-        .Medium { color: #d97706; }
-        .Low { color: #16a34a; }
-
-        .details p {
-            padding: 10px;
-            border-bottom: 1px solid #eee;
+        .risk-result.High {
+            background: #fdeaea;
+            color: #dc2626;
+            border: 1px solid #f5caca;
         }
 
-        .buttons {
+        .risk-result.Medium {
+            background: #fff5dc;
+            color: #d97706;
+            border: 1px solid #f4dfaa;
+        }
+
+        .risk-result.Low {
+            background: #e7f7ed;
+            color: #16a34a;
+            border: 1px solid #c5e8d0;
+        }
+
+        /* Submitted details */
+        .details-section h3 {
+            margin: 0 0 15px;
+            color: var(--purple-dark);
+            font-size: 19px;
+        }
+
+        .details-list {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .details-list p {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 16px;
+            margin: 0;
+            border-bottom: 1px solid #eee8f5;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .details-list p:last-child {
+            border-bottom: none;
+        }
+
+        .details-list strong {
+            color: var(--purple-dark);
+        }
+
+        .detail-value {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        /* Action buttons */
+        .result-actions {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            margin-top: 28px;
+        }
+
+        .result-actions a {
+            flex: 1;
+            min-width: 0;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
             text-align: center;
-            margin-top: 25px;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: 0.2s ease;
         }
 
-        a {
-            display: inline-block;
-            padding: 12px 18px;
-            margin: 5px;
-            background: #2563eb;
-            color: white;
+        .result-actions a:hover {
+            background: linear-gradient(135deg, #60349f, #8050bd);
+            color: #ffffff;
             text-decoration: none;
-            border-radius: 6px;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(112, 65, 181, 0.22);
+        }
+
+        @media (max-width: 600px) {
+            .result-box {
+                padding: 18px;
+            }
+
+            .risk-result {
+                font-size: 23px;
+            }
+
+            .details-list p {
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .result-actions {
+                gap: 10px;
+            }
+
+            .result-actions a {
+                padding: 11px 7px;
+                font-size: 12px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>Burnout Prediction Result</h1>
 
-        <p>Hello, {{ user.firstname }}!</p>
+<div class="layout">
 
-        <div class="risk {{ prediction.risk_level }}">
-            {{ prediction.risk_level }} Risk
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="profile-mini">
+            <span class="avatar">
+                {{ user.firstname[0]|upper }}
+            </span>
+
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <small>Developer</small>
+            </div>
         </div>
 
-        <div class="details">
-            <h3>Your Submitted Details</h3>
+        <nav class="menu">
 
-            <p>Day Type: {{ prediction.day_type }}</p>
-            <p>Work Hours: {{ prediction.work_hours }}</p>
-            <p>Screen Time: {{ prediction.screen_time }}</p>
-            <p>Meetings: {{ prediction.meetings }}</p>
-            <p>Breaks Taken: {{ prediction.breaks }}</p>
-            <p>After-hours Work: {{ prediction.after_hours_work }}</p>
-            <p>Sleep Hours: {{ prediction.sleep_hours }}</p>
-            <p>Task Completion: {{ prediction.task_completion }}%</p>
-        </div>
+            <a href="/dashboard" class="menu-single">
+                <span class="mi">🏠</span>
+                Dashboard Home
+            </a>
 
-        <div class="buttons">
-            <a href="/predict">Predict Again</a>
-            <a href="/dashboard">Back to Dashboard</a>
-        </div>
+            <!-- User Profile -->
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">👤</span>
+                    User Profile
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/profile/view" class="submenu-link">
+                        View Profile
+                    </a>
+
+                    <a href="/profile/edit" class="submenu-link">
+                        Edit Profile
+                    </a>
+                </div>
+            </div>
+
+            <!-- Risk Prediction -->
+            <div class="group open">
+                <button type="button" class="group-head">
+                    <span class="mi">🎯</span>
+                    Risk Prediction
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/predict" class="submenu-link">
+                        Enter Work Details
+                    </a>
+
+                    <a href="/prediction-result" class="submenu-link active">
+                        Prediction Result
+                    </a>
+                </div>
+            </div>
+
+            <!-- Visualization -->
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">📊</span>
+                    Visualization
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/visualization" class="submenu-link">
+                        Charts &amp; Graphs
+                    </a>
+
+                    <a href="/dashboard?panel=history" class="submenu-link">
+                        History Table
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mentor Support -->
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">🤝</span>
+                    Mentor Support
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/available-mentors" class="submenu-link">
+                        Available Mentors
+                    </a>
+
+                    <a href="/my-session-requests" class="submenu-link">
+                        My Requests
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mental Wellness -->
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">🧠</span>
+                    Mental Wellness
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/dashboard?panel=wellness-games"
+                       class="submenu-link">
+                        Wellness Games
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-questionnaire"
+                       class="submenu-link">
+                        Wellness Questionnaire
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-results"
+                       class="submenu-link">
+                        Wellness Results
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">💡</span>
+                    Recommendations
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/dashboard?panel=suggestions"
+                       class="submenu-link">
+                        Suggestions
+                    </a>
+
+                    <a href="/dashboard?panel=notifications"
+                       class="submenu-link">
+                        Notifications
+                    </a>
+                </div>
+            </div>
+
+        </nav>
+
+        <!-- Logout -->
+        <a href="/logout" class="logout">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 width="18"
+                 height="18"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M10 17l5-5-5-5"></path>
+                <path d="M15 12H3"></path>
+                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+
+            </svg>
+
+            <span>Logout</span>
+
+        </a>
+
+    </aside>
+
+    <!-- Main section -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <h1>Prediction Result</h1>
+
+            <div class="top-right">
+
+                <span class="hello">
+                    Welcome, {{ user.firstname }}
+                </span>
+
+                <span class="avatar">
+                    {{ user.firstname[0]|upper }}
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Page content -->
+        <main class="content">
+
+            <div class="result-page-content">
+
+                <div class="result-box">
+
+                    <h2>Burnout Prediction Result</h2>
+
+                    <p class="result-description">
+                        Your burnout risk prediction is displayed below
+                        based on the work details you submitted.
+                    </p>
+
+                    <p class="welcome-message">
+                        Hello, {{ user.firstname }}!
+                    </p>
+
+                    <div class="risk-result {{ prediction.risk_level }}">
+                        {{ prediction.risk_level }} Risk
+                    </div>
+
+                    <div class="details-section">
+
+                        <h3>Your Submitted Details</h3>
+
+                        <div class="details-list">
+
+                            <p>
+                                <strong>Day Type:</strong>
+                                <span class="detail-value">
+                                    {{ prediction.day_type }}
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Work Hours:</strong>
+                                <span class="detail-value">
+                                    {{ prediction.work_hours }}
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Screen Time:</strong>
+                                <span class="detail-value">
+                                    {{ prediction.screen_time }}
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Meetings:</strong>
+                                <span class="detail-value">
+                                    {{ prediction.meetings }}
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Breaks Taken:</strong>
+                                <span class="detail-value">
+                                    {{ prediction.breaks }}
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>After-hours Work:</strong>
+                                <span class="detail-value">
+                                    {{ prediction.after_hours_work }}
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Sleep Hours:</strong>
+                                <span class="detail-value">
+                                    {{ prediction.sleep_hours }}
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Task Completion:</strong>
+                                <span class="detail-value">
+                                    {{ prediction.task_completion }}%
+                                </span>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="result-actions">
+
+                        <a href="/predict">
+                            Predict Again
+                        </a>
+
+                        <a href="/dashboard">
+                            Back to Dashboard
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
     </div>
+
+</div>
+
 </body>
 </html>
-```

@@ -1,5 +1,13 @@
-
-from sqlalchemy import (Boolean,Column,DateTime,Float,ForeignKey,Integer,String,Text,func,
+from sqlalchemy import (
+    Boolean,
+    Column,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    func,
 )
 from sqlalchemy.orm import relationship
 
@@ -116,7 +124,6 @@ class Mentor(Base):
         autoincrement=True
     )
 
-    # Mentor login details
     username = Column(
         String(50),
         nullable=False,
@@ -126,7 +133,6 @@ class Mentor(Base):
 
     password = Column(String(255), nullable=False)
 
-    # Mentor profile details
     name = Column(String(150), nullable=False)
     role = Column(String(100), nullable=False)
     availability = Column(Text, nullable=False)
@@ -200,6 +206,12 @@ class SessionRequest(Base):
         nullable=False
     )
 
+    availability_id = Column(
+        Integer,
+        ForeignKey("mentor_availability.id", ondelete="RESTRICT"),
+        nullable=False
+    )
+
     message = Column(Text, nullable=True)
 
     status = Column(
@@ -223,3 +235,240 @@ class SessionRequest(Base):
         "Mentor",
         back_populates="session_requests"
     )
+
+    availability_slot = relationship(
+        "MentorAvailability"
+    )
+
+    # Relationship with mentor response
+    mentor_response = relationship(
+        "MentorResponse",
+        back_populates="session_request",
+        uselist=False,
+        cascade="all, delete-orphan"
+    )
+
+
+# ==========================================
+# MENTOR RESPONSE TABLE
+# ==========================================
+
+class MentorResponse(Base):
+    __tablename__ = "mentor_responses"
+
+    id = Column(
+        Integer,
+        primary_key=True,
+        autoincrement=True
+    )
+
+    request_id = Column(
+        Integer,
+        ForeignKey(
+            "session_requests_table.request_id",
+            ondelete="CASCADE"
+        ),
+        nullable=False,
+        unique=True
+    )
+
+    mentor_id = Column(
+        Integer,
+        ForeignKey("mentor_table.mentor_id", ondelete="CASCADE"),
+        nullable=False
+    )
+
+    username = Column(
+        String(50),
+        ForeignKey("reg_table.username", ondelete="CASCADE"),
+        nullable=False
+    )
+
+    response_text = Column(Text, nullable=False)
+
+    responded_at = Column(
+        DateTime,
+        server_default=func.now(),
+        nullable=False
+    )
+
+    session_request = relationship(
+        "SessionRequest",
+        back_populates="mentor_response"
+    )
+
+    mentor = relationship("Mentor")
+    user = relationship("User")
+
+
+# ==========================================
+# WELLNESS GAME TABLE
+# ==========================================
+
+class WellnessGame(Base):
+    __tablename__ = "wellness_games"
+
+    game_id = Column(
+        Integer,
+        primary_key=True,
+        autoincrement=True
+    )
+
+    game_name = Column(String(100), nullable=False)
+    game_type = Column(String(50), nullable=False)
+    description = Column(Text, nullable=True)
+
+    progress_records = relationship(
+        "WellnessProgress",
+        back_populates="game",
+        cascade="all, delete-orphan"
+    )
+
+
+# ==========================================
+# WELLNESS PROGRESS TABLE
+# ==========================================
+
+class WellnessProgress(Base):
+    __tablename__ = "wellness_progress"
+
+    id = Column(
+        Integer,
+        primary_key=True,
+        autoincrement=True
+    )
+
+    username = Column(
+        String(50),
+        ForeignKey("reg_table.username", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    game_id = Column(
+        Integer,
+        ForeignKey("wellness_games.game_id", ondelete="CASCADE"),
+        nullable=False
+    )
+
+    score = Column(Integer, nullable=False)
+    progress = Column(Integer, default=0, nullable=False)
+
+    played_at = Column(
+        DateTime,
+        server_default=func.now(),
+        nullable=False
+    )
+
+    user = relationship("User")
+
+    game = relationship(
+        "WellnessGame",
+        back_populates="progress_records"
+    )
+
+
+# ==========================================
+# WELLNESS QUESTIONNAIRE TABLE
+# ==========================================
+
+class WellnessQuestionnaire(Base):
+    __tablename__ = "question_table"
+
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True,
+        autoincrement=True
+    )
+
+    username = Column(
+        String(50),
+        ForeignKey("reg_table.username", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    stress = Column(Integer, nullable=False)
+    mood = Column(Integer, nullable=False)
+    anxiety = Column(Integer, nullable=False)
+    sleep = Column(Integer, nullable=False)
+    energy = Column(Integer, nullable=False)
+    work_life_balance = Column(Integer, nullable=False)
+    concentration = Column(Integer, nullable=False)
+    social_support = Column(Integer, nullable=False)
+    work_pressure = Column(Integer, nullable=False)
+    overall_wellness = Column(Integer, nullable=False)
+
+    submitted_at = Column(
+        DateTime,
+        server_default=func.now(),
+        nullable=False
+    )
+
+    user = relationship("User")
+
+# ==========================================
+# SUGGESTION TABLE
+# ==========================================
+
+class Suggestion(Base):
+    __tablename__ = "suggestions"
+
+    suggestion_id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    username = Column(
+        String(50),
+        ForeignKey("reg_table.username", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    suggestion_text = Column(Text, nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now()
+    )
+
+    user = relationship("User")
+
+
+# ==========================================
+# NOTIFICATION TABLE
+# ==========================================
+
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    notification_id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    username = Column(
+        String(50),
+        ForeignKey("reg_table.username", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    notification_text = Column(Text, nullable=False)
+
+    is_read = Column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now()
+    )
+
+    user = relationship("User")

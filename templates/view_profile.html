@@ -1,127 +1,464 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>View Profile</title>
 
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/js/dashboard.js" defer></script>
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f5f9;
-            padding: 30px 15px;
-            margin: 0;
+        /* Dashboard Home menu */
+        .menu .menu-single {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px 14px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: #5d477b;
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: 0.2s ease;
         }
 
-        .container {
-            max-width: 600px;
-            margin: auto;
-            padding: 30px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        .menu .menu-single:hover {
+            background: #684f89;
+            color: #ffffff;
         }
 
-        h2 {
+        .menu .menu-single .mi {
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        /* Main profile content */
+        .profile-page-content {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        /* Profile card */
+        .profile-card {
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+            box-sizing: border-box;
+        }
+
+        /* Profile card heading */
+        .profile-card-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
-            color: #243b65;
+            padding-bottom: 22px;
             margin-bottom: 25px;
         }
 
-        .field {
-            padding: 13px;
-            margin-bottom: 12px;
-            background: #f5f7fb;
-            border-radius: 7px;
-        }
-
-        .field label {
-            display: block;
-            font-size: 13px;
-            color: #68758a;
-            margin-bottom: 6px;
-        }
-
-        .field p {
-            margin: 0;
-            font-weight: bold;
-            color: #263247;
-        }
-
-        .buttons {
+        .profile-avatar {
+            width: 65px;
+            height: 65px;
             display: flex;
-            gap: 12px;
-            margin-top: 25px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
         }
 
-        a {
+        .profile-card-heading h2 {
+            margin: 0 0 8px;
+            color: var(--purple-dark);
+            font-size: 22px;
+        }
+
+        .profile-card-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Profile information rows */
+        .profile-details {
+            width: 100%;
+        }
+
+        .profile-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 49px;
+            padding: 12px 6px;
+            border-bottom: 1px solid #e5e1eb;
+            box-sizing: border-box;
+        }
+
+        .profile-row label {
+            color: #5c566b;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .profile-row p {
+            margin: 0;
+            color: #353044;
+            font-size: 14px;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        /* Action buttons */
+        .profile-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .profile-actions a {
             flex: 1;
-            padding: 12px;
-            text-align: center;
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
             text-decoration: none;
-            border-radius: 7px;
-            background: #3867d6;
-            color: white;
+            text-align: center;
+            box-sizing: border-box;
+            transition: 0.2s ease;
         }
 
-        a.back {
-            background: #e7eaf0;
-            color: #263247;
+        .profile-actions a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(112, 65, 181, 0.22);
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="layout">
 
-    <h2>Developer Profile</h2>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
 
-    <div class="field">
-        <label>Username</label>
-        <p>{{ user.username }}</p>
-    </div>
+        <div class="profile-mini">
 
-    <div class="field">
-        <label>First Name</label>
-        <p>{{ user.firstname }}</p>
-    </div>
+            <span class="avatar">
+                {{ user.firstname[0]|upper if user.firstname else 'U' }}
+            </span>
 
-    <div class="field">
-        <label>Last Name</label>
-        <p>{{ user.lastname }}</p>
-    </div>
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <small>Developer</small>
+            </div>
 
-    <div class="field">
-        <label>Gender</label>
-        <p>
-            {% if user.gender %}
-                Male
-            {% else %}
-                Female
-            {% endif %}
-        </p>
-    </div>
+        </div>
 
-    <div class="field">
-        <label>Email Address</label>
-        <p>{{ user.email }}</p>
-    </div>
+        <nav class="menu">
 
-    <div class="field">
-        <label>Mobile Number</label>
-        <p>{{ user.mobile_no }}</p>
-    </div>
+            <!-- Dashboard Home -->
+            <a href="/dashboard" class="menu-single">
+                <span class="mi">🏠</span>
+                Dashboard Home
+            </a>
 
-    <div class="field">
-        <label>Password</label>
-        <p>********</p>
-    </div>
+            <!-- User Profile -->
+            <div class="group open">
 
-    <div class="buttons">
-        <a href="/profile/edit">Edit Profile</a>
-        <a href="/dashboard" class="back">Back</a>
+                <button type="button" class="group-head">
+                    <span class="mi">👤</span>
+                    User Profile
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/profile/view" class="submenu-link active">
+                        View Profile
+                    </a>
+
+                    <a href="/profile/edit" class="submenu-link">
+                        Edit Profile
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Risk Prediction -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🎯</span>
+                    Risk Prediction
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/predict" class="submenu-link">
+                        Enter Work Details
+                    </a>
+
+                    <a href="/prediction-result" class="submenu-link">
+                        Prediction Result
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Visualization -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">📊</span>
+                    Visualization
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/visualization" class="submenu-link">
+                        Charts &amp; Graphs
+                    </a>
+
+                    <a href="/dashboard?panel=history" class="submenu-link">
+                        History Table
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Mentor Support -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🤝</span>
+                    Mentor Support
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/available-mentors" class="submenu-link">
+                        Available Mentors
+                    </a>
+
+                    <a href="/my-session-requests" class="submenu-link">
+                        My Requests
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Mental Wellness -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🧠</span>
+                    Mental Wellness
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/dashboard?panel=wellness-games" class="submenu-link">
+                        Wellness Games
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-questionnaire" class="submenu-link">
+                        Wellness Questionnaire
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-results" class="submenu-link">
+                        Wellness Results
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Recommendations -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">💡</span>
+                    Recommendations
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/dashboard?panel=suggestions" class="submenu-link">
+                        Suggestions
+                    </a>
+
+                    <a href="/dashboard?panel=notifications" class="submenu-link">
+                        Notifications
+                    </a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- Logout -->
+        <a href="/logout" class="logout">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 width="18"
+                 height="18"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M10 17l5-5-5-5"></path>
+                <path d="M15 12H3"></path>
+                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+
+            </svg>
+
+            <span>Logout</span>
+
+        </a>
+
+    </aside>
+
+    <!-- Main section -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <h1>View Profile</h1>
+
+            <div class="top-right">
+
+                <span class="hello">
+                    Welcome, {{ user.firstname }}
+                </span>
+
+                <span class="avatar">
+                    {{ user.firstname[0]|upper if user.firstname else 'U' }}
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Page content -->
+        <main class="content">
+
+            <div class="profile-page-content">
+
+                <div class="profile-card">
+
+                    <!-- Profile heading -->
+                    <div class="profile-card-heading">
+
+                        <div class="profile-avatar">
+                            {{ user.firstname[0]|upper if user.firstname else 'U' }}
+                        </div>
+
+                        <h2>My Profile</h2>
+
+                        <p>Your account information</p>
+
+                    </div>
+
+                    <!-- Profile details -->
+                    <div class="profile-details">
+
+                        <div class="profile-row">
+                            <label>Username:</label>
+                            <p>{{ user.username }}</p>
+                        </div>
+
+                        <div class="profile-row">
+                            <label>First Name:</label>
+                            <p>{{ user.firstname }}</p>
+                        </div>
+
+                        <div class="profile-row">
+                            <label>Last Name:</label>
+                            <p>{{ user.lastname }}</p>
+                        </div>
+
+                        <div class="profile-row">
+                            <label>Gender:</label>
+                            <p>
+                                {% if user.gender %}
+                                    Male
+                                {% else %}
+                                    Female
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <div class="profile-row">
+                            <label>Email:</label>
+                            <p>{{ user.email }}</p>
+                        </div>
+
+                        <div class="profile-row">
+                            <label>Mobile:</label>
+                            <p>{{ user.mobile_no }}</p>
+                        </div>
+
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="profile-actions">
+
+                        <a href="/profile/edit">
+                            Edit Profile
+                        </a>
+
+                        <a href="/dashboard">
+                            Back to Dashboard
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
     </div>
 
 </div>

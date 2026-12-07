@@ -4,195 +4,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Available Mentors</title>
+    <title>Notifications</title>
 
-    <!-- Dashboard stylesheet -->
     <link rel="stylesheet" href="/static/dashboard.css">
-
-    <!-- Dashboard JavaScript for sidebar menu interactions -->
     <script src="/static/js/dashboard.js" defer></script>
 
-    <!-- Available Mentors page styling -->
     <style>
-        /* ==============================
-           PAGE LAYOUT
-        ============================== */
+        /* DASHBOARD HOME MENU - SAME AS AVAILABLE MENTORS PAGE */
 
-        .layout {
+        .menu .menu-single {
             display: flex;
-            min-height: 100vh;
+            align-items: center;
+            gap: 12px;
             width: 100%;
+            padding: 15px 14px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: #5d477b;
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: 0.2s ease;
         }
 
-        .main {
+        .menu .menu-single:hover {
+            background: #684f89;
+            color: #ffffff;
+        }
+
+        .menu .menu-single .mi {
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        /* NOTIFICATION PAGE */
+
+        .notification-page-content {
+            width: 100%;
+            max-width: 1500px;
+            box-sizing: border-box;
+        }
+
+        .notification-heading {
+            margin-bottom: 22px;
+        }
+
+        .notification-heading h2 {
+            color: var(--purple-dark);
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .notification-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .notification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+            margin-top: 20px;
+        }
+
+        .notification-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 17px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+        }
+
+        .notification-card.unread {
+            border-left: 5px solid #7142b5;
+            background: #fcfaff;
+        }
+
+        .notification-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #eee8fa;
+            font-size: 22px;
+        }
+
+        .notification-content {
             flex: 1;
             min-width: 0;
         }
 
-        .main .content {
-            width: 100%;
-            max-width: 100%;
-            box-sizing: border-box;
-        }
-
-        .mentor-page-content {
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        /* ==============================
-           MENTOR CARDS
-        ============================== */
-
-        .mentor-page-content .cards {
-            display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(300px, 1fr)
-            );
-            gap: 24px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .mentor-page-content .card {
-            width: 100%;
-            min-width: 0;
-            box-sizing: border-box;
-            padding: 24px;
-            border-radius: 16px;
-        }
-
-        .mentor-page-content .card h3 {
-            font-size: 21px;
-            font-weight: 700;
-            margin: 14px 0;
-            color: #30256f;
-        }
-
-        .mentor-page-content .card p {
-            font-size: 15px;
+        .notification-content p {
+            margin: 3px 0 12px;
+            color: var(--text);
+            font-size: 14px;
             line-height: 1.7;
-            margin: 12px 0;
+            overflow-wrap: anywhere;
         }
 
-        .mentor-page-content .card h4 {
-            font-size: 17px;
-            font-weight: 700;
-            margin: 22px 0 12px;
+        .notification-content small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 9px;
         }
 
-        /* ==============================
-           AVAILABILITY TABLE
-        ============================== */
-
-        .mentor-page-content .table-wrap {
-            width: 100%;
-            overflow-x: auto;
-            box-sizing: border-box;
-            border-radius: 10px;
-        }
-
-        .mentor-page-content table {
-            width: 100%;
-            min-width: 500px;
-            border-collapse: collapse;
-            table-layout: auto;
-        }
-
-        .mentor-page-content th {
+        .read-status {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
             background: #eee8fa;
-            color: #493080;
-            padding: 14px 12px;
-            text-align: left;
-            font-size: 14px;
+            color: #5945a0;
+            font-size: 11px;
             font-weight: 700;
         }
 
-        .mentor-page-content td {
-            padding: 14px 12px;
-            text-align: left;
-            font-size: 14px;
-            border-bottom: 1px solid #e9e2f4;
+        .notification-card.unread .read-status {
+            background: #fff0d8;
+            color: #8a5b00;
         }
 
-        /* ==============================
-           BACK TO DASHBOARD BUTTON
-        ============================== */
+        /* MARK AS READ BUTTON */
 
-        .mentor-page-content .hero-btns {
-            display: flex;
-            justify-content: flex-start;
-            margin-top: 25px;
-            margin-bottom: 20px;
-        }
-
-        .mentor-page-content .hero-btns .go {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 13px 22px;
-            background: #7160dc;
-            color: #ffffff !important;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 600;
-            border-radius: 10px;
+        .mark-read-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 9px 16px;
             border: none;
-            transition: background 0.2s ease,
-                        transform 0.2s ease;
+            border-radius: 8px;
+            background: #7142b5;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
         }
 
-        .mentor-page-content .hero-btns .go:hover {
-            background: #5945c5;
+        .mark-read-btn:hover {
+            background: #5945a0;
             transform: translateY(-1px);
         }
 
-        /* ==============================
-           EMPTY STATE
-        ============================== */
+        /* EMPTY NOTIFICATION MESSAGE */
 
-        .mentor-page-content .box {
-            padding: 25px;
-            border-radius: 16px;
+        .notification-empty {
+            padding: 38px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+            text-align: center;
         }
 
-        .mentor-page-content .box h2 {
-            font-size: 22px;
-            margin-bottom: 12px;
+        .notification-empty h3 {
+            margin: 15px 0 9px;
+            color: var(--purple-dark);
         }
 
-        .mentor-page-content .box p {
-            font-size: 15px;
+        .notification-empty p {
+            color: var(--muted);
             line-height: 1.7;
         }
 
-        /* ==============================
-           RESPONSIVE
-        ============================== */
+        /* BACK TO DASHBOARD BUTTON */
 
-        @media (max-width: 900px) {
-            .mentor-page-content .cards {
-                grid-template-columns: 1fr;
-            }
+        .notification-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 25px;
+            padding: 13px 22px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
         }
 
+        .notification-back:hover {
+            color: #ffffff;
+            background: #5945c5;
+            transform: translateY(-2px);
+        }
+
+        /* MOBILE RESPONSIVE */
+
         @media (max-width: 600px) {
-            .mentor-page-content .card {
-                padding: 18px;
-            }
-
-            .mentor-page-content .card h3 {
-                font-size: 19px;
-            }
-
-            .mentor-page-content .card p {
-                font-size: 14px;
-            }
-
-            .mentor-page-content .hero-btns .go {
-                width: 100%;
+            .notification-card {
+                padding: 16px;
+                gap: 12px;
             }
         }
     </style>
@@ -202,37 +212,36 @@
 
 <div class="layout">
 
-    <!-- ================= SIDEBAR ================= -->
+    <!-- SIDEBAR -->
+
     <aside class="sidebar" id="sidebar">
 
-        <!-- USER PROFILE -->
         <div class="profile-mini">
-
             <span class="avatar">
-                {{ user.firstname[0]|upper }}
+                {{ user.firstname[0]|upper if user.firstname else 'U' }}
             </span>
 
             <div>
                 <strong>{{ user.firstname }} {{ user.lastname }}</strong>
-                <p>Developer</p>
+                <small>Developer</small>
             </div>
-
         </div>
 
-        <!-- NAVIGATION -->
         <nav class="menu">
 
             <!-- DASHBOARD HOME -->
+
             <a href="/dashboard" class="menu-single">
                 <span class="mi">🏠</span>
                 Dashboard Home
             </a>
 
             <!-- USER PROFILE -->
-            <div class="group">
 
+            <div class="group">
                 <button type="button" class="group-head">
-                    <span>User Profile</span>
+                    <span class="mi">👤</span>
+                    User Profile
                     <i class="chev">›</i>
                 </button>
 
@@ -245,14 +254,14 @@
                         Edit Profile
                     </a>
                 </div>
-
             </div>
 
             <!-- RISK PREDICTION -->
-            <div class="group">
 
+            <div class="group">
                 <button type="button" class="group-head">
-                    <span>🎯 Risk Prediction</span>
+                    <span class="mi">🎯</span>
+                    Risk Prediction
                     <i class="chev">›</i>
                 </button>
 
@@ -265,14 +274,14 @@
                         Prediction Result
                     </a>
                 </div>
-
             </div>
 
             <!-- VISUALIZATION -->
-            <div class="group">
 
+            <div class="group">
                 <button type="button" class="group-head">
-                    <span>📊 Visualization</span>
+                    <span class="mi">📊</span>
+                    Visualization
                     <i class="chev">›</i>
                 </button>
 
@@ -281,93 +290,99 @@
                         Charts &amp; Graphs
                     </a>
 
-                    <a href="/dashboard" class="submenu-link">
+                    <a href="/dashboard?panel=history" class="submenu-link">
                         History Table
                     </a>
                 </div>
-
             </div>
 
             <!-- MENTOR SUPPORT -->
-            <div class="group">
 
+            <div class="group">
                 <button type="button" class="group-head">
-                    <span>🤝 Mentor Support</span>
+                    <span class="mi">🤝</span>
+                    Mentor Support
                     <i class="chev">›</i>
                 </button>
 
                 <div class="submenu">
-
-                    <a href="/available-mentors"
-                       class="submenu-link"
-                       style="font-weight: bold;">
+                    <a href="/available-mentors" class="submenu-link">
                         Available Mentors
                     </a>
 
-                    <a href="/dashboard" class="submenu-link">
-                        Request Session
+                    <a href="/my-session-requests" class="submenu-link">
+                        My Requests
                     </a>
-
                 </div>
-
             </div>
 
-            <!-- RECOMMENDATIONS -->
-            <div class="group">
+            <!-- MENTAL WELLNESS -->
 
+            <div class="group">
                 <button type="button" class="group-head">
-                    <span>💡 Recommendations</span>
+                    <span class="mi">🧠</span>
+                    Mental Wellness
                     <i class="chev">›</i>
                 </button>
 
                 <div class="submenu">
-                    <a href="/dashboard" class="submenu-link">
+                    <a href="/dashboard?panel=wellness-games"
+                       class="submenu-link">
+                        Wellness Games
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-questionnaire"
+                       class="submenu-link">
+                        Wellness Questionnaire
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-results"
+                       class="submenu-link">
+                        Wellness Results
+                    </a>
+                </div>
+            </div>
+
+            <!-- RECOMMENDATIONS -->
+
+            <div class="group open">
+                <button type="button" class="group-head">
+                    <span class="mi">💡</span>
+                    Recommendations
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/suggestions" class="submenu-link">
                         Suggestions
                     </a>
 
-                    <a href="/dashboard" class="submenu-link">
+                    <a href="/notifications" class="submenu-link active">
                         Notifications
                     </a>
                 </div>
-
             </div>
 
         </nav>
 
         <!-- LOGOUT -->
+
         <a href="/logout" class="logout">
-
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 24 24"
-                 width="18"
-                 height="18"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 aria-hidden="true">
-
-                <path d="M10 17l5-5-5-5"></path>
-                <path d="M15 12H3"></path>
-                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
-
-            </svg>
-
+            <span>↪</span>
             <span>Logout</span>
-
         </a>
 
     </aside>
 
+    <!-- MAIN CONTENT -->
 
-    <!-- ================= MAIN CONTENT ================= -->
     <div class="main">
 
         <!-- TOPBAR -->
+
         <header class="topbar">
 
-            <h1>Available Mentors</h1>
+            <h1>Notifications</h1>
 
             <div class="top-right">
 
@@ -376,100 +391,83 @@
                 </span>
 
                 <span class="avatar">
-                    {{ user.firstname[0]|upper }}
+                    {{ user.firstname[0]|upper if user.firstname else 'U' }}
                 </span>
 
             </div>
 
         </header>
 
+        <!-- NOTIFICATION CONTENT -->
 
-        <!-- PAGE CONTENT -->
         <main class="content">
 
-            <div class="mentor-page-content">
+            <div class="notification-page-content">
 
-                <!-- MENTOR LIST -->
-                {% if mentors %}
+                <div class="notification-heading">
 
-                    <div class="cards">
+                    <h2>Your Notifications</h2>
 
-                        {% for item in mentors %}
+                    <p>
+                        Important reminders and updates related to
+                        your wellness activities.
+                    </p>
 
-                            {% set mentor = item.mentor %}
-                            {% set availability = item.availability %}
+                </div>
 
-                            <div class="card">
+                <h2>Recent Notifications</h2>
 
-                                <!-- ICON -->
-                                <div class="ci">🤝</div>
+                {% if notifications %}
 
-                                <!-- NAME -->
-                                <h3>{{ mentor.name }}</h3>
+                    <div class="notification-list">
 
-                                <!-- ROLE -->
-                                <p>
-                                    <strong>Role:</strong>
-                                    {{ mentor.role }}
-                                </p>
+                        {% for notification in notifications %}
 
-                                <!-- GENERAL AVAILABILITY -->
-                                <p>
-                                    <strong>Availability:</strong>
-                                    {{ mentor.availability }}
-                                </p>
+                            <div class="notification-card
+                                {% if not notification.is_read %}unread{% endif %}">
 
-                                <!-- SCHEDULE -->
-                                <h4>Available Sessions</h4>
+                                <div class="notification-icon">
+                                    🔔
+                                </div>
 
-                                {% if availability %}
+                                <div class="notification-content">
 
-                                    <div class="table-wrap">
-
-                                        <table>
-
-                                            <thead>
-                                                <tr>
-                                                    <th>Day</th>
-                                                    <th>Time</th>
-                                                    <th>Duration</th>
-                                                </tr>
-                                            </thead>
-
-                                            <tbody>
-
-                                                {% for slot in availability %}
-
-                                                    <tr>
-                                                        <td>{{ slot.day }}</td>
-
-                                                        <td>
-                                                            {{ slot.start_time }}
-                                                            –
-                                                            {{ slot.end_time }}
-                                                        </td>
-
-                                                        <td>
-                                                            {{ slot.session_duration }}
-                                                            minutes
-                                                        </td>
-                                                    </tr>
-
-                                                {% endfor %}
-
-                                            </tbody>
-
-                                        </table>
-
-                                    </div>
-
-                                {% else %}
-
-                                    <p class="muted">
-                                        No schedule available.
+                                    <p>
+                                        {{ notification.notification_text }}
                                     </p>
 
-                                {% endif %}
+                                    <small>
+                                        {{ notification.created_at.strftime("%d-%m-%Y %I:%M %p")
+                                           if notification.created_at else "" }}
+                                    </small>
+
+                                    <span class="read-status">
+                                        {% if notification.is_read %}
+                                            Read
+                                        {% else %}
+                                            Unread
+                                        {% endif %}
+                                    </span>
+
+                                    {% if not notification.is_read %}
+
+                                        <form
+                                            method="POST"
+                                            action="/notifications/mark-read/{{ notification.notification_id }}"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="mark-read-btn"
+                                            >
+                                                Mark as Read
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+                                </div>
 
                             </div>
 
@@ -479,30 +477,26 @@
 
                 {% else %}
 
-                    <!-- NO MENTORS -->
-                    <div class="box">
+                    <div class="notification-empty">
 
-                        <div class="ci">🤝</div>
+                        <div class="notification-icon" style="margin:auto;">
+                            🔔
+                        </div>
 
-                        <h2>No Mentors Available</h2>
+                        <h3>No Notifications</h3>
 
-                        <p class="muted">
-                            No mentor profiles are available yet.
+                        <p>
+                            You don't have any notifications at the moment.
+                            New updates and reminders will appear here.
                         </p>
 
                     </div>
 
                 {% endif %}
 
-
-                <!-- BACK TO DASHBOARD -->
-                <div class="hero-btns">
-
-                    <a href="/dashboard" class="go">
-                        ← Back to Dashboard
-                    </a>
-
-                </div>
+                <a href="/dashboard" class="notification-back">
+                    ← Back to Dashboard
+                </a>
 
             </div>
 

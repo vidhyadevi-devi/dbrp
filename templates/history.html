@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History Table | Dashboard</title>
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/js/dashboard.js" defer></script>
+
+    <style>
+        .history-content {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .history-card {
+            width: 100%;
+            padding: 28px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            box-sizing: border-box;
+        }
+
+        .history-card h2 {
+            margin: 0 0 22px;
+            color: var(--purple-dark);
+            font-size: 22px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .history-table th {
+            padding: 15px 12px;
+            background: #eee8fa;
+            color: #493080;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .history-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e9e2f4;
+            color: #554b64;
+            font-size: 13px;
+        }
+
+        .history-table tbody tr:hover {
+            background: #faf8ff;
+        }
+
+        .risk {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .risk.Low {
+            background: #d8f5e9;
+            color: #16845a;
+        }
+
+        .risk.Medium {
+            background: #fff0c2;
+            color: #a66b00;
+        }
+
+        .risk.High {
+            background: #ffe0e0;
+            color: #d62828;
+        }
+
+        .empty-history {
+            padding: 30px !important;
+            text-align: center;
+            color: var(--muted) !important;
+        }
+
+        .history-actions {
+            margin-top: 25px;
+        }
+
+        .back-dashboard {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 23px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .back-dashboard:hover {
+            background: #5945c5;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .history-card {
+                padding: 18px;
+            }
+
+            .history-card h2 {
+                font-size: 19px;
+            }
+
+            .history-actions {
+                display: flex;
+            }
+
+            .back-dashboard {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="profile-mini">
+            <span class="avatar">{{ user.firstname[0]|upper }}</span>
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <small>Developer</small>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+            <a href="/dashboard" class="menu-single">
+                <span class="mi">🏠</span>
+                Dashboard Home
+            </a>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">👤</span>
+                    User Profile
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/profile/view" class="submenu-link">View Profile</a>
+                    <a href="/profile/edit" class="submenu-link">Edit Profile</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">🎯</span>
+                    Risk Prediction
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/predict" class="submenu-link">Enter Work Details</a>
+                    <a href="/prediction-result" class="submenu-link">Prediction Result</a>
+                </div>
+            </div>
+
+            <div class="group open">
+                <button type="button" class="group-head">
+                    <span class="mi">📊</span>
+                    Visualization
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/visualization" class="submenu-link">Charts &amp; Graphs</a>
+                    <a href="/history" class="submenu-link active">History Table</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">🤝</span>
+                    Mentor Support
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/available-mentors" class="submenu-link">Available Mentors</a>
+                    <a href="/my-session-requests" class="submenu-link">My Requests</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">🧠</span>
+                    Mental Wellness
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/dashboard?panel=wellness-games" class="submenu-link">Wellness Games</a>
+                    <a href="/dashboard?panel=wellness-questionnaire" class="submenu-link">Wellness Questionnaire</a>
+                    <a href="/dashboard?panel=wellness-results" class="submenu-link">Wellness Results</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">💡</span>
+                    Recommendations
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/dashboard?panel=suggestions" class="submenu-link">Suggestions</a>
+                    <a href="/dashboard?panel=notifications" class="submenu-link">Notifications</a>
+                </div>
+            </div>
+
+        </nav>
+
+        <a href="/logout" class="logout">
+            <span>↪</span>
+            <span>Logout</span>
+        </a>
+
+    </aside>
+
+    <div class="main">
+
+        <header class="topbar">
+            <h1>History Table</h1>
+
+            <div class="top-right">
+                {% if latest %}
+                    <span class="risk {{ latest.risk_level }}">
+                        Risk: {{ latest.risk_level }}
+                    </span>
+                {% endif %}
+
+                <span class="hello">Welcome, {{ user.firstname }}</span>
+                <span class="avatar">{{ user.firstname[0]|upper }}</span>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <div class="history-content">
+
+                <div class="history-card">
+                    <h2>Recent Results</h2>
+
+                    <div class="table-wrap">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Entry</th>
+                                    <th>Day</th>
+                                    <th>Work</th>
+                                    <th>Screen</th>
+                                    <th>Sleep</th>
+                                    <th>Breaks</th>
+                                    <th>Risk</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for p in history %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td>{{ p.day_type }}</td>
+                                    <td>{{ p.work_hours }}</td>
+                                    <td>{{ p.screen_time }}</td>
+                                    <td>{{ p.sleep_hours }}</td>
+                                    <td>{{ p.breaks }}</td>
+                                    <td>
+                                        <span class="risk {{ p.risk_level }}">
+                                            {{ p.risk_level }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="7" class="empty-history">
+                                        No prediction history available.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="history-actions">
+                    <a href="/dashboard" class="back-dashboard">
+                        ← Back to Dashboard
+                    </a>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

@@ -2,345 +2,406 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <title>Admin Dashboard</title>
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #26334a;
-}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-.sidebar {
-    width: 245px;
-    height: 100vh;
-    position: fixed;
-    background: #19345c;
-    padding: 30px 18px;
-}
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f5fb;
+            color: #333;
+        }
 
-.sidebar h2 {
-    color: white;
-    text-align: center;
-    margin-bottom: 45px;
-    font-size: 23px;
-}
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(180deg, #302b63, #24204f);
+            color: white;
+            padding: 25px 15px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
 
-.sidebar a {
-    display: flex;
-    align-items: center;
-    padding: 15px;
-    margin-bottom: 10px;
-    color: #e2eaf5;
-    text-decoration: none;
-    border-radius: 8px;
-    font-size: 14px;
-    transition: 0.2s;
-}
+        .brand {
+            text-align: center;
+            margin-bottom: 40px;
+        }
 
-.sidebar a:hover,
-.sidebar a.active {
-    background: #31527f;
-}
+        .brand-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+            color: #c8b6ff;
+        }
 
+        .brand h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
 
-.sidebar a.logout {
-    position: absolute;
-    bottom: 25px;
-    left: 18px;
-    right: 18px;
-    background: #a33c4b;
-    justify-content: center;
-    color: white;
-}
+        .brand p {
+            font-size: 12px;
+            color: #bdb7e5;
+            margin: 0;
+        }
 
-.sidebar a.logout:hover {
-    background: #862d3b;
-}
+        .menu-section {
+            color: #bdb7e5;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px 14px;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
 
-.logout svg {
-    margin-right: 9px;
-}
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 16px 15px;
+            margin-bottom: 12px;
+            color: #e7e5f5;
+            text-decoration: none;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
 
+        .menu-link:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+        }
 
-.main {
-    margin-left: 245px;
-    padding: 35px;
-}
+        .menu-link.active {
+            background: #7867d8;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
 
-/* TOPBAR */
-.topbar {
-    background: white;
-    padding: 23px 28px;
-    border-radius: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-    box-shadow: 0 3px 12px #0000000a;
-}
+        .menu-link i {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
 
-.topbar h1 {
-    font-size: 25px;
-    color: #19345c;
-}
+        .sidebar-space {
+            flex-grow: 1;
+        }
 
-.admin-badge {
-    background: #eaf0fb;
-    color: #31527f;
-    padding: 10px 17px;
-    border-radius: 20px;
-    font-size: 13px;
-}
+        /* LOGOUT */
+        .logout-link {
+            margin-top: auto;
+            margin-bottom: 15px;
+            background: #dc4f68;
+            color: white;
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-}
+        .logout-link:hover {
+            background: #c93e57;
+            color: white;
+            transform: translateY(-2px);
+        }
 
-.card {
-    background: white;
-    padding: 35px 25px;
-    border-radius: 14px;
-    text-align: center;
-    box-shadow: 0 3px 15px #26334a0c;
-    transition: 0.2s;
-}
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+            min-height: 100vh;
+        }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 22px #26334a18;
-}
+        /* TOPBAR */
+        .topbar {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-.icon {
-    width: 70px;
-    height: 70px;
-    margin: 0 auto 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 18px;
-    font-size: 34px;
-}
+        .topbar h4 {
+            margin: 0;
+            color: #302b63;
+            font-weight: 700;
+        }
 
-.blue {
-    background: #e8f0fc;
-}
+        .admin-badge {
+            background: #eeeaff;
+            color: #6654c0;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
 
-.green {
-    background: #e6f5ee;
-}
+        /* SUMMARY CARDS */
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            height: 100%;
+            transition: 0.25s;
+        }
 
-.orange {
-    background: #fff0df;
-}
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
 
-.card h3 {
-    color: #263d60;
-    font-size: 18px;
-    margin-bottom: 22px;
-}
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
 
-.card a {
-    display: inline-block;
-    padding: 12px 22px;
-    background: #315f9b;
-    color: white;
-    text-decoration: none;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.2s;
-}
+        .purple {
+            background: #eeeaff;
+            color: #6654c0;
+        }
 
-.card a:hover {
-    background: #19345c;
-}
+        .blue {
+            background: #e5f2ff;
+            color: #2681cc;
+        }
 
-.mentor a {
-    background: #24845b;
-}
+        .stat-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #302b63;
+            margin-bottom: 5px;
+        }
 
-.mentor a:hover {
-    background: #176b47;
-}
+        .stat-card p {
+            color: #777;
+            margin: 0;
+            font-size: 14px;
+        }
 
-.appointment a {
-    background: #c47b27;
-}
+        /* SECTION TITLE */
+        .section-title {
+            color: #302b63;
+            font-weight: 700;
+            margin: 35px 0 20px;
+        }
 
-.appointment a:hover {
-    background: #a56218;
-}
+        /* QUICK ACTION CARDS */
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            height: 100%;
+            min-height: 165px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: 0.25s;
+            text-decoration: none;
+            display: block;
+            color: #333;
+        }
 
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(48, 43, 99, 0.10);
+            color: #302b63;
+        }
 
-@media(max-width: 750px) {
-    .sidebar {
-        width: 190px;
-    }
+        .action-card i {
+            font-size: 27px;
+            color: #7867d8;
+            margin-bottom: 18px;
+        }
 
-    .main {
-        margin-left: 190px;
-        padding: 20px;
-    }
+        .action-card h5 {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
 
-    .cards {
-        grid-template-columns: 1fr;
-    }
-}
+        .action-card p {
+            font-size: 13px;
+            color: #777;
+            margin: 0;
+            line-height: 1.6;
+        }
 
-@media(max-width: 500px) {
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-    }
-
-    .sidebar a.logout {
-        position: static;
-        margin-top: 15px;
-    }
-
-    .main {
-        margin-left: 0;
-        padding: 15px;
-    }
-
-    .topbar {
-        padding: 18px;
-    }
-}
-</style>
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            padding: 30px 0 10px;
+        }
+    </style>
 </head>
 
 <body>
 
-<aside class="sidebar">
+<!-- SIDEBAR -->
+<div class="sidebar">
 
-    <h2>Dashboard</h2>
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fas fa-user-shield"></i>
+        </div>
 
-    <a href="/admin/dashboard" class="active">
-        🏠 &nbsp; Dashboard
+        <h3>Admin Dashboard</h3>
+        <p>Developer Burnout Risk Predictor</p>
+    </div>
+
+    <a href="/admin/dashboard" class="menu-link active">
+        <i class="fas fa-home"></i>
+        <span>Dashboard Home</span>
     </a>
 
-    <a href="/admin/users">
-        👥 &nbsp; User Management
+    <div class="menu-section">
+        Management
+    </div>
+
+    <a href="/admin/users" class="menu-link">
+        <i class="fas fa-users"></i>
+        <span>User Management</span>
     </a>
 
-    <a href="/admin/mentors">
-        🤝 &nbsp; Mentor Management
+    <a href="/admin/mentors" class="menu-link">
+        <i class="fas fa-user-tie"></i>
+        <span>Mentor Management</span>
     </a>
 
-    <a href="/admin/appointments">
-        📅 &nbsp; Appointment Management
+    <div class="sidebar-space"></div>
+
+    <a href="/admin/logout" class="logout-link">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
     </a>
 
-   
-    <a href="/admin/logout" class="logout">
+</div>
 
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="19"
-             height="19"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2"
-             stroke-linecap="round"
-             stroke-linejoin="round">
+<!-- MAIN CONTENT -->
+<div class="main-content">
 
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+    <!-- TOPBAR -->
+    <div class="topbar">
 
-            <polyline points="16 17 21 12 16 7"/>
-
-            <line x1="21" y1="12" x2="9" y2="12"/>
-
-        </svg>
-
-        Logout
-
-    </a>
-
-</aside>
-
-
-
-<main class="main">
-
-   
-    <header class="topbar">
-
-        <h1>Dashboard</h1>
+        <h4>
+            <i class="fas fa-chart-line me-2"></i>
+            Admin Dashboard
+        </h4>
 
         <span class="admin-badge">
+            <i class="fas fa-shield-alt me-1"></i>
             Administrator
         </span>
 
-    </header>
+    </div>
 
+    <!-- SUMMARY CARDS -->
+    <div class="row g-4">
 
-   
-    <section class="cards">
+        <div class="col-md-6">
+            <div class="stat-card">
 
-        
-        <div class="card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-users"></i>
+                </div>
 
-            <div class="icon blue">
-                👥
+                <h3>{{ total_users }}</h3>
+                <p>Registered Developers</p>
+
             </div>
-
-            <h3>User Management</h3>
-
-            <a href="/admin/users">
-                Manage Users →
-            </a>
-
         </div>
 
+        <div class="col-md-6">
+            <div class="stat-card">
 
-       
-        <div class="card mentor">
+                <div class="stat-icon blue">
+                    <i class="fas fa-user-tie"></i>
+                </div>
 
-            <div class="icon green">
-                🤝
+                <h3>{{ total_mentors }}</h3>
+                <p>Registered Mentors</p>
+
             </div>
-
-            <h3>Counsellor &amp; Mentor Management</h3>
-
-            <a href="/admin/mentors">
-                Manage Mentors →
-            </a>
-
         </div>
 
+    </div>
 
-       
-        <div class="card appointment">
+    <!-- QUICK ACTIONS -->
+    <h4 class="section-title">
+        <i class="fas fa-bolt me-2"></i>
+        Quick Actions
+    </h4>
 
-            <div class="icon orange">
-                📅
-            </div>
+    <div class="row g-4">
 
-            <h3>Appointment Management</h3>
+        <div class="col-md-6">
+            <a href="/admin/users" class="action-card">
 
-            <a href="/admin/appointments">
-                Manage Appointments →
+                <i class="fas fa-users"></i>
+
+                <h5>Manage Users</h5>
+
+              
+
             </a>
-
         </div>
 
-    </section>
+        <div class="col-md-6">
+            <a href="/admin/mentors" class="action-card">
 
-</main>
+                <i class="fas fa-user-tie"></i>
+
+                <h5>Manage Mentors</h5>
+
+                
+
+            </a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Developer Burnout Risk Predictor &copy; 2026
+    </div>
+
+</div>
 
 </body>
 </html>

@@ -1,280 +1,579 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Edit Profile</title>
 
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/js/dashboard.js" defer></script>
+
     <style>
-        * {
+        /* Dashboard Home menu */
+        .menu .menu-single {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px 14px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: #5d477b;
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: 0.2s ease;
+        }
+
+        .menu .menu-single:hover {
+            background: #684f89;
+            color: #ffffff;
+        }
+
+        .menu .menu-single .mi {
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        /* Main content */
+        .edit-page-content {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
             box-sizing: border-box;
         }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f5f9;
+        /* Edit profile card */
+        .edit-card {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+            box-sizing: border-box;
+        }
+
+        /* Card heading */
+        .edit-card-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .edit-avatar {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .edit-card-heading h2 {
+            margin: 0 0 8px;
+            color: var(--purple-dark);
+            font-size: 23px;
+        }
+
+        .edit-card-heading p {
             margin: 0;
-            padding: 30px 15px;
-        }
-
-        .container {
-            max-width: 650px;
-            margin: 30px auto;
-            padding: 35px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        h2 {
-            text-align: center;
-            color: #243b65;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #777;
-            margin-bottom: 30px;
+            color: var(--muted);
             font-size: 14px;
         }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            color: #263247;
-            margin-bottom: 8px;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ccd3df;
-            border-radius: 7px;
-            font-size: 15px;
-            background: white;
-        }
-
-        input:focus, select:focus {
-            outline: none;
-            border-color: #3867d6;
-        }
-
-        input[readonly] {
-            background: #eef1f6;
-            color: #666;
-            cursor: not-allowed;
-        }
-
-        .note {
-            color: #777;
-            font-size: 12px;
-            margin-top: 6px;
-        }
-
+        /* Error and success messages */
         .error {
-            padding: 12px;
+            padding: 12px 15px;
             margin-bottom: 20px;
-            border-radius: 7px;
+            border-radius: 8px;
             background: #ffe8e8;
             color: #b42318;
             font-size: 14px;
         }
 
         .success {
-            padding: 12px;
+            padding: 12px 15px;
             margin-bottom: 20px;
-            border-radius: 7px;
+            border-radius: 8px;
             background: #e8f5e9;
             color: #26733a;
             font-size: 14px;
         }
 
-        /* BUTTON CONTAINER */
-        .buttons {
+        /* Form fields */
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #514767;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 14px;
+            border: 1px solid #ded6e9;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #353044;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #8658bd;
+            box-shadow: 0 0 0 3px rgba(134, 88, 189, 0.10);
+        }
+
+        .form-group input[readonly] {
+            background: #f2eff7;
+            color: #777087;
+            cursor: not-allowed;
+        }
+
+        .note {
+            margin-top: 7px;
+            color: #888194;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+        .edit-actions {
             display: flex;
-            gap: 12px;
-            margin-top: 30px;
+            gap: 14px;
+            margin-top: 28px;
         }
 
-        /* COMMON BUTTON STYLE */
-        button, .dashboard-button {
+        .edit-actions button,
+        .edit-actions a {
             flex: 1;
-            padding: 13px;
-            border: none;
-            border-radius: 7px;
-            font-size: 15px;
-            font-weight: normal;
-            text-align: center;
-            text-decoration: none;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        /* SAVE CHANGES BUTTON */
-        button {
-            background: #3867d6;
-            color: white;
-        }
-
-        button:hover {
-            background: #2853b5;
-        }
-
-        /* GO TO DASHBOARD BUTTON */
-        .dashboard-button {
-            background: #3867d6;
-            color: white;
+            min-height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: 0.2s ease;
         }
 
-        .dashboard-button:hover {
-            background: #2853b5;
-        }
-
-        @media (max-width: 500px) {
-            .container {
-                padding: 22px;
-            }
-
-            .buttons {
-                flex-direction: column;
-            }
+        .edit-actions button:hover,
+        .edit-actions a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(112, 65, 181, 0.22);
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="layout">
 
-    <h2>Edit Profile</h2>
-    <p class="subtitle">Update your personal information.</p>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
 
-    {% if error %}
-    <div class="error">
-        {% if error == "empty" %}
-            Please fill in all required fields.
-        {% elif error == "gender" %}
-            Please select a valid gender.
-        {% elif error == "mobile" %}
-            Enter a valid mobile number.
-        {% elif error == "password" %}
-            Password must contain at least 8 characters.
-        {% elif error == "email" %}
-            Email is already registered.
-        {% else %}
-            Profile update failed. Please try again.
-        {% endif %}
-    </div>
-    {% endif %}
+        <div class="profile-mini">
 
-    {% if request.query_params.get("updated") == "1" %}
-    <div class="success">
-        Profile updated successfully!
-    </div>
-    {% endif %}
+            <span class="avatar">
+                {{ user.firstname[0]|upper if user.firstname else 'U' }}
+            </span>
 
-    <form action="/profile/update" method="POST">
-
-        <div class="form-group">
-            <label for="firstname">First Name</label>
-            <input
-                type="text"
-                id="firstname"
-                name="firstname"
-                value="{{ user.firstname }}"
-                required
-            >
-        </div>
-
-        <div class="form-group">
-            <label for="lastname">Last Name</label>
-            <input
-                type="text"
-                id="lastname"
-                name="lastname"
-                value="{{ user.lastname }}"
-                required
-            >
-        </div>
-
-        <div class="form-group">
-            <label for="gender">Gender</label>
-            <select id="gender" name="gender" required>
-                <option value="true"
-                    {% if user.gender %}selected{% endif %}>
-                    Male
-                </option>
-
-                <option value="false"
-                    {% if not user.gender %}selected{% endif %}>
-                    Female
-                </option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="email">Email Address</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ user.email }}"
-                required
-            >
-        </div>
-
-        <div class="form-group">
-            <label for="mobile_no">Mobile Number</label>
-            <input
-                type="tel"
-                id="mobile_no"
-                name="mobile_no"
-                value="{{ user.mobile_no }}"
-                pattern="[0-9]{10,15}"
-                maxlength="15"
-                required
-            >
-        </div>
-
-        <div class="form-group">
-            <label for="password">New Password</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                minlength="8"
-                placeholder="Enter new password"
-                autocomplete="new-password"
-            >
-
-            <div class="note">
-                Leave blank if you do not want to change your password.
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <small>Developer</small>
             </div>
+
         </div>
 
-        <!-- BUTTONS -->
-        <div class="buttons">
+        <nav class="menu">
 
-            <button type="submit">
-                Save Changes
-            </button>
-
-            <a href="/dashboard" class="dashboard-button">
-                Go to Dashboard
+            <!-- Dashboard Home -->
+            <a href="/dashboard" class="menu-single">
+                <span class="mi">🏠</span>
+                Dashboard Home
             </a>
 
-        </div>
+            <!-- User Profile -->
+            <div class="group open">
 
-    </form>
+                <button type="button" class="group-head">
+                    <span class="mi">👤</span>
+                    User Profile
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/profile/view" class="submenu-link">
+                        View Profile
+                    </a>
+
+                    <a href="/profile/edit" class="submenu-link active">
+                        Edit Profile
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Risk Prediction -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🎯</span>
+                    Risk Prediction
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/predict" class="submenu-link">
+                        Enter Work Details
+                    </a>
+
+                    <a href="/prediction-result" class="submenu-link">
+                        Prediction Result
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Visualization -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">📊</span>
+                    Visualization
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/visualization" class="submenu-link">
+                        Charts &amp; Graphs
+                    </a>
+
+                    <a href="/dashboard?panel=history" class="submenu-link">
+                        History Table
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Mentor Support -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🤝</span>
+                    Mentor Support
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/available-mentors" class="submenu-link">
+                        Available Mentors
+                    </a>
+
+                    <a href="/my-session-requests" class="submenu-link">
+                        My Requests
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Mental Wellness -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🧠</span>
+                    Mental Wellness
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/dashboard?panel=wellness-games" class="submenu-link">
+                        Wellness Games
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-questionnaire" class="submenu-link">
+                        Wellness Questionnaire
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-results" class="submenu-link">
+                        Wellness Results
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Recommendations -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">💡</span>
+                    Recommendations
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/dashboard?panel=suggestions" class="submenu-link">
+                        Suggestions
+                    </a>
+
+                    <a href="/dashboard?panel=notifications" class="submenu-link">
+                        Notifications
+                    </a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- Logout -->
+        <a href="/logout" class="logout">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 width="18"
+                 height="18"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M10 17l5-5-5-5"></path>
+                <path d="M15 12H3"></path>
+                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+
+            </svg>
+
+            <span>Logout</span>
+
+        </a>
+
+    </aside>
+
+    <!-- Main section -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <h1>Edit Profile</h1>
+
+            <div class="top-right">
+
+                <span class="hello">
+                    Welcome, {{ user.firstname }}
+                </span>
+
+                <span class="avatar">
+                    {{ user.firstname[0]|upper if user.firstname else 'U' }}
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Page content -->
+        <main class="content">
+
+            <div class="edit-page-content">
+
+                <div class="edit-card">
+
+                    <!-- Card heading -->
+                    <div class="edit-card-heading">
+
+                        <div class="edit-avatar">
+                            {{ user.firstname[0]|upper if user.firstname else 'U' }}
+                        </div>
+
+                        <h2>Edit Profile</h2>
+
+                        <p>Update your personal information.</p>
+
+                    </div>
+
+                    <!-- Error message -->
+                    {% if error %}
+                    <div class="error">
+
+                        {% if error == "empty" %}
+                            Please fill in all required fields.
+                        {% elif error == "gender" %}
+                            Please select a valid gender.
+                        {% elif error == "mobile" %}
+                            Enter a valid mobile number.
+                        {% elif error == "password" %}
+                            Password must contain at least 8 characters.
+                        {% elif error == "email" %}
+                            Email is already registered.
+                        {% else %}
+                            Profile update failed. Please try again.
+                        {% endif %}
+
+                    </div>
+                    {% endif %}
+
+                    <!-- Success message -->
+                    {% if request.query_params.get("updated") == "1" %}
+                    <div class="success">
+                        Profile updated successfully!
+                    </div>
+                    {% endif %}
+
+                    <!-- Edit profile form -->
+                    <form action="/profile/update" method="POST">
+
+                        <div class="form-group">
+                            <label for="firstname">First Name</label>
+
+                            <input
+                                type="text"
+                                id="firstname"
+                                name="firstname"
+                                value="{{ user.firstname }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastname">Last Name</label>
+
+                            <input
+                                type="text"
+                                id="lastname"
+                                name="lastname"
+                                value="{{ user.lastname }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+
+                            <select id="gender" name="gender" required>
+
+                                <option value="true"
+                                    {% if user.gender %}selected{% endif %}>
+                                    Male
+                                </option>
+
+                                <option value="false"
+                                    {% if not user.gender %}selected{% endif %}>
+                                    Female
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                value="{{ user.email }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mobile_no">Mobile Number</label>
+
+                            <input
+                                type="tel"
+                                id="mobile_no"
+                                name="mobile_no"
+                                value="{{ user.mobile_no }}"
+                                pattern="[0-9]{10,15}"
+                                maxlength="15"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">New Password</label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                minlength="8"
+                                placeholder="Enter new password"
+                                autocomplete="new-password"
+                            >
+
+                            <div class="note">
+                                Leave blank if you do not want to change your password.
+                            </div>
+                        </div>
+
+                        <!-- Action buttons -->
+                        <div class="edit-actions">
+
+                            <button type="submit">
+                                Save Changes
+                            </button>
+
+                            <a href="/dashboard">
+                                Back to Dashboard
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
 
 </div>
 

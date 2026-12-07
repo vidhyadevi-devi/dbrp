@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Games</title>
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+
+    <style>
+        .games-container {
+            background: #fff;
+            padding: 28px;
+            border-radius: 17px;
+            border: 1px solid #e9e3f1;
+            box-shadow: 0 8px 25px rgba(57,32,91,.08);
+        }
+
+        .games-heading {
+            color: #35205f;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .games-description {
+            color: #837b91;
+            margin-bottom: 25px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0,1fr));
+            gap: 15px;
+        }
+
+        .game-card {
+            border: 1px solid #e2d9ed;
+            background: #f4effc;
+            border-radius: 13px;
+            padding: 22px 12px;
+            min-height: 145px;
+            text-align: center;
+            cursor: pointer;
+            transition: .2s ease;
+            color: #43236f;
+        }
+
+        .game-card:hover,
+        .game-card.active {
+            background: #e9ddfa;
+            border-color: #8d63c5;
+            transform: translateY(-3px);
+        }
+
+        .game-icon {
+            display: block;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .game-card h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .game-card p {
+            color: #837b91;
+            font-size: 12px;
+        }
+
+        .game-area {
+            margin-top: 25px;
+            padding: 25px;
+            min-height: 220px;
+            background: #faf8fd;
+            border: 1px solid #e9e3f1;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .game-area h3 {
+            color: #35205f;
+            margin-bottom: 10px;
+        }
+
+        .game-area p {
+            color: #837b91;
+            margin-bottom: 15px;
+        }
+
+        .game-button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 6px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg,#7142b5,#9866d2);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .game-button:hover {
+            opacity: .9;
+        }
+
+        .game-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .game-message {
+            margin-top: 15px;
+            color: #43236f;
+            font-weight: 600;
+        }
+
+        .score-text {
+            color: #7041b5;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        /* WHACK A MOLE */
+        .mole-grid {
+            display: grid;
+            grid-template-columns: repeat(3,90px);
+            gap: 15px;
+            justify-content: center;
+            margin: 22px auto;
+        }
+
+        .mole-hole {
+            width: 90px;
+            height: 90px;
+            border: 3px solid #d5c3ed;
+            border-radius: 50%;
+            background: #e9ddfa;
+            font-size: 42px;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .mole-hole.active {
+            background: #d9c5f5;
+            transform: scale(1.06);
+        }
+
+        /* MAZE */
+        .maze-grid {
+            display: grid;
+            grid-template-columns: repeat(5,48px);
+            gap: 4px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .maze-cell {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: #e9ddfa;
+            font-size: 21px;
+        }
+
+        .maze-cell.wall {
+            background: #43236f;
+        }
+
+        /* EMOJI MATCH */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4,65px);
+            gap: 10px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .memory-card {
+            width: 65px;
+            height: 65px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg,#7951bd,#a47bd9);
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .memory-card.matched {
+            background: #d9f5e9;
+            color: #187b56;
+        }
+
+        /* BUBBLE POP */
+        .bubble-play-area {
+            min-height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pop-bubble {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: radial-gradient(circle at 30% 25%,#fff,#bba0ef,#7951c2);
+            cursor: pointer;
+            box-shadow: 0 3px 10px #0002;
+        }
+
+        .history-section {
+            margin-top: 32px;
+        }
+
+        .history-section h3 {
+            color: #43236f;
+            margin-bottom: 15px;
+        }
+
+        .empty-history {
+            padding: 25px;
+            background: #f4effc;
+            color: #837b91;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .dashboard-navigation {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9e3f1;
+        }
+
+        @media(max-width:1000px) {
+            .game-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media(max-width:600px) {
+            .games-container {
+                padding: 18px;
+            }
+
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-area {
+                padding: 15px;
+            }
+
+            .maze-grid {
+                grid-template-columns: repeat(5,38px);
+            }
+
+            .maze-cell {
+                width: 38px;
+                height: 38px;
+            }
+
+            .mole-grid {
+                grid-template-columns: repeat(3,75px);
+                gap: 10px;
+            }
+
+            .mole-hole {
+                width: 75px;
+                height: 75px;
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="profile-mini">
+            <span class="avatar">
+                {{ user.firstname[0]|upper }}
+            </span>
+
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <small>Developer</small>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+            <a href="/dashboard" class="menu-single"
+               style="text-decoration:none;">
+                <span class="mi">🏠</span>
+                Dashboard Home
+            </a>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>👤 User Profile</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/profile/view" class="submenu-link">View Profile</a>
+                    <a href="/profile/edit" class="submenu-link">Edit Profile</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>🎯 Risk Prediction</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/predict" class="submenu-link">Enter Work Details</a>
+                    <a href="/prediction-result" class="submenu-link">Prediction Result</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>📊 Visualization</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/visualization" class="submenu-link">Charts &amp; Graphs</a>
+                    <a href="/history" class="submenu-link">History Table</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>🤝 Mentor Support</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/available-mentors" class="submenu-link">Available Mentors</a>
+                    <a href="/my-session-requests" class="submenu-link">My Requests</a>
+                </div>
+            </div>
+
+            <div class="group open">
+                <button type="button" class="group-head">
+                    <span>🧠 Mental Wellness</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wellness-games" class="submenu-link">Wellness Games</a>
+                    <a href="/wellness/questionnaire" class="submenu-link">Wellness Questionnaire</a>
+                    <a href="/wellness/results" class="submenu-link">Wellness Results</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>💡 Recommendations</span>
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/dashboard" class="submenu-link">Suggestions</a>
+                </div>
+            </div>
+
+        </nav>
+
+        <a href="/logout" class="logout">
+            <span>↪</span>
+            <span>Logout</span>
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <header class="topbar">
+
+            <h1>Wellness Games</h1>
+
+            <div class="top-right">
+
+                {% if latest %}
+                <span class="risk-badge risk-{{ latest.risk_level|lower }}">
+                    Risk: {{ latest.risk_level }}
+                </span>
+                {% endif %}
+
+                <span class="hello">
+                    Welcome, {{ user.firstname }}
+                </span>
+
+                <span class="avatar">
+                    {{ user.firstname[0]|upper }}
+                </span>
+
+            </div>
+        </header>
+
+        <main class="content">
+
+            <div class="games-container">
+
+                <h2 class="games-heading">
+                    🧠 Mental Wellness Games
+                </h2>
+
+                <p class="games-description">
+                    Take a short recreational break and refresh your mind
+                    with these fun activities.
+                </p>
+
+                <!-- GAME CARDS -->
+                <div class="game-grid">
+
+                    <button class="game-card" type="button"
+                            onclick="selectGame('Whack-a-Mole',this)">
+                        <span class="game-icon">🐹</span>
+                        <h3>Whack-a-Mole</h3>
+                        <p>Hit the moles as quickly as possible.</p>
+                    </button>
+
+                    <button class="game-card" type="button"
+                            onclick="selectGame('Maze Challenge',this)">
+                        <span class="game-icon">🧩</span>
+                        <h3>Maze Challenge</h3>
+                        <p>Find the correct path.</p>
+                    </button>
+
+                    <button class="game-card" type="button"
+                            onclick="selectGame('Emoji Match',this)">
+                        <span class="game-icon">😀</span>
+                        <h3>Emoji Match</h3>
+                        <p>Match identical emojis.</p>
+                    </button>
+
+                    <button class="game-card" type="button"
+                            onclick="selectGame('Bubble Pop Challenge',this)">
+                        <span class="game-icon">🎈</span>
+                        <h3>Bubble Pop Challenge</h3>
+                        <p>Pop bubbles and earn points.</p>
+                    </button>
+
+                </div>
+
+                <!-- GAME AREA -->
+                <div class="game-area" id="gameArea">
+
+                    <h3>Choose a Game</h3>
+
+                    <p>
+                        Select any game above to read its instructions
+                        and play.
+                    </p>
+
+                </div>
+
+                <!-- GAME HISTORY -->
+                <div class="history-section">
+
+                    <h3>🏆 Game Score History</h3>
+
+                    {% if not game_history %}
+                    <div class="empty-history" id="emptyHistory">
+                        You have not completed any games yet.<br>
+                        Play your first game to see your score history here!
+                    </div>
+                    {% endif %}
+
+                    <div class="table-wrap"
+                         id="gameHistoryTable"
+                         {% if not game_history %}style="display:none;"{% endif %}>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Game Name</th>
+                                    <th>Score</th>
+                                    <th>Progress</th>
+                                    <th>Played At</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="gameHistoryBody">
+
+                                {% for record in game_history %}
+                                <tr>
+                                    <td>{{ record.game.game_name }}</td>
+                                    <td>{{ record.score }}</td>
+                                    <td>{{ record.progress }}%</td>
+                                    <td>{{ record.played_at }}</td>
+                                </tr>
+                                {% endfor %}
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- BACK TO DASHBOARD -->
+                <div class="dashboard-navigation">
+                    <a href="/dashboard" class="game-button">
+                        ← Back to Dashboard
+                    </a>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script>
+    // SIDEBAR MENU
+    document.querySelectorAll(".group-head").forEach(button => {
+        button.addEventListener("click", () => {
+            button.closest(".group").classList.toggle("open");
+        });
+    });
+
+    // GAME VARIABLES
+    let currentGame = "";
+    let gameScore = 0;
+    let gameFinished = false;
+
+    let moleTimer = null;
+    let moleTime = 30;
+    let moleScore = 0;
+    let activeMole = -1;
+    let previousMole = -1;
+
+    let memoryFirst = null;
+    let memoryLock = false;
+    let memoryMatches = 0;
+    let memoryTimeout = null;
+
+    let bubbleTimer = null;
+    let bubbleTime = 20;
+    let bubbleScore = 0;
+
+    let mazeMoves = 0;
+    let player = { row: 0, col: 0 };
+    let mazeMap = [];
+
+    const gameArea = document.getElementById("gameArea");
+
+    // RANDOM SHUFFLE FUNCTION
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    // CLEAR TIMERS
+    function clearGameTimers() {
+        clearInterval(moleTimer);
+        clearInterval(bubbleTimer);
+        clearTimeout(memoryTimeout);
+
+        moleTimer = null;
+        bubbleTimer = null;
+        memoryTimeout = null;
+    }
+
+    // SELECT GAME
+    function selectGame(name, button) {
+        clearGameTimers();
+
+        currentGame = name;
+        gameScore = 0;
+        gameFinished = false;
+
+        document.querySelectorAll(".game-card").forEach(card => {
+            card.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        startNewSession();
+    }
+
+    // START A FRESH SESSION
+    function startNewSession() {
+        clearGameTimers();
+
+        gameScore = 0;
+        gameFinished = false;
+
+        activeMole = -1;
+        previousMole = -1;
+
+        memoryFirst = null;
+        memoryLock = false;
+        memoryMatches = 0;
+
+        bubbleScore = 0;
+        bubbleTime = 20;
+
+        mazeMoves = 0;
+        player = { row: 0, col: 0 };
+
+        if (currentGame === "Whack-a-Mole") {
+            showWhackAMole();
+        }
+        else if (currentGame === "Maze Challenge") {
+            generateMaze();
+            showMaze();
+        }
+        else if (currentGame === "Emoji Match") {
+            showEmojiMatch();
+        }
+        else if (currentGame === "Bubble Pop Challenge") {
+            showBubblePop();
+        }
+    }
+
+    // BACK TO GAME MENU
+    function showGameMenu() {
+        clearGameTimers();
+
+        currentGame = "";
+        gameFinished = false;
+        gameScore = 0;
+
+        document.querySelectorAll(".game-card").forEach(card => {
+            card.classList.remove("active");
+        });
+
+        gameArea.innerHTML = `
+            <h3>🧠 Choose a Game</h3>
+            <p>Select any game above to start playing.</p>
+        `;
+    }
+
+    // SAVE SCORE
+    async function saveScore(name, score) {
+        const saveButton = document.querySelector(
+            '#gameArea button[onclick*="saveScore"]'
+        );
+
+        if (saveButton) {
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+        }
+
+        try {
+            const response = await fetch("/wellness-games/save-score", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    game_name: name,
+                    score: score
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Unable to save score.");
+            }
+
+            const historyTable = document.getElementById("gameHistoryTable");
+            const historyBody = document.getElementById("gameHistoryBody");
+            const emptyHistory = document.getElementById("emptyHistory");
+
+            if (!historyTable || !historyBody) {
+                throw new Error("Game history section was not found.");
+            }
+
+            if (emptyHistory) {
+                emptyHistory.style.display = "none";
+            }
+
+            historyTable.style.display = "";
+
+            const newRow = document.createElement("tr");
+
+            [
+                result.game_name,
+                result.score,
+                result.progress + "%",
+                result.played_at
+            ].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "";
+                newRow.appendChild(cell);
+            });
+
+            historyBody.prepend(newRow);
+
+            const message = document.createElement("p");
+            message.className = "game-message";
+            message.textContent = "🏆 Score saved successfully!";
+            gameArea.appendChild(message);
+
+            if (saveButton) {
+                saveButton.textContent = "Score Saved";
+            }
+        }
+        catch (error) {
+            console.error("Save score error:", error);
+
+            if (saveButton) {
+                saveButton.disabled = false;
+                saveButton.textContent = "Save Score";
+            }
+
+            const message = document.createElement("p");
+            message.className = "game-message";
+            message.textContent = error.message;
+            gameArea.appendChild(message);
+        }
+    }
+
+    // FINISH GAME
+    function finishGame(score) {
+        if (gameFinished) return;
+
+        gameFinished = true;
+        gameScore = score;
+
+        clearInterval(moleTimer);
+        clearInterval(bubbleTimer);
+
+        moleTimer = null;
+        bubbleTimer = null;
+
+        gameArea.insertAdjacentHTML(
+            "beforeend",
+            `
+                <h3 class="score-text">Your Score: ${score}</h3>
+
+                <button class="game-button"
+                    onclick="saveScore(currentGame,gameScore)">
+                    Save Score
+                </button>
+
+                <button class="game-button"
+                    onclick="startNewSession()">
+                    🔄 Play Again
+                </button>
+            `
+        );
+    }
+
+    // =====================================
+    // 1. WHACK-A-MOLE
+    // =====================================
+
+    function showWhackAMole() {
+        moleTime = 30;
+        moleScore = 0;
+        activeMole = -1;
+        previousMole = -1;
+
+        gameArea.innerHTML = `
+            <h3>🐹 Whack-a-Mole</h3>
+            <p>Click the mole whenever it appears. You have 30 seconds!</p>
+
+            <div class="score-text">
+                Time: <span id="moleTime">30</span> seconds |
+                Score: <span id="moleScore">0</span>
+            </div>
+
+            <div class="mole-grid" id="moleGrid">
+                ${Array.from({length: 9}, (_, i) =>
+                    `<button class="mole-hole" id="mole-${i}"
+                    onclick="hitMole(${i})">🕳️</button>`
+                ).join("")}
+            </div>
+
+            <div class="game-message" id="moleMessage">
+                Press Start Game to begin.
+            </div>
+
+            <button class="game-button" id="moleStart"
+                onclick="startMoleGame()">Start Game</button>
+
+            <button class="game-button"
+                onclick="showGameMenu()">← Back to Games</button>
+        `;
+    }
+
+    function startMoleGame() {
+        clearInterval(moleTimer);
+
+        moleTime = 30;
+        moleScore = 0;
+        gameFinished = false;
+        previousMole = -1;
+
+        document.getElementById("moleStart").disabled = true;
+        document.getElementById("moleTime").textContent = 30;
+        document.getElementById("moleScore").textContent = 0;
+
+        document.getElementById("moleMessage").textContent =
+            "Quick! Click the mole!";
+
+        showRandomMole();
+
+        moleTimer = setInterval(() => {
+            moleTime--;
+
+            document.getElementById("moleTime").textContent = moleTime;
+
+            if (moleTime <= 0) {
+                clearInterval(moleTimer);
+                moleTimer = null;
+                activeMole = -1;
+
+                document.querySelectorAll(".mole-hole").forEach(hole => {
+                    hole.textContent = "🕳️";
+                    hole.classList.remove("active");
+                });
+
+                document.getElementById("moleMessage").textContent =
+                    "Time is over! Well played.";
+
+                finishGame(moleScore);
+            }
+        }, 1000);
+    }
+
+    function showRandomMole() {
+        if (gameFinished || moleTime <= 0) return;
+
+        document.querySelectorAll(".mole-hole").forEach(hole => {
+            hole.textContent = "🕳️";
+            hole.classList.remove("active");
+        });
+
+        let newPosition;
+
+        do {
+            newPosition = Math.floor(Math.random() * 9);
+        } while (newPosition === previousMole);
+
+        previousMole = newPosition;
+        activeMole = newPosition;
+
+        const mole = document.getElementById("mole-" + activeMole);
+
+        if (mole) {
+            mole.textContent = "🐹";
+            mole.classList.add("active");
+        }
+    }
+
+    function hitMole(index) {
+        if (gameFinished || moleTime <= 0 || !moleTimer) return;
+
+        if (index === activeMole) {
+            moleScore++;
+
+            document.getElementById("moleScore").textContent = moleScore;
+            document.getElementById("moleMessage").textContent =
+                "Great hit! Keep going.";
+
+            showRandomMole();
+        }
+    }
+
+    // =====================================
+    // 2. MAZE CHALLENGE
+    // =====================================
+
+    // Generate a random maze with a guaranteed path
+    function generateMaze() {
+        mazeMap = Array.from({length: 5}, () =>
+            Array(5).fill(1)
+        );
+
+        let row = 0;
+        let col = 0;
+
+        mazeMap[0][0] = 0;
+
+        // Create a random path from start to finish
+        while (row !== 4 || col !== 4) {
+            let choices = [];
+
+            if (row < 4) choices.push("down");
+            if (col < 4) choices.push("right");
+
+            const direction =
+                choices[Math.floor(Math.random() * choices.length)];
+
+            if (direction === "down") row++;
+            else col++;
+
+            mazeMap[row][col] = 0;
+        }
+
+        // Add random open spaces and walls
+        for (let r = 0; r < 5; r++) {
+            for (let c = 0; c < 5; c++) {
+                if (mazeMap[r][c] !== 0) {
+                    mazeMap[r][c] =
+                        Math.random() < 0.35 ? 1 : 0;
+                }
+            }
+        }
+
+        mazeMap[0][0] = 0;
+        mazeMap[4][4] = 0;
+    }
+
+    function showMaze() {
+        player = {row: 0, col: 0};
+        mazeMoves = 0;
+
+        gameArea.innerHTML = `
+            <h3>🧩 Maze Challenge</h3>
+            <p>Find a new path from the starting point to the finish.</p>
+
+            <div class="score-text">
+                Moves: <span id="mazeMoves">0</span>
+            </div>
+
+            <div class="maze-grid" id="mazeGrid"></div>
+
+            <div>
+                <button class="game-button"
+                    onclick="moveMaze(-1,0)">⬆️</button>
+            </div>
+
+            <div>
+                <button class="game-button"
+                    onclick="moveMaze(0,-1)">⬅️</button>
+
+                <button class="game-button"
+                    onclick="moveMaze(1,0)">⬇️</button>
+
+                <button class="game-button"
+                    onclick="moveMaze(0,1)">➡️</button>
+            </div>
+
+            <div class="game-message" id="mazeMessage">
+                Start at 🟢 and reach 🏁.
+            </div>
+
+            <button class="game-button"
+                onclick="showGameMenu()">← Back to Games</button>
+        `;
+
+        drawMaze();
+    }
+
+    function drawMaze() {
+        const grid = document.getElementById("mazeGrid");
+        grid.innerHTML = "";
+
+        mazeMap.forEach((row, r) => {
+            row.forEach((cell, c) => {
+                const box = document.createElement("div");
+                box.className = "maze-cell";
+
+                if (cell === 1) {
+                    box.classList.add("wall");
+                }
+                else if (r === player.row && c === player.col) {
+                    box.textContent = "🟢";
+                }
+                else if (r === 4 && c === 4) {
+                    box.textContent = "🏁";
+                }
+
+                grid.appendChild(box);
+            });
+        });
+    }
+
+    function moveMaze(rowChange, colChange) {
+        if (gameFinished) return;
+
+        const newRow = player.row + rowChange;
+        const newCol = player.col + colChange;
+
+        if (
+            newRow < 0 || newRow >= 5 ||
+            newCol < 0 || newCol >= 5 ||
+            mazeMap[newRow][newCol] === 1
+        ) {
+            document.getElementById("mazeMessage").textContent =
+                "You cannot move through a wall.";
+            return;
+        }
+
+        player.row = newRow;
+        player.col = newCol;
+
+        mazeMoves++;
+
+        document.getElementById("mazeMoves").textContent = mazeMoves;
+
+        drawMaze();
+
+        if (player.row === 4 && player.col === 4) {
+            document.getElementById("mazeMessage").textContent =
+                "Congratulations! You completed the maze.";
+
+            finishGame(Math.max(10, 100 - mazeMoves * 2));
+        }
+    }
+
+    // =====================================
+    // 3. EMOJI MATCH
+    // =====================================
+
+    function showEmojiMatch() {
+        memoryMatches = 0;
+        memoryFirst = null;
+        memoryLock = false;
+
+        const emojis = shuffleArray([
+            "😀", "🎯", "🌸", "🐱",
+            "😀", "🎯", "🌸", "🐱"
+        ]);
+
+        gameArea.innerHTML = `
+            <h3>😀 Emoji Match</h3>
+            <p>Find and match all identical emoji pairs.</p>
+
+            <div class="score-text">
+                Matched pairs: <span id="matchCount">0</span> / 4
+            </div>
+
+            <div class="memory-grid" id="memoryGrid"></div>
+
+            <div class="game-message" id="memoryMessage">
+                Choose two cards.
+            </div>
+
+            <button class="game-button"
+                onclick="showGameMenu()">← Back to Games</button>
+        `;
+
+        const grid = document.getElementById("memoryGrid");
+
+        emojis.forEach(emoji => {
+            const card = document.createElement("button");
+
+            card.className = "memory-card";
+            card.textContent = "?";
+            card.dataset.emoji = emoji;
+            card.dataset.open = "false";
+
+            card.onclick = () => flipEmoji(card);
+
+            grid.appendChild(card);
+        });
+    }
+
+    function flipEmoji(card) {
+        if (
+            memoryLock ||
+            card.dataset.open === "true" ||
+            card.classList.contains("matched") ||
+            gameFinished
+        ) return;
+
+        card.textContent = card.dataset.emoji;
+        card.dataset.open = "true";
+
+        if (!memoryFirst) {
+            memoryFirst = card;
+            return;
+        }
+
+        if (memoryFirst.dataset.emoji === card.dataset.emoji) {
+            memoryFirst.classList.add("matched");
+            card.classList.add("matched");
+
+            memoryFirst = null;
+            memoryMatches++;
+
+            document.getElementById("matchCount").textContent =
+                memoryMatches;
+
+            if (memoryMatches === 4) {
+                document.getElementById("memoryMessage").textContent =
+                    "Excellent! You matched all the pairs.";
+
+                finishGame(100);
+            }
+        }
+        else {
+            memoryLock = true;
+            const first = memoryFirst;
+
+            memoryFirst = null;
+
+            memoryTimeout = setTimeout(() => {
+                first.textContent = "?";
+                card.textContent = "?";
+
+                first.dataset.open = "false";
+                card.dataset.open = "false";
+
+                memoryLock = false;
+                memoryTimeout = null;
+            }, 800);
+        }
+    }
+
+    // =====================================
+    // 4. BUBBLE POP CHALLENGE
+    // =====================================
+
+    function showBubblePop() {
+        bubbleTime = 20;
+        bubbleScore = 0;
+
+        gameArea.innerHTML = `
+            <h3>🎈 Bubble Pop Challenge</h3>
+            <p>Click as many bubbles as possible within 20 seconds.</p>
+
+            <div class="score-text">
+                Time: <span id="bubbleTime">20</span> seconds |
+                Score: <span id="bubbleScore">0</span>
+            </div>
+
+            <div class="bubble-play-area" id="bubbleArea"></div>
+
+            <div class="game-message" id="bubbleMessage">
+                Press Start Game to begin.
+            </div>
+
+            <button class="game-button" id="bubbleStart"
+                onclick="startBubbleGame()">Start Game</button>
+
+            <button class="game-button"
+                onclick="showGameMenu()">← Back to Games</button>
+        `;
+    }
+
+    function startBubbleGame() {
+        clearInterval(bubbleTimer);
+
+        bubbleTime = 20;
+        bubbleScore = 0;
+        gameFinished = false;
+
+        document.getElementById("bubbleStart").disabled = true;
+        document.getElementById("bubbleMessage").textContent =
+            "Quick! Pop the bubbles!";
+
+        document.getElementById("bubbleScore").textContent = 0;
+        document.getElementById("bubbleTime").textContent = 20;
+
+        createBubbles();
+
+        bubbleTimer = setInterval(() => {
+            bubbleTime--;
+
+            document.getElementById("bubbleTime").textContent =
+                bubbleTime;
+
+            if (bubbleTime <= 0) {
+                clearInterval(bubbleTimer);
+                bubbleTimer = null;
+
+                document.getElementById("bubbleMessage").textContent =
+                    "Time is over! Well played.";
+
+                finishGame(bubbleScore);
+            }
+        }, 1000);
+    }
+
+    function createBubbles() {
+        const area = document.getElementById("bubbleArea");
+        if (!area || gameFinished) return;
+
+        area.innerHTML = "";
+
+        // Random bubble sizes
+        const sizes = shuffleArray([38, 45, 52, 58, 65, 42, 55, 48, 62, 40, 60, 50]);
+
+        for (let i = 0; i < 12; i++) {
+            const bubble = document.createElement("button");
+
+            const size = sizes[i];
+            const hue = Math.floor(Math.random() * 360);
+
+            bubble.className = "pop-bubble";
+            bubble.setAttribute("aria-label", "Pop bubble");
+
+            bubble.style.width = size + "px";
+            bubble.style.height = size + "px";
+            bubble.style.background =
+                `radial-gradient(circle at 30% 25%, white, hsl(${hue},65%,80%), hsl(${hue},55%,55%))`;
+
+            bubble.onclick = () => {
+                if (gameFinished || bubble.disabled) return;
+
+                bubble.disabled = true;
+                bubble.style.visibility = "hidden";
+
+                bubbleScore += 5;
+
+                document.getElementById("bubbleScore").textContent =
+                    bubbleScore;
+
+                if (
+                    area.querySelectorAll(".pop-bubble:not(:disabled)").length === 0
+                ) {
+                    createBubbles();
+                }
+            };
+
+            area.appendChild(bubble);
+        }
+    }
+</script>
+</body>
+</html>

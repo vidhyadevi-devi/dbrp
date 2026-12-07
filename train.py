@@ -1,4 +1,3 @@
-
 from pandas import *
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
@@ -98,9 +97,7 @@ d = ConfusionMatrixDisplay(
     display_labels=["Low", "Medium", "High"]
 )
 
-d.plot(cmap="Purples", values_format="d")
-title("Confusion Matrix for Burnout Risk Prediction")
-show()
+
 
 # Save the trained model
 joblib.dump(rf, "burnout_model.pkl")

@@ -1,180 +1,577 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Enter Work Details</title>
+    <title>Risk Prediction</title>
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/js/dashboard.js" defer></script>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fb;
-            margin: 0;
-            padding: 30px 15px;
-        }
-
-        .form-container {
-            max-width: 550px;
-            margin: 20px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        h2, h3 {
-            text-align: center;
-            color: #26334d;
-        }
-
-        p {
-            text-align: center;
-            color: #666;
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            margin: 15px 0 7px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        input, select {
+        /* Dashboard Home menu link */
+        .menu .menu-single {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             width: 100%;
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-size: 15px;
-        }
-
-        /* COMMON BUTTON STYLE */
-        button, .back-link {
-            display: block;
-            width: 100%;
-            margin-top: 25px;
-            padding: 13px;
-            border: none;
-            border-radius: 6px;
-            background: #4b65d1;
-            color: white;
-            font-size: 16px;
-            text-align: center;
+            padding: 15px 14px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: #5d477b;
+            color: #ffffff;
+            font-size: 14px;
             text-decoration: none;
             box-sizing: border-box;
+            transition: 0.2s ease;
+        }
+
+        .menu .menu-single:hover {
+            background: #684f89;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .menu .menu-single .mi {
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        /* Prediction page content */
+        .prediction-page-content {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .prediction-box {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+            box-sizing: border-box;
+        }
+
+        .prediction-box h2 {
+            margin: 0 0 10px;
+            color: var(--purple-dark);
+            font-size: 24px;
+        }
+
+        .prediction-description {
+            margin: 0 0 25px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Form fields - all vertical */
+        .prediction-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            width: 100%;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            color: var(--purple-dark);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #ffffff;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #7c5cbf;
+            box-shadow: 0 0 0 3px rgba(124, 92, 191, 0.12);
+        }
+
+        /* Both buttons in the same row */
+        .form-actions {
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 14px;
+            margin-top: 12px;
+            width: 100%;
+        }
+
+        .form-actions button,
+        .form-actions a {
+            flex: 1;
+            width: 50%;
+            min-width: 0;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
             cursor: pointer;
+            box-sizing: border-box;
+            transition: 0.2s ease;
         }
 
-        button:hover, .back-link:hover {
-            background: #354db5;
+        .form-actions button:hover,
+        .form-actions a:hover {
+            background: linear-gradient(135deg, #60349f, #8050bd);
+            color: #ffffff;
+            text-decoration: none;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(112, 65, 181, 0.22);
         }
 
-        .back-link {
-            margin-top: 18px;
+        /* Responsive layout */
+        @media (max-width: 900px) {
+            .prediction-box {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .prediction-box {
+                padding: 18px;
+            }
+
+            .form-actions {
+                gap: 10px;
+            }
+
+            .form-actions button,
+            .form-actions a {
+                padding: 11px 7px;
+                font-size: 12px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="form-container">
+<div class="layout">
 
-        <h2>Enter Work Details</h2>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
 
-        <h3>Welcome, {{ user.username }}</h3>
+        <div class="profile-mini">
 
-        <h2>Enter your work details</h2>
+            <span class="avatar">
+                {{ user.firstname[0]|upper if user.firstname else 'U' }}
+            </span>
 
-        <p>Fill today's habits and we will estimate your risk level.</p>
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <small>Developer</small>
+            </div>
 
-        <form action="/predict" method="POST">
+        </div>
 
-            <label>Day type</label>
-            <select name="day_type" required>
-                <option value="Weekday">Weekday</option>
-                <option value="Weekend">Weekend</option>
-            </select>
+        <nav class="menu">
 
-            <label>Work hours</label>
-            <input
-                type="number"
-                name="work_hours"
-                min="0"
-                max="24"
-                step="0.1"
-                required
-            >
+            <!-- Dashboard Home -->
+            <a href="/dashboard" class="menu-single">
+                <span class="mi">🏠</span>
+                Dashboard Home
+            </a>
 
-            <label>Screen time (hrs)</label>
-            <input
-                type="number"
-                name="screen_time_hours"
-                min="0"
-                max="24"
-                step="0.1"
-                required
-            >
+            <!-- User Profile -->
+            <div class="group">
 
-            <label>Meetings count</label>
-            <input
-                type="number"
-                name="meetings_count"
-                min="0"
-                step="1"
-                required
-            >
+                <button type="button" class="group-head">
+                    <span class="mi">👤</span>
+                    User Profile
+                    <i class="chev">›</i>
+                </button>
 
-            <label>Breaks taken</label>
-            <input
-                type="number"
-                name="breaks_taken"
-                min="0"
-                step="1"
-                required
-            >
+                <div class="submenu">
 
-            <label>After-hours work (hours)</label>
-            <input
-                type="number"
-                name="after_hours_work"
-                min="0"
-                max="24"
-                step="0.1"
-                required
-            >
+                    <a href="/profile/view" class="submenu-link">
+                        View Profile
+                    </a>
 
-            <label>Sleep hours</label>
-            <input
-                type="number"
-                name="sleep_hours"
-                min="0"
-                max="24"
-                step="0.1"
-                required
-            >
+                    <a href="/profile/edit" class="submenu-link">
+                        Edit Profile
+                    </a>
 
-            <label>Task completion (%)</label>
-            <input
-                type="number"
-                name="task_completion_rate"
-                min="0"
-                max="100"
-                step="0.1"
-                required
-            >
+                </div>
 
-            <button type="submit">Predict My Risk</button>
+            </div>
 
-        </form>
+            <!-- Risk Prediction -->
+            <div class="group open">
 
-        <a href="/dashboard" class="back-link">
-            Back to Dashboard
+                <button type="button" class="group-head">
+                    <span class="mi">🎯</span>
+                    Risk Prediction
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/predict" class="submenu-link active">
+                        Enter Work Details
+                    </a>
+
+                    <a href="/prediction-result" class="submenu-link">
+                        Prediction Result
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Visualization -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">📊</span>
+                    Visualization
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/visualization" class="submenu-link">
+                        Charts &amp; Graphs
+                    </a>
+
+                    <a href="/dashboard?panel=history" class="submenu-link">
+                        History Table
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Mentor Support -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🤝</span>
+                    Mentor Support
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/available-mentors" class="submenu-link">
+                        Available Mentors
+                    </a>
+
+                    <a href="/my-session-requests" class="submenu-link">
+                        My Requests
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Mental Wellness -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🧠</span>
+                    Mental Wellness
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/dashboard?panel=wellness-games"
+                       class="submenu-link">
+                        Wellness Games
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-questionnaire"
+                       class="submenu-link">
+                        Wellness Questionnaire
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-results"
+                       class="submenu-link">
+                        Wellness Results
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Recommendations -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">💡</span>
+                    Recommendations
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/dashboard?panel=suggestions"
+                       class="submenu-link">
+                        Suggestions
+                    </a>
+
+                    <a href="/dashboard?panel=notifications"
+                       class="submenu-link">
+                        Notifications
+                    </a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- Logout -->
+        <a href="/logout" class="logout">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 width="18"
+                 height="18"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M10 17l5-5-5-5"></path>
+                <path d="M15 12H3"></path>
+                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+
+            </svg>
+
+            <span>Logout</span>
+
         </a>
 
+    </aside>
+
+    <!-- Main section -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <h1>Risk Prediction</h1>
+
+            <div class="top-right">
+
+                <span class="hello">
+                    Welcome, {{ user.firstname }}
+                </span>
+
+                <span class="avatar">
+                    {{ user.firstname[0]|upper if user.firstname else 'U' }}
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Page content -->
+        <main class="content">
+
+            <div class="prediction-page-content">
+
+                <div class="prediction-box">
+
+                    <h2>Enter Your Work Details</h2>
+
+                    <p class="prediction-description">
+                        Enter your daily work details below to check your
+                        burnout risk level.
+                    </p>
+
+                    <form action="/predict"
+                          method="POST"
+                          class="prediction-form">
+
+                        <div class="form-group">
+
+                            <label for="day_type">Day Type</label>
+
+                            <select name="day_type"
+                                    id="day_type"
+                                    required>
+
+                                <option value="">Select Day Type</option>
+                                <option value="Weekday">Weekday</option>
+                                <option value="Weekend">Weekend</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="work_hours">Work Hours</label>
+
+                            <input type="number"
+                                   name="work_hours"
+                                   id="work_hours"
+                                   min="0"
+                                   max="24"
+                                   step="any"
+                                   placeholder="Enter work hours"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="screen_time_hours">
+                                Screen Time Hours
+                            </label>
+
+                            <input type="number"
+                                   name="screen_time_hours"
+                                   id="screen_time_hours"
+                                   min="0"
+                                   max="24"
+                                   step="any"
+                                   placeholder="Enter screen time"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="meetings_count">Meetings Count</label>
+
+                            <input type="number"
+                                   name="meetings_count"
+                                   id="meetings_count"
+                                   min="0"
+                                   placeholder="Enter number of meetings"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="breaks_taken">Breaks Taken</label>
+
+                            <input type="number"
+                                   name="breaks_taken"
+                                   id="breaks_taken"
+                                   min="0"
+                                   placeholder="Enter number of breaks"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="after_hours_work">
+                                After Hours Work
+                            </label>
+
+                            <input type="number"
+                                   name="after_hours_work"
+                                   id="after_hours_work"
+                                   min="0"
+                                   max="24"
+                                   step="any"
+                                   placeholder="Enter after-hours work"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="sleep_hours">Sleep Hours</label>
+
+                            <input type="number"
+                                   name="sleep_hours"
+                                   id="sleep_hours"
+                                   min="0"
+                                   max="24"
+                                   step="any"
+                                   placeholder="Enter sleep hours"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="task_completion_rate">
+                                Task Completion Rate
+                            </label>
+
+                            <input type="number"
+                                   name="task_completion_rate"
+                                   id="task_completion_rate"
+                                   min="0"
+                                   max="100"
+                                   step="any"
+                                   placeholder="Enter completion rate"
+                                   required>
+
+                        </div>
+
+                        <!-- Action buttons -->
+                        <div class="form-actions">
+
+                            <button type="submit">
+                                Predict My Risk
+                            </button>
+
+                            <a href="/dashboard">
+                                Back to Dashboard
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </main>
+
     </div>
+
+</div>
 
 </body>
 </html>

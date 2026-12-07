@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,359 +6,635 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Visualization & Analytics</title>
+    <title>Visualization &amp; Analytics</title>
 
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/js/dashboard.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
-        * {
+        /* Dashboard Home menu */
+        .menu .menu-single {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px 14px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: #5d477b;
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: 0.2s ease;
+        }
+
+        .menu .menu-single:hover {
+            background: #684f89;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .menu .menu-single .mi {
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        /* Main page content */
+        .visualization-page-content {
+            width: 100%;
+            max-width: 1500px;
             box-sizing: border-box;
         }
 
-        body {
+        .visualization-heading {
+            margin-bottom: 22px;
+        }
+
+        .visualization-heading h2 {
+            margin: 0 0 8px;
+            color: var(--purple-dark);
+            font-size: 24px;
+        }
+
+        .visualization-heading p {
             margin: 0;
-            padding: 25px;
-            font-family: Arial, sans-serif;
-            background: #f4f6fb;
-            color: #243047;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        h1 {
-            color: #243b67;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            color: #68758b;
-            margin-bottom: 25px;
-        }
-
+        /* Chart grid */
         .chart-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 22px;
+            width: 100%;
         }
 
         .chart-card {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
             min-width: 0;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
         }
 
         .chart-card h3 {
-            color: #243b67;
-            margin-top: 0;
+            margin: 0 0 18px;
+            color: var(--purple-dark);
+            font-size: 17px;
+            font-weight: 700;
         }
 
         .chart-container {
             position: relative;
+            width: 100%;
             height: 300px;
         }
 
-        .back-link {
-            display: inline-block;
-            margin-top: 25px;
+        /* Empty data message */
+        .empty-box {
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-box h3 {
+            margin: 0 0 10px;
+            color: var(--purple-dark);
+            font-size: 21px;
+        }
+
+        .empty-box p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .empty-box a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 12px;
             padding: 12px 20px;
-            background: #243b67;
-            color: white;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
             text-decoration: none;
-            border-radius: 7px;
+            transition: 0.2s ease;
         }
 
-        .empty {
-            background: white;
-            padding: 25px;
+        .empty-box a:hover {
+            background: #5945c5;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Back to Dashboard button */
+        .visualization-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 25px;
+            padding: 13px 22px;
             border-radius: 10px;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
         }
 
-        @media (max-width: 700px) {
+        .visualization-back:hover {
+            background: linear-gradient(135deg, #60349f, #8050bd);
+            color: #ffffff;
+            text-decoration: none;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(112, 65, 181, 0.22);
+        }
+
+        @media (max-width: 900px) {
             .chart-grid {
                 grid-template-columns: 1fr;
             }
+        }
 
-            body {
-                padding: 15px;
+        @media (max-width: 600px) {
+            .chart-card {
+                padding: 17px;
+            }
+
+            .chart-container {
+                height: 260px;
+            }
+
+            .empty-box {
+                padding: 22px;
+            }
+
+            .visualization-heading h2 {
+                font-size: 21px;
             }
         }
     </style>
-
 </head>
 
 <body>
 
-<div class="container">
+<div class="layout">
 
-    <h1>Visualization & Analytics</h1>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
 
-    <p class="subtitle">
-        Welcome, {{ user.firstname }}!
-        Analyse your work patterns and burnout risk.
-    </p>
+        <div class="profile-mini">
 
-    {% if labels %}
+            <span class="avatar">
+                {{ user.firstname[0]|upper }}
+            </span>
 
-    <div class="chart-grid">
-
-        <div class="chart-card">
-            <h3>1. Work Hours Trend</h3>
-            <div class="chart-container">
-                <canvas id="workChart"></canvas>
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <small>Developer</small>
             </div>
+
         </div>
 
-        <div class="chart-card">
-            <h3>2. Screen Time Analysis</h3>
-            <div class="chart-container">
-                <canvas id="screenChart"></canvas>
-            </div>
-        </div>
+        <nav class="menu">
 
-        <div class="chart-card">
-            <h3>3. Sleep Hours Analysis</h3>
-            <div class="chart-container">
-                <canvas id="sleepChart"></canvas>
-            </div>
-        </div>
+            <a href="/dashboard" class="menu-single">
+                <span class="mi">🏠</span>
+                Dashboard Home
+            </a>
 
-        <div class="chart-card">
-            <h3>4. Burnout Risk Distribution</h3>
-            <div class="chart-container">
-                <canvas id="riskChart"></canvas>
-            </div>
-        </div>
+            <!-- User Profile -->
+            <div class="group">
 
-        <div class="chart-card">
-            <h3>5. Work Hours vs Sleep Hours</h3>
-            <div class="chart-container">
-                <canvas id="scatterChart"></canvas>
-            </div>
-        </div>
+                <button type="button" class="group-head">
+                    <span class="mi">👤</span>
+                    User Profile
+                    <i class="chev">›</i>
+                </button>
 
-        <div class="chart-card">
-            <h3>6. Meetings vs Breaks</h3>
-            <div class="chart-container">
-                <canvas id="meetingChart"></canvas>
+                <div class="submenu">
+
+                    <a href="/profile/view" class="submenu-link">
+                        View Profile
+                    </a>
+
+                    <a href="/profile/edit" class="submenu-link">
+                        Edit Profile
+                    </a>
+
+                </div>
             </div>
-        </div>
+
+            <!-- Risk Prediction -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🎯</span>
+                    Risk Prediction
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/predict" class="submenu-link">
+                        Enter Work Details
+                    </a>
+
+                    <a href="/prediction-result" class="submenu-link">
+                        Prediction Result
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Visualization -->
+            <div class="group open">
+
+                <button type="button" class="group-head">
+                    <span class="mi">📊</span>
+                    Visualization
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/visualization" class="submenu-link active">
+                        Charts &amp; Graphs
+                    </a>
+
+                    <a href="/dashboard?panel=history" class="submenu-link">
+                        History Table
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Mentor Support -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🤝</span>
+                    Mentor Support
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/available-mentors" class="submenu-link">
+                        Available Mentors
+                    </a>
+
+                    <a href="/my-session-requests" class="submenu-link">
+                        My Requests
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Mental Wellness -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">🧠</span>
+                    Mental Wellness
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/dashboard?panel=wellness-games"
+                       class="submenu-link">
+                        Wellness Games
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-questionnaire"
+                       class="submenu-link">
+                        Wellness Questionnaire
+                    </a>
+
+                    <a href="/dashboard?panel=wellness-results"
+                       class="submenu-link">
+                        Wellness Results
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="group">
+
+                <button type="button" class="group-head">
+                    <span class="mi">💡</span>
+                    Recommendations
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+
+                    <a href="/dashboard?panel=suggestions"
+                       class="submenu-link">
+                        Suggestions
+                    </a>
+
+                    <a href="/dashboard?panel=notifications"
+                       class="submenu-link">
+                        Notifications
+                    </a>
+
+                </div>
+            </div>
+
+        </nav>
+
+        <!-- Logout button -->
+        <a href="/logout" class="logout">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 width="18"
+                 height="18"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M10 17l5-5-5-5"></path>
+                <path d="M15 12H3"></path>
+                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+
+            </svg>
+
+            <span>Logout</span>
+
+        </a>
+
+    </aside>
+
+    <!-- Main section -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <h1>Visualization &amp; Analytics</h1>
+
+            <div class="top-right">
+
+                <span class="hello">
+                    Welcome, {{ user.firstname }}
+                </span>
+
+                <span class="avatar">
+                    {{ user.firstname[0]|upper }}
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Page content -->
+        <main class="content">
+
+            <div class="visualization-page-content">
+
+                <div class="visualization-heading">
+
+                    <h2>Work Patterns &amp; Burnout Analytics</h2>
+
+                    <p>
+                        Analyse your work patterns, sleep hours and burnout
+                        risk through the following charts.
+                    </p>
+
+                </div>
+
+                {% if labels %}
+
+                <div class="chart-grid">
+
+                    <div class="chart-card">
+                        <h3>Work Hours Trend</h3>
+                        <div class="chart-container">
+                            <canvas id="workChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Screen Time Analysis</h3>
+                        <div class="chart-container">
+                            <canvas id="screenChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Sleep Hours Analysis</h3>
+                        <div class="chart-container">
+                            <canvas id="sleepChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Burnout Risk Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Work Hours vs Sleep Hours</h3>
+                        <div class="chart-container">
+                            <canvas id="scatterChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Meetings vs Breaks</h3>
+                        <div class="chart-container">
+                            <canvas id="meetingChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-box">
+
+                    <h3>No Prediction Data Available</h3>
+
+                    <p>
+                        Please enter your work details and generate
+                        a burnout prediction to view analytics.
+                    </p>
+
+                    <a href="/predict">
+                        Make a Prediction
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+                <!-- Back to Dashboard -->
+                <a href="/dashboard" class="visualization-back">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+        </main>
 
     </div>
-
-    {% else %}
-
-    <div class="empty">
-
-        <h3>No prediction data available</h3>
-
-        <p>
-            Please enter your work details and generate
-            a burnout prediction to view analytics.
-        </p>
-
-        <a href="/predict">Make a Prediction</a>
-
-    </div>
-
-    {% endif %}
-
-    <a href="/dashboard" class="back-link">
-        Back to Dashboard
-    </a>
 
 </div>
 
 
 {% if labels %}
 
+<!-- Chart data from FastAPI -->
+<script id="chart-data" type="application/json">
+{
+    "labels": {{ labels | tojson }},
+    "work": {{ work | tojson }},
+    "screen": {{ screen | tojson }},
+    "sleep": {{ sleep | tojson }},
+    "risks": {{ risks | tojson }},
+    "meetings": {{ meetings | tojson }},
+    "breaks": {{ breaks | tojson }}
+}
+</script>
+
 <script>
 
-    
+    // Read chart data from the JSON block
+    const chartData = JSON.parse(
+        document.getElementById("chart-data").textContent
+    );
 
-    const chartLabels = JSON.parse('{{ labels | tojson | safe }}');
-
-    const workData = JSON.parse('{{ work | tojson | safe }}');
-
-    const screenData = JSON.parse('{{ screen | tojson | safe }}');
-
-    const sleepData = JSON.parse('{{ sleep | tojson | safe }}');
-
-    const riskData = JSON.parse('{{ risks | tojson | safe }}');
-
-    const meetingData = JSON.parse('{{ meetings | tojson | safe }}');
-
-    const breaksData = JSON.parse('{{ breaks | tojson | safe }}');
-
+    const chartLabels = chartData.labels;
+    const workData = chartData.work;
+    const screenData = chartData.screen;
+    const sleepData = chartData.sleep;
+    const riskData = chartData.risks;
+    const meetingData = chartData.meetings;
+    const breaksData = chartData.breaks;
 
     Chart.defaults.font.family = "Arial";
 
 
-    
-
+    // 1. Work Hours Trend
     new Chart(document.getElementById("workChart"), {
 
         type: "line",
 
         data: {
-
             labels: chartLabels,
 
             datasets: [{
-
                 label: "Work Hours",
-
                 data: workData,
-
-                borderColor: "#4361ee",
-
-                backgroundColor: "rgba(67, 97, 238, 0.15)",
-
+                borderColor: "#7c5cbf",
+                backgroundColor: "rgba(124, 92, 191, 0.15)",
                 fill: true,
-
                 tension: 0.3
-
             }]
-
         },
 
         options: {
-
             responsive: true,
-
             maintainAspectRatio: false,
 
             scales: {
-
                 y: {
-
                     beginAtZero: true,
-
                     title: {
-
                         display: true,
-
                         text: "Hours"
-
                     }
-
                 }
-
             }
-
         }
-
     });
 
 
-   
-
+    // 2. Screen Time Analysis
     new Chart(document.getElementById("screenChart"), {
 
         type: "bar",
 
         data: {
-
             labels: chartLabels,
 
             datasets: [{
-
                 label: "Screen Time",
-
                 data: screenData,
-
-                backgroundColor: "#4cc9f0"
-
+                backgroundColor: "#9b7bd1"
             }]
-
         },
 
         options: {
-
             responsive: true,
-
             maintainAspectRatio: false,
 
             scales: {
-
                 y: {
-
                     beginAtZero: true,
-
                     title: {
-
                         display: true,
-
                         text: "Hours"
-
                     }
-
                 }
-
             }
-
         }
-
     });
 
 
-    
-
+    // 3. Sleep Hours Analysis
     new Chart(document.getElementById("sleepChart"), {
 
         type: "bar",
 
         data: {
-
             labels: chartLabels,
 
             datasets: [{
-
                 label: "Sleep Hours",
-
                 data: sleepData,
-
-                backgroundColor: "#7209b7"
-
+                backgroundColor: "#7160dc"
             }]
-
         },
 
         options: {
-
             responsive: true,
-
             maintainAspectRatio: false,
 
             scales: {
-
                 y: {
-
                     beginAtZero: true,
-
                     title: {
-
                         display: true,
-
                         text: "Hours"
-
                     }
-
                 }
-
             }
-
         }
-
     });
 
 
-  
-
+    // 4. Burnout Risk Distribution
     const riskCounts = {
 
         Low: riskData.filter(r => r === "Low").length,
@@ -378,58 +655,38 @@
             labels: ["Low", "Medium", "High"],
 
             datasets: [{
-
                 data: [
-
                     riskCounts.Low,
-
                     riskCounts.Medium,
-
                     riskCounts.High
-
                 ],
 
                 backgroundColor: [
-
                     "#2ecc71",
-
                     "#f39c12",
-
                     "#e74c3c"
-
                 ]
-
             }]
-
         },
 
         options: {
 
             responsive: true,
-
             maintainAspectRatio: false,
 
             plugins: {
-
                 legend: {
-
                     position: "bottom"
-
                 }
-
             }
-
         }
-
     });
 
 
-   
-
+    // 5. Work Hours vs Sleep Hours
     const scatterData = workData.map((value, index) => ({
 
         x: value,
-
         y: sleepData[index]
 
     }));
@@ -442,60 +699,39 @@
         data: {
 
             datasets: [{
-
                 label: "Work vs Sleep",
-
                 data: scatterData,
-
-                backgroundColor: "#f72585",
-
+                backgroundColor: "#9866d2",
                 pointRadius: 6
-
             }]
-
         },
 
         options: {
 
             responsive: true,
-
             maintainAspectRatio: false,
 
             scales: {
 
                 x: {
-
                     title: {
-
                         display: true,
-
                         text: "Work Hours"
-
                     }
-
                 },
 
                 y: {
-
                     title: {
-
                         display: true,
-
                         text: "Sleep Hours"
-
                     }
-
                 }
-
             }
-
         }
-
     });
 
 
-   
-
+    // 6. Meetings vs Breaks
     new Chart(document.getElementById("meetingChart"), {
 
         type: "bar",
@@ -507,55 +743,37 @@
             datasets: [
 
                 {
-
                     label: "Meetings",
-
                     data: meetingData,
-
-                    backgroundColor: "#4895ef"
-
+                    backgroundColor: "#8b6bc5"
                 },
 
                 {
-
                     label: "Breaks",
-
                     data: breaksData,
-
-                    backgroundColor: "#06d6a0"
-
+                    backgroundColor: "#5bbd9b"
                 }
 
             ]
-
         },
 
         options: {
 
             responsive: true,
-
             maintainAspectRatio: false,
 
             scales: {
 
                 y: {
-
                     beginAtZero: true,
 
                     title: {
-
                         display: true,
-
                         text: "Count"
-
                     }
-
                 }
-
             }
-
         }
-
     });
 
 </script>

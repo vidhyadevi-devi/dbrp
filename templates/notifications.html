@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/js/dashboard.js" defer></script>
+
+    <style>
+        .notification-page-content {
+            width: 100%;
+            max-width: 1500px;
+            box-sizing: border-box;
+        }
+
+        .notification-heading {
+            margin-bottom: 22px;
+        }
+
+        .notification-heading h2 {
+            color: var(--purple-dark);
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .notification-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .notification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+            margin-top: 20px;
+        }
+
+        .notification-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 17px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+        }
+
+        .notification-card.unread {
+            border-left: 5px solid #7142b5;
+            background: #fcfaff;
+        }
+
+        .notification-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #eee8fa;
+            font-size: 22px;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-content p {
+            margin: 3px 0 12px;
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-content small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .read-status {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #eee8fa;
+            color: #5945a0;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .notification-card.unread .read-status {
+            background: #fff0d8;
+            color: #8a5b00;
+        }
+
+        /* MARK AS READ BUTTON */
+
+        .mark-read-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #7142b5;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .mark-read-btn:hover {
+            background: #5945a0;
+            transform: translateY(-1px);
+        }
+
+        .notification-empty {
+            padding: 38px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .notification-empty h3 {
+            margin: 15px 0 9px;
+            color: var(--purple-dark);
+        }
+
+        .notification-empty p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .notification-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 25px;
+            padding: 13px 22px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7142b5, #9866d2);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .notification-back:hover {
+            color: #ffffff;
+            background: #5945c5;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .notification-card {
+                padding: 16px;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="profile-mini">
+            <span class="avatar">
+                {{ user.firstname[0]|upper if user.firstname else 'U' }}
+            </span>
+
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <small>Developer</small>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+            <a href="/dashboard" class="menu-single">
+                <span class="mi">🏠</span>
+                Dashboard Home
+            </a>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">👤</span>
+                    User Profile
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/profile/view" class="submenu-link">View Profile</a>
+                    <a href="/profile/edit" class="submenu-link">Edit Profile</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">🎯</span>
+                    Risk Prediction
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/predict" class="submenu-link">Enter Work Details</a>
+                    <a href="/prediction-result" class="submenu-link">Prediction Result</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">📊</span>
+                    Visualization
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/visualization" class="submenu-link">Charts &amp; Graphs</a>
+                    <a href="/dashboard?panel=history" class="submenu-link">History Table</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">🤝</span>
+                    Mentor Support
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/available-mentors" class="submenu-link">Available Mentors</a>
+                    <a href="/my-session-requests" class="submenu-link">My Requests</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span class="mi">🧠</span>
+                    Mental Wellness
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/dashboard?panel=wellness-games" class="submenu-link">Wellness Games</a>
+                    <a href="/dashboard?panel=wellness-questionnaire" class="submenu-link">Wellness Questionnaire</a>
+                    <a href="/dashboard?panel=wellness-results" class="submenu-link">Wellness Results</a>
+                </div>
+            </div>
+
+            <div class="group open">
+                <button type="button" class="group-head">
+                    <span class="mi">💡</span>
+                    Recommendations
+                    <i class="chev">›</i>
+                </button>
+
+                <div class="submenu">
+                    <a href="/suggestions" class="submenu-link">Suggestions</a>
+                    <a href="/notifications" class="submenu-link active">Notifications</a>
+                </div>
+            </div>
+
+        </nav>
+
+        <a href="/logout" class="logout">
+            <span>↪</span>
+            <span>Logout</span>
+        </a>
+
+    </aside>
+
+    <div class="main">
+
+        <header class="topbar">
+
+            <h1>Notifications</h1>
+
+            <div class="top-right">
+
+                <span class="hello">
+                    Welcome, {{ user.firstname }}
+                </span>
+
+                <span class="avatar">
+                    {{ user.firstname[0]|upper if user.firstname else 'U' }}
+                </span>
+
+            </div>
+
+        </header>
+
+        <main class="content">
+
+            <div class="notification-page-content">
+
+                <div class="notification-heading">
+                    <h2>Your Notifications</h2>
+
+                    <p>
+                        Important reminders and updates related to
+                        your wellness activities.
+                    </p>
+                </div>
+
+                <h2>Recent Notifications</h2>
+
+                {% if notifications %}
+
+                    <div class="notification-list">
+
+                        {% for notification in notifications %}
+
+                            <div class="notification-card
+                                {% if not notification.is_read %}unread{% endif %}">
+
+                                <div class="notification-icon">
+                                    🔔
+                                </div>
+
+                                <div class="notification-content">
+
+                                    <p>
+                                        {{ notification.notification_text }}
+                                    </p>
+
+                                    <small>
+                                        {{ notification.created_at.strftime("%d-%m-%Y %I:%M %p")
+                                           if notification.created_at else "" }}
+                                    </small>
+
+                                    <span class="read-status">
+                                        {% if notification.is_read %}
+                                            Read
+                                        {% else %}
+                                            Unread
+                                        {% endif %}
+                                    </span>
+
+                                    {% if not notification.is_read %}
+
+                                        <form method="POST"
+                                              action="/notifications/mark-read/{{ notification.notification_id }}">
+
+                                            <button type="submit" class="mark-read-btn">
+                                                Mark as Read
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="notification-empty">
+
+                        <div class="notification-icon" style="margin:auto;">
+                            🔔
+                        </div>
+
+                        <h3>No Notifications</h3>
+
+                        <p>
+                            You don't have any notifications at the moment.
+                            New updates and reminders will appear here.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+                <a href="/dashboard" class="notification-back">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

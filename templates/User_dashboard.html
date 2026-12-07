@@ -16,14 +16,15 @@
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
 
+        <!-- USER PROFILE -->
         <div class="profile-mini">
             <span class="avatar">
-                {{ user.firstname[0]|upper }}
+                {{ user.firstname[0]|upper if user.firstname else 'U' }}
             </span>
 
             <div>
                 <strong>{{ user.firstname }} {{ user.lastname }}</strong>
-                <p>Developer</p>
+                <small>Developer</small>
             </div>
         </div>
 
@@ -35,32 +36,40 @@
                 Dashboard Home
             </button>
 
+
             <!-- USER PROFILE -->
             <div class="group">
+
                 <button type="button" class="group-head">
                     <span>👤 User Profile</span>
                     <i class="chev">›</i>
                 </button>
 
                 <div class="submenu">
-                    <button type="button" class="submenu-link" data-panel="view-profile">
+
+                    <a href="/profile/view" class="submenu-link">
                         View Profile
-                    </button>
+                    </a>
 
                     <a href="/profile/edit" class="submenu-link">
                         Edit Profile
                     </a>
+
                 </div>
+
             </div>
+
 
             <!-- RISK PREDICTION -->
             <div class="group">
+
                 <button type="button" class="group-head">
                     <span>🎯 Risk Prediction</span>
                     <i class="chev">›</i>
                 </button>
 
                 <div class="submenu">
+
                     <a href="/predict" class="submenu-link">
                         Enter Work Details
                     </a>
@@ -68,29 +77,38 @@
                     <a href="/prediction-result" class="submenu-link">
                         Prediction Result
                     </a>
+
                 </div>
+
             </div>
+
 
             <!-- VISUALIZATION -->
             <div class="group">
+
                 <button type="button" class="group-head">
                     <span>📊 Visualization</span>
                     <i class="chev">›</i>
                 </button>
 
                 <div class="submenu">
+
                     <a href="/visualization" class="submenu-link">
                         Charts &amp; Graphs
                     </a>
 
-                    <button type="button" class="submenu-link" data-panel="history">
+                    <a href="/history" class="submenu-link">
                         History Table
-                    </button>
+                    </a>
+
                 </div>
+
             </div>
+
 
             <!-- MENTOR SUPPORT -->
             <div class="group">
+
                 <button type="button" class="group-head">
                     <span>🤝 Mentor Support</span>
                     <i class="chev">›</i>
@@ -102,15 +120,18 @@
                         Available Mentors
                     </a>
 
-                    <button type="button" class="submenu-link" data-panel="request-session">
-                        Request Session
-                    </button>
+                    <a href="/my-session-requests" class="submenu-link">
+                        My Requests
+                    </a>
 
                 </div>
+
             </div>
+
 
             <!-- MENTAL WELLNESS -->
             <div class="group">
+
                 <button type="button" class="group-head">
                     <span>🧠 Mental Wellness</span>
                     <i class="chev">›</i>
@@ -118,23 +139,26 @@
 
                 <div class="submenu">
 
-                    <button type="button" class="submenu-link" data-panel="wellness-games">
+                    <a href="/wellness-games" class="submenu-link">
                         Wellness Games
-                    </button>
+                    </a>
 
-                    <button type="button" class="submenu-link" data-panel="wellness-questionnaire">
+                    <a href="/wellness/questionnaire" class="submenu-link">
                         Wellness Questionnaire
-                    </button>
+                    </a>
 
-                    <button type="button" class="submenu-link" data-panel="wellness-results">
+                    <a href="/wellness/results" class="submenu-link">
                         Wellness Results
-                    </button>
+                    </a>
 
                 </div>
+
             </div>
+
 
             <!-- RECOMMENDATIONS -->
             <div class="group">
+
                 <button type="button" class="group-head">
                     <span>💡 Recommendations</span>
                     <i class="chev">›</i>
@@ -142,18 +166,16 @@
 
                 <div class="submenu">
 
-                    <button type="button" class="submenu-link" data-panel="suggestions">
-                        Suggestions
-                    </button>
+                    <a href="/suggestions" class="submenu-link">Suggestions</a>
 
-                    <button type="button" class="submenu-link" data-panel="notifications">
-                        Notifications
-                    </button>
+                    <a href="/notifications" class="submenu-link">Notifications</a>
 
                 </div>
+
             </div>
 
         </nav>
+
 
         <!-- LOGOUT -->
         <a href="/logout" class="logout">
@@ -176,12 +198,15 @@
             </svg>
 
             <span>Logout</span>
+
         </a>
 
     </aside>
 
+
     <!-- MAIN CONTENT -->
     <div class="main">
+
 
         <!-- TOPBAR -->
         <header class="topbar">
@@ -201,18 +226,18 @@
                 </span>
 
                 <span class="avatar">
-                    {{ user.firstname[0]|upper }}
+                    {{ user.firstname[0]|upper if user.firstname else 'U' }}
                 </span>
 
             </div>
+
         </header>
+
 
         <main class="content">
 
-            <!-- ================================= -->
-            <!-- DASHBOARD HOME -->
-            <!-- ================================= -->
 
+            <!-- DASHBOARD HOME -->
             <section class="panel" id="overview">
 
                 <div class="hero">
@@ -244,97 +269,133 @@
                             </a>
 
                         </div>
+
                     </div>
 
                 </div>
+
 
                 <!-- DASHBOARD CARDS -->
                 <div class="cards">
 
                     <div class="card">
+
                         <div class="ci">🎯</div>
+
                         <h3>Current Risk</h3>
 
                         {% if latest %}
+
                         <strong class="risk-badge risk-{{ latest.risk_level|lower }}">
                             {{ latest.risk_level }}
                         </strong>
+
                         {% else %}
+
                         <strong>--</strong>
+
                         {% endif %}
+
                     </div>
 
+
                     <div class="card">
+
                         <div class="ci">🗂️</div>
+
                         <h3>Entries Saved</h3>
+
                         <strong>{{ total }}</strong>
+
                     </div>
 
+
                     <div class="card">
+
                         <div class="ci">💻</div>
+
                         <h3>Last Work Hours</h3>
-                        <strong>{{ latest.work_hours if latest else '--' }}</strong>
+
+                        <strong>
+                            {{ latest.work_hours if latest else '--' }}
+                        </strong>
+
                     </div>
 
+
                     <div class="card">
+
                         <div class="ci">🌙</div>
+
                         <h3>Last Sleep Hours</h3>
-                        <strong>{{ latest.sleep_hours if latest else '--' }}</strong>
+
+                        <strong>
+                            {{ latest.sleep_hours if latest else '--' }}
+                        </strong>
+
                     </div>
 
                 </div>
+
 
                 <!-- TIP -->
                 {% if tip %}
+
                 <div class="tip">
                     💡 {{ tip }}
                 </div>
+
                 {% else %}
+
                 <div class="tip">
                     💡 Open Risk Prediction and enter your work details
                     to check your first result.
                 </div>
+
                 {% endif %}
 
                 <!-- QUICK ACTIONS -->
                 <h3 class="sec-title">Quick Actions</h3>
-
+                
                 <div class="tiles">
-
+                
                     <a href="/predict" class="tile">
                         <div class="ci">🎯</div>
                         <h3>Check My Risk</h3>
                     </a>
-
+                
                     <a href="/visualization" class="tile">
                         <div class="ci">📊</div>
                         <h3>View Charts</h3>
                     </a>
-
+                
                     <a href="/available-mentors" class="tile">
                         <div class="ci">🤝</div>
                         <h3>Find a Mentor</h3>
                     </a>
-
-                    <button type="button" class="tile" data-go="suggestions">
+                
+                    <a href="/suggestions" class="tile">
                         <div class="ci">💡</div>
                         <h3>View Suggestions</h3>
-                    </button>
-
+                    </a>
+                
+                    <a href="/notifications" class="tile">
+                        <div class="ci">🔔</div>
+                        <h3>View Notifications</h3>
+                    </a>
+                
                 </div>
-
             </section>
 
-            <!-- ================================= -->
-            <!-- VIEW PROFILE -->
-            <!-- ================================= -->
 
+
+            <!-- VIEW PROFILE -->
             <section class="panel" id="view-profile">
 
                 <div class="box profile-card">
 
                     <div class="avatar">
-                        {{ user.firstname[0]|upper }}
+                        {{ user.firstname[0]|upper if user.firstname else 'U' }}
                     </div>
 
                     <h2>My Profile</h2>
@@ -362,9 +423,11 @@
 
                         <li>
                             <b>Gender:</b>
+
                             <span>
                                 {% if user.gender %}Male{% else %}Female{% endif %}
                             </span>
+
                         </li>
 
                         <li>
@@ -387,10 +450,9 @@
 
             </section>
 
-            <!-- ================================= -->
-            <!-- HISTORY -->
-            <!-- ================================= -->
 
+
+            <!-- PREDICTION HISTORY -->
             <section class="panel" id="history">
 
                 <div class="box">
@@ -404,6 +466,7 @@
                         <table>
 
                             <thead>
+
                                 <tr>
                                     <th>Entry</th>
                                     <th>Day</th>
@@ -413,6 +476,7 @@
                                     <th>Breaks</th>
                                     <th>Risk</th>
                                 </tr>
+
                             </thead>
 
                             <tbody>
@@ -420,18 +484,27 @@
                                 {% for p in history %}
 
                                 <tr>
+
                                     <td>{{ p.id }}</td>
+
                                     <td>{{ p.day_type }}</td>
+
                                     <td>{{ p.work_hours }}</td>
+
                                     <td>{{ p.screen_time }}</td>
+
                                     <td>{{ p.sleep_hours }}</td>
+
                                     <td>{{ p.breaks }}</td>
 
                                     <td>
+
                                         <span class="risk-badge risk-{{ p.risk_level|lower }}">
                                             {{ p.risk_level }}
                                         </span>
+
                                     </td>
+
                                 </tr>
 
                                 {% endfor %}
@@ -454,10 +527,9 @@
 
             </section>
 
-            <!-- ================================= -->
-            <!-- MENTORS PANEL -->
-            <!-- ================================= -->
 
+
+            <!-- MENTORS -->
             <section class="panel" id="mentors">
 
                 <div class="box">
@@ -468,7 +540,9 @@
                         View Available Mentors
                     </a>
 
-                    <button type="button" class="btn" data-go="request-session">
+                    <button type="button"
+                            class="btn"
+                            data-go="request-session">
                         Request a Session
                     </button>
 
@@ -476,10 +550,9 @@
 
             </section>
 
-            <!-- ================================= -->
-            <!-- REQUEST SESSION -->
-            <!-- ================================= -->
 
+
+            <!-- REQUEST SESSION -->
             <section class="panel" id="request-session">
 
                 <div class="box">
@@ -499,473 +572,6 @@
 
             </section>
 
-            <!-- ================================= -->
-            <!-- MENTAL WELLNESS: GAMES -->
-            <!-- ================================= -->
-
-            <section class="panel" id="wellness-games">
-
-                <div class="box">
-
-                    <h2>🧠 Mental Wellness</h2>
-
-                    <p class="muted">
-                        Take an optional recreational break whenever
-                        you feel mentally tired, stressed or overwhelmed.
-                    </p>
-
-                    <h3 class="sec-title">Wellness Games</h3>
-
-                    <div class="tiles">
-
-                        <button type="button" class="tile" data-game="memory">
-
-                            <div class="ci">🃏</div>
-
-                            <h3>Memory Match</h3>
-
-                        </button>
-
-                        <button type="button" class="tile" data-game="word-search">
-
-                            <div class="ci">🔤</div>
-
-                            <h3>Word Search</h3>
-
-                        </button>
-
-                        <button type="button" class="tile" data-game="number-puzzle">
-
-                            <div class="ci">🔢</div>
-
-                            <h3>Number Puzzle</h3>
-
-                        </button>
-
-                        <button type="button" class="tile" data-game="jigsaw">
-
-                            <div class="ci">🧩</div>
-
-                            <h3>Jigsaw Puzzle</h3>
-
-                        </button>
-
-                    </div>
-
-                    <div id="game-area" class="box" style="margin-top:25px;">
-
-                        <h3>Choose a game</h3>
-
-                        <p class="muted">
-                            Select one of the games above to start a recreational activity.
-                        </p>
-
-                    </div>
-
-                    <p class="muted">
-                        These games are optional recreational activities.
-                        Game scores and playing time are not used to calculate
-                        your burnout prediction.
-                    </p>
-
-                </div>
-
-            </section>
-
-            <!-- ================================= -->
-            <!-- MENTAL WELLNESS: QUESTIONNAIRE -->
-            <!-- ================================= -->
-
-            <section class="panel" id="wellness-questionnaire">
-
-                <div class="box">
-
-                    <h2>📝 Wellness Questionnaire</h2>
-
-                    <p class="muted">
-                        Share how you have been feeling recently.
-                        Your responses can help authorized mentors
-                        understand your concerns and provide support.
-                    </p>
-
-                    <div class="tip">
-                        Your questionnaire responses are intended for
-                        wellness support. This questionnaire does not
-                        provide a medical diagnosis.
-                    </div>
-
-                    <!-- FORM WILL BE CONNECTED TO THE DATABASE -->
-                    <form class="form" id="wellness-form">
-
-                        <div class="q">
-
-                            <p>1. How would you describe your mood recently?</p>
-
-                            <div class="opts">
-
-                                <label>
-                                    <input type="radio" name="mood" value="Very good" required>
-                                    Very good
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="mood" value="Good">
-                                    Good
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="mood" value="Neutral">
-                                    Neutral
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="mood" value="Low">
-                                    Low
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="mood" value="Very low">
-                                    Very low
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                        <div class="q">
-
-                            <p>2. How often have you felt stressed?</p>
-
-                            <div class="opts">
-
-                                <label>
-                                    <input type="radio" name="stress" value="Never" required>
-                                    Never
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="stress" value="Rarely">
-                                    Rarely
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="stress" value="Sometimes">
-                                    Sometimes
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="stress" value="Often">
-                                    Often
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="stress" value="Always">
-                                    Always
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                        <div class="q">
-
-                            <p>3. How well have you been sleeping?</p>
-
-                            <div class="opts">
-
-                                <label>
-                                    <input type="radio" name="sleep" value="Very well" required>
-                                    Very well
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="sleep" value="Well">
-                                    Well
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="sleep" value="Average">
-                                    Average
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="sleep" value="Poorly">
-                                    Poorly
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="sleep" value="Very poorly">
-                                    Very poorly
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                        <div class="q">
-
-                            <p>4. How would you describe your energy level?</p>
-
-                            <div class="opts">
-
-                                <label>
-                                    <input type="radio" name="energy" value="Very high" required>
-                                    Very high
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="energy" value="High">
-                                    High
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="energy" value="Moderate">
-                                    Moderate
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="energy" value="Low">
-                                    Low
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="energy" value="Very low">
-                                    Very low
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                        <div class="q">
-
-                            <p>5. How often do you find it difficult to concentrate?</p>
-
-                            <div class="opts">
-
-                                <label>
-                                    <input type="radio" name="concentration" value="Never" required>
-                                    Never
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="concentration" value="Rarely">
-                                    Rarely
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="concentration" value="Sometimes">
-                                    Sometimes
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="concentration" value="Often">
-                                    Often
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="concentration" value="Always">
-                                    Always
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                        <div class="q">
-
-                            <p>6. How often do you feel overloaded by your work?</p>
-
-                            <div class="opts">
-
-                                <label>
-                                    <input type="radio" name="workload" value="Never" required>
-                                    Never
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="workload" value="Rarely">
-                                    Rarely
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="workload" value="Sometimes">
-                                    Sometimes
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="workload" value="Often">
-                                    Often
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="workload" value="Always">
-                                    Always
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                        <div class="q">
-
-                            <p>7. Have you lost interest in activities you usually enjoy?</p>
-
-                            <div class="opts">
-
-                                <label>
-                                    <input type="radio" name="interest" value="Not at all" required>
-                                    Not at all
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="interest" value="A little">
-                                    A little
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="interest" value="Sometimes">
-                                    Sometimes
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="interest" value="Often">
-                                    Often
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                        <div class="q">
-
-                            <p>8. Would you like to talk to a mentor?</p>
-
-                            <div class="opts">
-
-                                <label>
-                                    <input type="radio" name="mentor_interest" value="Yes" required>
-                                    Yes
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="mentor_interest" value="No">
-                                    No
-                                </label>
-
-                                <label>
-                                    <input type="radio" name="mentor_interest" value="Maybe">
-                                    Maybe
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                        <div class="q">
-
-                            <label for="wellness-comments">
-                                Additional comments (optional)
-                            </label>
-
-                            <textarea
-                                id="wellness-comments"
-                                name="comments"
-                                rows="4"
-                                placeholder="Write anything else you would like to share..."
-                            ></textarea>
-
-                        </div>
-
-                        <p class="muted">
-                            By submitting, you understand that authorized
-                            mentors may view your answers to provide support.
-                        </p>
-
-                        <button type="submit" class="btn">
-                            Submit Questionnaire
-                        </button>
-
-                    </form>
-
-                    <p class="muted">
-                        The form is currently a front-end layout. Database
-                        submission and mentor access must be connected in
-                        the backend before it can save responses.
-                    </p>
-
-                </div>
-
-            </section>
-
-            <!-- ================================= -->
-            <!-- MENTAL WELLNESS: RESULTS -->
-            <!-- ================================= -->
-
-            <section class="panel" id="wellness-results">
-
-                <div class="box">
-
-                    <h2>📋 My Wellness Results</h2>
-
-                    <p class="muted">
-                        Your submitted questionnaire responses and previous
-                        wellness records will be displayed here.
-                    </p>
-
-                    <div class="tip">
-                        Your wellness responses are separate from your
-                        burnout prediction results.
-                    </div>
-
-                    <div id="wellness-results-content">
-
-                        <p class="muted">
-                            No wellness questionnaire results are available yet.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-            <!-- ================================= -->
-            <!-- SUGGESTIONS -->
-            <!-- ================================= -->
-
-            <section class="panel" id="suggestions">
-
-                <div class="box">
-
-                    <h2>Suggestions</h2>
-
-                    <p class="muted">
-                        Suggestions based on your work habits and burnout
-                        prediction history.
-                    </p>
-
-                </div>
-
-            </section>
-
-            <!-- ================================= -->
-            <!-- NOTIFICATIONS -->
-            <!-- ================================= -->
-
-            <section class="panel" id="notifications">
-
-                <div class="box">
-
-                    <h2>Notifications</h2>
-
-                    <p class="muted">
-                        Your notifications will appear here.
-                    </p>
-
-                </div>
-
-            </section>
 
         </main>
 

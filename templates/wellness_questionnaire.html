@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Questionnaire</title>
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/js/dashboard.js" defer></script>
+
+    <style>
+        .wellness-questionnaire-page {
+            padding: 24px;
+        }
+
+        .wellness-questionnaire-page .questionnaire-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .wellness-questionnaire-page .question {
+            margin-bottom: 24px;
+        }
+
+        .wellness-questionnaire-page .question label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #302746;
+        }
+
+        .wellness-questionnaire-page select,
+        .wellness-questionnaire-page textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8d0e8;
+            border-radius: 9px;
+            background: #fff;
+            font-size: 14px;
+            color: #302746;
+            box-sizing: border-box;
+        }
+
+        .wellness-questionnaire-page select:focus,
+        .wellness-questionnaire-page textarea:focus {
+            outline: none;
+            border-color: #7952c7;
+            box-shadow: 0 0 0 3px rgba(121,82,199,0.12);
+        }
+
+        .wellness-questionnaire-page textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        /* SUCCESS AND ERROR MESSAGES */
+        .wellness-questionnaire-page .alert {
+            padding: 14px 18px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .wellness-questionnaire-page .alert-success {
+            background: #e8f7ed;
+            color: #207443;
+            border: 1px solid #b8e5c7;
+        }
+
+        .wellness-questionnaire-page .alert-danger {
+            background: #fff0f0;
+            color: #b42318;
+            border: 1px solid #f2c2c2;
+        }
+
+        /* BOTH BUTTONS */
+        .wellness-questionnaire-page .button-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .wellness-questionnaire-page .submit-btn,
+        .wellness-questionnaire-page .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #7952c7;
+            color: #ffffff;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .wellness-questionnaire-page .submit-btn:hover,
+        .wellness-questionnaire-page .back-btn:hover {
+            background: #633eaa;
+            color: #ffffff;
+        }
+
+        .wellness-questionnaire-page .required-note {
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .wellness-questionnaire-page {
+                padding: 14px;
+            }
+
+            .wellness-questionnaire-page .questionnaire-card {
+                padding: 17px;
+            }
+
+            .wellness-questionnaire-page .button-row {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="profile-mini">
+            <span class="avatar">{{ user.firstname[0]|upper }}</span>
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <small>Developer</small>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+            <a href="/dashboard" class="menu-single">
+                <span class="mi">🏠</span> Dashboard Home
+            </a>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>👤 User Profile</span>
+                    <i class="chev">›</i>
+                </button>
+                <div class="submenu">
+                    <a href="/profile/view" class="submenu-link">View Profile</a>
+                    <a href="/profile/edit" class="submenu-link">Edit Profile</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>🎯 Risk Prediction</span>
+                    <i class="chev">›</i>
+                </button>
+                <div class="submenu">
+                    <a href="/predict" class="submenu-link">Enter Work Details</a>
+                    <a href="/prediction-result" class="submenu-link">Prediction Result</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>📊 Visualization</span>
+                    <i class="chev">›</i>
+                </button>
+                <div class="submenu">
+                    <a href="/visualization" class="submenu-link">Charts &amp; Graphs</a>
+                    <a href="/history" class="submenu-link">History Table</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>🤝 Mentor Support</span>
+                    <i class="chev">›</i>
+                </button>
+                <div class="submenu">
+                    <a href="/available-mentors" class="submenu-link">Available Mentors</a>
+                    <a href="/my-session-requests" class="submenu-link">My Requests</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>🧠 Mental Wellness</span>
+                    <i class="chev">›</i>
+                </button>
+                <div class="submenu">
+                    <a href="/wellness-games" class="submenu-link">Wellness Games</a>
+                    <a href="/wellness/questionnaire" class="submenu-link active">Wellness Questionnaire</a>
+                    <a href="/wellness/results" class="submenu-link">Wellness Results</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <button type="button" class="group-head">
+                    <span>💡 Recommendations</span>
+                    <i class="chev">›</i>
+                </button>
+                <div class="submenu">
+                    <a href="/dashboard" class="submenu-link">Suggestions</a>
+                    <a href="/dashboard" class="submenu-link">Notifications</a>
+                </div>
+            </div>
+
+        </nav>
+
+        <a href="/logout" class="logout">
+            <svg width="18" height="18" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            Logout
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Wellness Questionnaire</h2>
+                <p>Take a moment to check in with yourself.</p>
+            </div>
+
+            <div class="topbar-user">
+                <span>Welcome, {{ user.firstname }}</span>
+                <span class="avatar">{{ user.firstname[0]|upper }}</span>
+            </div>
+        </header>
+
+        <section class="wellness-questionnaire-page">
+
+            <div class="questionnaire-card">
+
+                <h2>🧠 Your Mental Wellness Check-in</h2>
+
+                <p class="required-note">
+                    Please answer all the questions honestly.
+                </p>
+
+                <!-- SUCCESS MESSAGE -->
+                {% if success == "1" %}
+                <div class="alert alert-success">
+                    Your wellness questionnaire has been submitted successfully!
+                </div>
+                {% endif %}
+
+                <!-- SAVE ERROR MESSAGE -->
+                {% if error == "save" %}
+                <div class="alert alert-danger">
+                    Unable to save your questionnaire. Please try again.
+                </div>
+                {% endif %}
+
+                <!-- INVALID ANSWER MESSAGE -->
+                {% if error == "invalid" %}
+                <div class="alert alert-danger">
+                    Please select valid answers for all questions.
+                </div>
+                {% endif %}
+
+                <form method="POST" action="/wellness/questionnaire">
+
+                    <div class="question">
+                        <label for="stress">1. How often have you felt stressed recently?</label>
+                        <select id="stress" name="stress" required>
+                            <option value="">Select an answer</option>
+                            <option value="1">Never</option>
+                            <option value="2">Rarely</option>
+                            <option value="3">Sometimes</option>
+                            <option value="4">Often</option>
+                            <option value="5">Always</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label for="mood">2. How would you describe your mood lately?</label>
+                        <select id="mood" name="mood" required>
+                            <option value="">Select an answer</option>
+                            <option value="1">Very low</option>
+                            <option value="2">Low</option>
+                            <option value="3">Neutral</option>
+                            <option value="4">Good</option>
+                            <option value="5">Very good</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label for="anxiety">3. How often have you felt worried or anxious? *</label>
+                        <select id="anxiety" name="anxiety" required>
+                            <option value="">Select an answer</option>
+                            <option value="1">Never</option>
+                            <option value="2">Rarely</option>
+                            <option value="3">Sometimes</option>
+                            <option value="4">Often</option>
+                            <option value="5">Always</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label for="sleep">4. How would you rate your sleep quality?</label>
+                        <select id="sleep" name="sleep" required>
+                            <option value="">Select an answer</option>
+                            <option value="1">Very poor</option>
+                            <option value="2">Poor</option>
+                            <option value="3">Average</option>
+                            <option value="4">Good</option>
+                            <option value="5">Very good</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label for="energy">5. How often have you felt mentally or physically exhausted? *</label>
+                        <select id="energy" name="energy" required>
+                            <option value="">Select an answer</option>
+                            <option value="1">Never</option>
+                            <option value="2">Rarely</option>
+                            <option value="3">Sometimes</option>
+                            <option value="4">Often</option>
+                            <option value="5">Always</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label for="work_life_balance">6. How satisfied are you with your work-life balance?</label>
+                        <select id="work_life_balance" name="work_life_balance" required>
+                            <option value="">Select an answer</option>
+                            <option value="1">Very dissatisfied</option>
+                            <option value="2">Dissatisfied</option>
+                            <option value="3">Neutral</option>
+                            <option value="4">Satisfied</option>
+                            <option value="5">Very satisfied</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label for="concentration">7. How often have you struggled to concentrate?</label>
+                        <select id="concentration" name="concentration" required>
+                            <option value="">Select an answer</option>
+                            <option value="1">Never</option>
+                            <option value="2">Rarely</option>
+                            <option value="3">Sometimes</option>
+                            <option value="4">Often</option>
+                            <option value="5">Always</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label for="social_support">8. Do you feel you have someone to talk to when you need support? *</label>
+                        <select id="social_support" name="social_support" required>
+                            <option value="">Select an answer</option>
+                            <option value="1">Never</option>
+                            <option value="2">Rarely</option>
+                            <option value="3">Sometimes</option>
+                            <option value="4">Often</option>
+                            <option value="5">Always</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label for="work_pressure">9. How often has your workload felt overwhelming?</label>
+                        <select id="work_pressure" name="work_pressure" required>
+                            <option value="">Select an answer</option>
+                            <option value="1">Never</option>
+                            <option value="2">Rarely</option>
+                            <option value="3">Sometimes</option>
+                            <option value="4">Often</option>
+                            <option value="5">Always</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label for="overall_wellness">10. How would you rate your overall mental wellness? *</label>
+                        <select id="overall_wellness" name="overall_wellness" required>
+                            <option value="">Select an answer</option>
+                            <option value="1">Very poor</option>
+                            <option value="2">Poor</option>
+                            <option value="3">Average</option>
+                            <option value="4">Good</option>
+                            <option value="5">Very good</option>
+                        </select>
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="button-row">
+
+                        <button type="submit" class="submit-btn">
+                            Submit Questionnaire
+                        </button>
+
+                        <a href="/dashboard" class="back-btn">
+                            ← Back to Dashboard
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

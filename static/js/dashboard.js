@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', function () {
 
     try {
@@ -25,18 +26,26 @@ document.addEventListener('DOMContentLoaded', function () {
         'request-session': 'Request Session',
         suggestions: 'Suggestions',
         notifications: 'Notifications',
-
-        /* MENTAL WELLNESS */
         'wellness-games': 'Wellness Games',
         'wellness-questionnaire': 'Wellness Questionnaire',
         'wellness-results': 'Wellness Results'
     };
 
+    /* CHECK WHETHER THIS IS THE DASHBOARD PAGE */
+
+    var hasDashboardPanels = document.querySelector('.panel') !== null;
+
     /* SHOW DASHBOARD PANEL */
 
     function show(id) {
 
-        if (!titles[id]) {
+        if (!id || !titles[id]) {
+            id = 'overview';
+        }
+
+        var selectedPanel = document.getElementById(id);
+
+        if (!selectedPanel || !selectedPanel.classList.contains('panel')) {
             id = 'overview';
         }
 
@@ -88,7 +97,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (!wasOpen) {
                 group.classList.add('open');
+                button.setAttribute('aria-expanded', 'true');
+            } else {
+                button.setAttribute('aria-expanded', 'false');
             }
+
+            document.querySelectorAll('.group-head').forEach(function (otherButton) {
+                if (otherButton !== button) {
+                    otherButton.setAttribute('aria-expanded', 'false');
+                }
+            });
         });
     });
 
@@ -118,18 +136,14 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        /* WORK, SCREEN TIME AND SLEEP CHART */
-
         var lineCanvas = document.getElementById('lineChart');
 
         if (lineCanvas && !lineCanvas.dataset.chartCreated) {
 
             new Chart(lineCanvas, {
                 type: 'line',
-
                 data: {
                     labels: D.labels,
-
                     datasets: [
                         {
                             label: 'Work hours',
@@ -153,7 +167,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                     ]
                 },
-
                 options: {
                     responsive: true,
                     maintainAspectRatio: true
@@ -162,8 +175,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             lineCanvas.dataset.chartCreated = 'true';
         }
-
-        /* RISK DISTRIBUTION CHART */
 
         var riskCanvas = document.getElementById('riskChart');
 
@@ -176,7 +187,6 @@ document.addEventListener('DOMContentLoaded', function () {
             };
 
             D.risks.forEach(function (risk) {
-
                 if (counts[risk] !== undefined) {
                     counts[risk]++;
                 }
@@ -184,17 +194,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
             new Chart(riskCanvas, {
                 type: 'doughnut',
-
                 data: {
                     labels: ['Low', 'Medium', 'High'],
-
                     datasets: [{
                         data: [
                             counts.Low,
                             counts.Medium,
                             counts.High
                         ],
-
                         backgroundColor: [
                             '#3dbf9a',
                             '#f2b134',
@@ -202,7 +209,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         ]
                     }]
                 },
-
                 options: {
                     responsive: true,
                     maintainAspectRatio: true
@@ -230,16 +236,88 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    /* OPEN REQUESTED PANEL */
+    /* OPEN REQUESTED PANEL ONLY ON DASHBOARD */
 
-    var requestedPanel = new URLSearchParams(
-        window.location.search
-    ).get('panel');
+    var params = new URLSearchParams(window.location.search);
+    var requestedPanel = params.get('panel');
 
-    show(requestedPanel || 'overview');
+    if (hasDashboardPanels) {
+        show(requestedPanel || 'overview');
+    }
 
-    /* INITIALIZE CHARTS */
+    /* NOTIFICATION POP-UP */
 
-    drawCharts();
+    function showNotificationToast(message) {
+
+        var toast = document.createElement('div');
+
+        toast.className = 'notification-toast';
+
+        var content = document.createElement('div');
+        content.className = 'toast-content';
+
+        var icon = document.createElement('span');
+        icon.className = 'toast-icon';
+        icon.textContent = '🔔';
+
+        var heading = document.createElement('strong');
+        heading.textContent = 'New Notification';
+
+        var paragraph = document.createElement('p');
+        paragraph.textContent = message;
+
+        var link = document.createElement('a');
+        link.href = '/notifications';
+        link.textContent = 'View Notifications';
+
+        var close = document.createElement('button');
+        close.className = 'toast-close';
+        close.setAttribute('aria-label', 'Close');
+        close.textContent = '×';
+
+        content.appendChild(heading);
+        content.appendChild(paragraph);
+        content.appendChild(link);
+
+        toast.appendChild(icon);
+        toast.appendChild(content);
+        toast.appendChild(close);
+
+        document.body.appendChild(toast);
+
+        close.addEventListener('click', function () {
+            toast.remove();
+        });
+
+        setTimeout(function () {
+            toast.remove();
+        }, 5000);
+    }
+
+    /* SHOW POP-UP AFTER FORM SUBMISSION */
+
+    if (params.get('notification') === '1') {
+
+        showNotificationToast(
+            'Your new wellness notifications are available.'
+        );
+
+        params.delete('notification');
+
+        var remainingQuery = params.toString();
+
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname +
+            (remainingQuery ? '?' + remainingQuery : '')
+        );
+    }
+
+    /* INITIALIZE CHARTS ONLY ON DASHBOARD */
+
+    if (hasDashboardPanels) {
+        drawCharts();
+    }
 
 });

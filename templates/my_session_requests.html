@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Session Requests</title>
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/js/dashboard.js" defer></script>
+
+    <style>
+        /* Request page layout */
+        .requests-container {
+            padding: 0;
+            width: 100%;
+        }
+
+        .topbar h2 {
+            margin: 0;
+            color: #30205c;
+        }
+
+        /* Sidebar links */
+        .sidebar .menu a {
+            text-decoration: none !important;
+        }
+
+        .sidebar .menu a:hover {
+            text-decoration: none !important;
+        }
+
+        /* Request cards */
+        .request-card {
+            background: #ffffff;
+            border: 1px solid #e5e1ee;
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .request-card h3 {
+            color: #514078;
+            margin-bottom: 18px;
+            font-size: 20px;
+        }
+
+        .request-details {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .request-details p {
+            color: #555;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        /* Status */
+        .request-card .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .request-card .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .request-card .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .request-card .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Delete button */
+        .delete-button {
+            background: #7058d8;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .delete-button:hover {
+            background: #5942bd;
+        }
+
+        /* Alerts */
+        .requests-container .alert {
+            padding: 13px 16px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+        }
+
+        .requests-container .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .requests-container .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .requests-container .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Empty message */
+        .empty-message {
+            padding: 35px 20px;
+            border-radius: 12px;
+            background: #f7f4fc;
+            color: #77758a;
+            text-align: center;
+        }
+
+        .empty-message h3 {
+            margin-bottom: 10px;
+            color: #514078;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #654b9b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-dashboard {
+            display: inline-block;
+            background: #7058d8;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .back-dashboard:hover {
+            background: #5942bd;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .request-details {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .requests-container {
+                padding: 0;
+            }
+
+            .request-card {
+                padding: 18px;
+            }
+
+            .request-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="profile-mini">
+            <div class="avatar">
+                {{ user.firstname[0]|upper if user.firstname else "U" }}
+            </div>
+
+            <div>
+                <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                <small>Developer</small>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+            <a href="/dashboard" class="menu-single">
+                <span>🏠</span>
+                <span>Dashboard Home</span>
+            </a>
+
+            <div class="group">
+                <div class="group-head">
+                    <span>👤</span>
+                    <span>User Profile</span>
+                    <span>›</span>
+                </div>
+
+                <div class="submenu">
+                    <a href="/profile/view" class="submenu-link">View Profile</a>
+                    <a href="/profile/edit" class="submenu-link">Edit Profile</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <div class="group-head">
+                    <span>🎯</span>
+                    <span>Risk Prediction</span>
+                    <span>›</span>
+                </div>
+
+                <div class="submenu">
+                    <a href="/predict" class="submenu-link">Predict Burnout</a>
+                    <a href="/prediction-result" class="submenu-link">Prediction Result</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <div class="group-head">
+                    <span>📊</span>
+                    <span>Visualization</span>
+                    <span>›</span>
+                </div>
+
+                <div class="submenu">
+                    <a href="/visualization" class="submenu-link">
+                        Charts & Graphs
+                    </a>
+                
+                    <a href="/history" class="submenu-link">
+                        History Table
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mentor Support expanded -->
+            <div class="group open">
+                <div class="group-head">
+                    <span>🤝</span>
+                    <span>Mentor Support</span>
+                    <span>›</span>
+                </div>
+
+                <div class="submenu">
+                    <a href="/available-mentors" class="submenu-link">
+                        Available Mentors
+                    </a>
+
+                    <a href="/my-session-requests" class="submenu-link active">
+                        My Requests
+                    </a>
+                </div>
+            </div>
+
+            <div class="group">
+                <div class="group-head">
+                    <span>🧠</span>
+                    <span>Mental Wellness</span>
+                    <span>›</span>
+                </div>
+
+                <div class="submenu">
+                    <a href="#" class="submenu-link">Mental Wellness</a>
+                </div>
+            </div>
+
+            <div class="group">
+                <div class="group-head">
+                    <span>💡</span>
+                    <span>Recommendations</span>
+                    <span>›</span>
+                </div>
+
+                <div class="submenu">
+                    <a href="#" class="submenu-link">Recommendations</a>
+                </div>
+            </div>
+
+        </nav>
+
+        <a href="/logout" class="logout">
+            ↪ Logout
+        </a>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+
+        <header class="topbar">
+            <h2>My Session Requests</h2>
+
+            <div class="top-right">
+                <span class="hello">
+                    Welcome, {{ user.firstname }}
+                </span>
+
+                <div class="avatar">
+                    {{ user.firstname[0]|upper if user.firstname else "U" }}
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="requests-container">
+
+                {% if deleted == "1" %}
+                    <div class="alert alert-success">
+                        Session request deleted successfully.
+                    </div>
+                {% endif %}
+
+                {% if error == "not_found" %}
+                    <div class="alert alert-warning">
+                        Session request was not found.
+                    </div>
+                {% elif error == "delete" %}
+                    <div class="alert alert-danger">
+                        Unable to delete the session request. Please try again.
+                    </div>
+                {% endif %}
+
+                {% if requests %}
+
+                    {% for item in requests %}
+
+                        <div class="request-card">
+
+                            <h3>
+                                {{ item.mentor.name if item.mentor else "Mentor" }}
+                            </h3>
+
+                            <div class="request-details">
+
+                                <div>
+                                    <p>
+                                        <strong>Role:</strong>
+                                        {{ item.mentor.role if item.mentor else "Not available" }}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p>
+                                        <strong>Day:</strong>
+                                        {{ item.availability_slot.day if item.availability_slot else "Not available" }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Start Time:</strong>
+                                        {{ item.availability_slot.start_time if item.availability_slot else "Not available" }}
+                                    </p>
+
+                                    <p>
+                                        <strong>End Time:</strong>
+                                        {{ item.availability_slot.end_time if item.availability_slot else "Not available" }}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p>
+                                        <strong>Session Duration:</strong>
+                                        {{ item.availability_slot.session_duration if item.availability_slot else "Not available" }}
+                                        minutes
+                                    </p>
+
+                                    <p>
+                                        <strong>Request Date:</strong>
+                                        {{ item.requested_at.strftime("%d-%m-%Y %I:%M %p") if item.requested_at else "Not available" }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Status:</strong>
+
+                                        {% set status_value = item.status|lower %}
+
+                                        {% if status_value == "approved" %}
+                                            <span class="status status-approved">
+                                                {{ item.status }}
+                                            </span>
+                                        {% elif status_value == "rejected" %}
+                                            <span class="status status-rejected">
+                                                {{ item.status }}
+                                            </span>
+                                        {% else %}
+                                            <span class="status status-pending">
+                                                {{ item.status }}
+                                            </span>
+                                        {% endif %}
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <form
+                                action="/my-session-requests/delete/{{ item.request_id }}"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this request?');"
+                            >
+                                <button type="submit" class="delete-button">
+                                    Delete Request
+                                </button>
+                            </form>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-message">
+                        <h3>No Session Requests Yet</h3>
+                        <p>You have not requested a session with any mentor.</p>
+
+                        <a href="/available-mentors" class="back-link">
+                            View Available Mentors
+                        </a>
+                    </div>
+
+                {% endif %}
+
+                <a href="/dashboard" class="back-dashboard">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

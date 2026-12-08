@@ -12,9 +12,7 @@
           rel="stylesheet">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -23,7 +21,6 @@
             color: #333;
         }
 
-        /* SIDEBAR */
         .sidebar {
             width: 260px;
             height: 100vh;
@@ -39,25 +36,11 @@
             flex-direction: column;
         }
 
-        .brand {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+        .brand { text-align: center; margin-bottom: 30px; }
+        .brand-icon { font-size: 35px; margin-bottom: 10px; color: #c8b6ff; }
+        .brand h3 { font-size: 20px; font-weight: 700; margin-bottom: 5px; }
 
-        .brand-icon {
-            font-size: 35px;
-            margin-bottom: 10px;
-            color: #c8b6ff;
-        }
-
-        .brand h3 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-
-        .menu-link,
-        .menu-toggle {
+        .menu-link, .menu-toggle {
             display: flex;
             align-items: center;
             gap: 12px;
@@ -73,8 +56,7 @@
             text-align: left;
         }
 
-        .menu-link:hover,
-        .menu-toggle:hover {
+        .menu-link:hover, .menu-toggle:hover {
             background: rgba(255,255,255,0.12);
             color: white;
         }
@@ -85,34 +67,11 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
-        .menu-link i,
-        .menu-toggle i {
-            width: 20px;
-            text-align: center;
-        }
-
-        .menu-toggle {
-            font-weight: 600;
-            cursor: default;
-            margin-top: 2px;
-            margin-bottom: 4px;
-        }
-
-        .submenu {
-            display: block;
-            padding-left: 15px;
-            margin: 0 0 8px;
-        }
-
-        .submenu .menu-link {
-            font-size: 13px;
-            padding: 10px 12px;
-            margin-bottom: 5px;
-        }
-
-        .submenu .menu-link i {
-            font-size: 12px;
-        }
+        .menu-link i, .menu-toggle i { width: 20px; text-align: center; }
+        .menu-toggle { font-weight: 600; cursor: default; margin: 2px 0 4px; }
+        .submenu { display: block; padding-left: 15px; margin: 0 0 8px; }
+        .submenu .menu-link { font-size: 13px; padding: 10px 12px; margin-bottom: 5px; }
+        .submenu .menu-link i { font-size: 12px; }
 
         .logout-link {
             margin-top: auto;
@@ -126,74 +85,39 @@
             justify-content: center;
             gap: 10px;
             font-weight: 600;
-            text-decoration: none;
-            transition: 0.3s;
         }
 
-        .logout-link:hover {
-            background: #c93e57;
-            color: white;
-            transform: translateY(-2px);
-        }
+        .logout-link:hover { background: #c93e57; color: white; }
 
-        /* MAIN CONTENT */
-        .main-content {
-            margin-left: 260px;
-            padding: 30px;
-            min-height: 100vh;
-        }
+        .main-content { margin-left: 260px; padding: 30px; min-height: 100vh; }
 
-        .topbar {
+        .topbar, .availability-card {
             background: white;
-            padding: 18px 25px;
             border-radius: 15px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.05);
             margin-bottom: 25px;
         }
 
-        .topbar h4 {
-            margin: 0;
-            color: #302b63;
-            font-weight: 700;
-        }
+        .topbar { padding: 18px 25px; }
+        .topbar h4 { margin: 0; color: #302b63; font-weight: 700; }
 
-        /* CONTENT CARD */
-        .availability-card {
-            background: white;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-            margin-bottom: 25px;
-            width: 100%;
-        }
+        .availability-card { padding: 30px; width: 100%; }
+        .availability-card h5 { color: #302b63; font-weight: 700; margin-bottom: 25px; }
 
-        .availability-card h5 {
-            color: #302b63;
-            font-weight: 700;
-            margin-bottom: 25px;
-        }
+        .form-label { font-weight: 600; color: #444; }
 
-        .form-label {
-            font-weight: 600;
-            color: #444;
-        }
-
-        .form-control,
-        .form-select {
+        .form-control, .form-select {
             padding: 12px;
             border-radius: 10px;
             border: 1px solid #ddd;
         }
 
-        .form-control:focus,
-        .form-select:focus {
+        .form-control:focus, .form-select:focus {
             border-color: #7867d8;
             box-shadow: 0 0 0 3px rgba(120,103,216,0.15);
         }
 
-        /* BUTTONS */
-        .btn-save,
-        .btn-back {
+        .btn-save, .btn-back {
             background: #7867d8;
             color: white;
             border: none;
@@ -204,18 +128,29 @@
             display: inline-block;
         }
 
-        .btn-save:hover,
-        .btn-back:hover {
-            background: #6654c0;
+        .btn-save:hover, .btn-back:hover { background: #6654c0; color: white; }
+
+        .btn-edit {
+            background: #e8e4ff;
+            color: #51419d;
+            border: none;
+            padding: 7px 13px;
+            border-radius: 7px;
+            font-weight: 600;
+        }
+
+        .btn-edit:hover { background: #d8d0ff; }
+
+        .btn-cancel {
+            background: #777;
             color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
         }
 
-        /* TABLE */
-        .schedule-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
+        .schedule-table { width: 100%; border-collapse: collapse; }
         .schedule-table th {
             background: #302b63;
             color: white;
@@ -229,123 +164,87 @@
             vertical-align: middle;
         }
 
-        .schedule-table tbody tr:hover {
-            background: #f8f7ff;
-        }
+        .schedule-table tbody tr:hover { background: #f8f7ff; }
+        .empty-message { text-align: center; color: #777; padding: 25px !important; }
+        .footer { text-align: center; color: #999; font-size: 12px; padding: 25px 0 10px; }
 
-        .empty-message {
-            text-align: center;
-            color: #777;
-            padding: 25px !important;
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .main-content { margin-left: 0; padding: 15px; }
         }
-
-        .footer {
-            text-align: center;
-            color: #999;
-            font-size: 12px;
-            padding: 25px 0 10px;
-        }
-
     </style>
 </head>
 
 <body>
 
-<!-- SIDEBAR -->
 <div class="sidebar">
-
     <div class="brand">
-        <div class="brand-icon">
-            <i class="fas fa-user-graduate"></i>
-        </div>
+        <div class="brand-icon"><i class="fas fa-user-graduate"></i></div>
         <h3>Mentor Dashboard</h3>
     </div>
 
     <a href="/mentor/dashboard" class="menu-link">
-        <i class="fas fa-home"></i>
-        <span>Dashboard Home</span>
+        <i class="fas fa-home"></i><span>Dashboard Home</span>
     </a>
 
     <div class="menu-toggle">
-        <i class="fas fa-user-circle"></i>
-        <span>Mentor Profile</span>
+        <i class="fas fa-user-circle"></i><span>Mentor Profile</span>
     </div>
 
     <div class="submenu">
         <a href="/mentor/view-profile" class="menu-link">
-            <i class="fas fa-eye"></i>
-            <span>View Profile</span>
+            <i class="fas fa-eye"></i><span>View Profile</span>
         </a>
-
         <a href="/mentor/edit-profile" class="menu-link">
-            <i class="fas fa-edit"></i>
-            <span>Edit Profile</span>
+            <i class="fas fa-edit"></i><span>Edit Profile</span>
         </a>
     </div>
 
     <div class="menu-toggle">
-        <i class="fas fa-calendar-check"></i>
-        <span>Sessions</span>
+        <i class="fas fa-calendar-check"></i><span>Sessions</span>
     </div>
 
     <div class="submenu">
         <a href="/mentor/availability" class="menu-link active">
-            <i class="fas fa-clock"></i>
-            <span>Set Availability</span>
+            <i class="fas fa-clock"></i><span>Set Availability</span>
         </a>
-
         <a href="/mentor/requests" class="menu-link">
-            <i class="fas fa-envelope"></i>
-            <span>View Requests</span>
+            <i class="fas fa-envelope"></i><span>View Requests</span>
         </a>
-
         <a href="/mentor/questionnaires" class="menu-link">
-            <i class="fas fa-clipboard-list"></i>
-            <span>View Questionnaires</span>
+            <i class="fas fa-clipboard-list"></i><span>View Questionnaires</span>
         </a>
-
         <a href="/mentor/responses" class="menu-link">
-            <i class="fas fa-reply"></i>
-            <span>Respond to Sessions</span>
+            <i class="fas fa-reply"></i><span>Respond to Sessions</span>
         </a>
     </div>
 
     <a href="/mentor/logout" class="menu-link logout-link">
-        <i class="fas fa-sign-out-alt"></i>
-        <span>Logout</span>
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
     </a>
-
 </div>
 
-<!-- MAIN CONTENT -->
 <div class="main-content">
 
-    <!-- TOPBAR -->
     <div class="topbar">
-        <h4>
-            <i class="fas fa-clock me-2"></i>
-            Set Availability
-        </h4>
+        <h4><i class="fas fa-clock me-2"></i>Set Availability</h4>
     </div>
 
-    <!-- ADD AVAILABILITY CARD -->
-    <div class="availability-card">
+    <div class="availability-card" id="availabilityFormCard">
 
         <h5>
             <i class="fas fa-calendar-plus me-2"></i>
-            Add Available Time
+            <span id="formHeading">Add Available Time</span>
         </h5>
 
-        <form action="/mentor/availability" method="POST">
+        <form id="availabilityForm" action="/mentor/availability" method="POST">
+            <input type="hidden" name="availability_id" id="availability_id">
 
             <div class="row">
-
-                <!-- DAY -->
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Day of the Week</label>
-
-                    <select name="day" class="form-select" required>
-                        <option value="" selected disabled>Select Day</option>
+                    <select name="day" id="day" class="form-select" required>
+                        <option value="" disabled selected>Select Day</option>
                         <option value="Monday">Monday</option>
                         <option value="Tuesday">Tuesday</option>
                         <option value="Wednesday">Wednesday</option>
@@ -356,119 +255,131 @@
                     </select>
                 </div>
 
-                <!-- DURATION -->
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Session Duration</label>
-
-                    <select name="session_duration" class="form-select" required>
-                        <option value="" selected disabled>Select Duration</option>
+                    <select name="session_duration" id="session_duration" class="form-select" required>
+                        <option value="" disabled>Select Duration</option>
                         <option value="30">30 Minutes</option>
                         <option value="45">45 Minutes</option>
                         <option value="60">60 Minutes</option>
                     </select>
                 </div>
 
-                <!-- START TIME -->
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Start Time</label>
-
-                    <input type="time"
-                           name="start_time"
-                           class="form-control"
-                           required>
+                    <input type="time" name="start_time" id="start_time" class="form-control" required>
                 </div>
 
-                <!-- END TIME -->
                 <div class="col-md-6 mb-3">
                     <label class="form-label">End Time</label>
-
-                    <input type="time"
-                           name="end_time"
-                           class="form-control"
-                           required>
+                    <input type="time" name="end_time" id="end_time" class="form-control" required>
                 </div>
-
             </div>
 
             <div class="mt-3">
-                <button type="submit" class="btn-save">
-                    <i class="fas fa-save me-2"></i>
-                    Save Availability
+                <button type="submit" class="btn-save" id="submitButton">
+                    <i class="fas fa-save me-2"></i>Save Availability
+                </button>
+
+                <button type="button" class="btn-cancel ms-2" id="cancelEditButton"
+                        style="display:none;" onclick="cancelEdit()">
+                    Cancel
                 </button>
             </div>
-
         </form>
-
     </div>
 
-    <!-- AVAILABLE SCHEDULE CARD -->
     <div class="availability-card">
-
-        <h5>
-            <i class="fas fa-calendar-check me-2"></i>
-            My Available Schedule
-        </h5>
+        <h5><i class="fas fa-calendar-check me-2"></i>My Available Schedule</h5>
 
         <div class="table-responsive">
-
             <table class="schedule-table">
-
                 <thead>
                     <tr>
                         <th>Day</th>
                         <th>Start Time</th>
                         <th>End Time</th>
                         <th>Duration</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
 
                 <tbody>
-
                     {% if availability %}
-
                         {% for item in availability %}
-
                         <tr>
                             <td>{{ item.day }}</td>
                             <td>{{ item.start_time }}</td>
                             <td>{{ item.end_time }}</td>
                             <td>{{ item.session_duration }} minutes</td>
+                            <td>
+                                <button type="button" class="btn-edit"
+                                    onclick="editAvailability(
+                                        '{{ item.id }}',
+                                        '{{ item.day }}',
+                                        '{{ item.start_time }}',
+                                        '{{ item.end_time }}',
+                                        '{{ item.session_duration }}'
+                                    )">
+                                    <i class="fas fa-edit me-1"></i>Edit
+                                </button>
+                            </td>
                         </tr>
-
                         {% endfor %}
-
                     {% else %}
-
                         <tr>
-                            <td colspan="4" class="empty-message">
+                            <td colspan="5" class="empty-message">
                                 No availability added yet.
                             </td>
                         </tr>
-
                     {% endif %}
-
                 </tbody>
-
             </table>
-
         </div>
-
     </div>
 
-    <!-- BACK TO DASHBOARD BUTTON -->
     <div class="mt-4">
         <a href="/mentor/dashboard" class="btn-back">
-            <i class="fas fa-arrow-left me-2"></i>
-            Back to Dashboard
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
         </a>
     </div>
 
-    <!-- FOOTER -->
     <div class="footer">
         Developer Burnout Risk Predictor &copy; 2026
     </div>
-
 </div>
+
+<script>
+    function editAvailability(id, day, startTime, endTime, duration) {
+        document.getElementById("availability_id").value = id;
+        document.getElementById("day").value = day;
+        document.getElementById("start_time").value = startTime;
+        document.getElementById("end_time").value = endTime;
+        document.getElementById("session_duration").value = duration;
+
+        document.getElementById("formHeading").textContent = "Edit Available Time";
+        document.getElementById("submitButton").innerHTML =
+            '<i class="fas fa-save me-2"></i>Update Availability';
+
+        document.getElementById("cancelEditButton").style.display = "inline-block";
+        document.getElementById("availabilityForm").action = "/mentor/availability/update";
+
+        document.getElementById("availabilityFormCard").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    function cancelEdit() {
+        document.getElementById("availabilityForm").reset();
+        document.getElementById("availability_id").value = "";
+        document.getElementById("formHeading").textContent = "Add Available Time";
+        document.getElementById("submitButton").innerHTML =
+            '<i class="fas fa-save me-2"></i>Save Availability';
+
+        document.getElementById("cancelEditButton").style.display = "none";
+        document.getElementById("availabilityForm").action = "/mentor/availability";
+    }
+</script>
 
 </body>
 </html>

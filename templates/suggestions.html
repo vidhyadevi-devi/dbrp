@@ -6,49 +6,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Notifications - Developer Burnout Risk Predictor</title>
+    <title>Suggestions - Developer Burnout Risk Predictor</title>
 
     <!-- Common Dashboard CSS and JavaScript -->
     <link rel="stylesheet" href="{{ url_for('static', path='dashboard.css') }}">
     <script src="{{ url_for('static', path='js/dashboard.js') }}" defer></script>
 
-    <!-- Notifications Page CSS -->
     <style>
-        .notification-page-content {
+        .suggestion-page-content {
             width: 100%;
             max-width: 1500px;
             box-sizing: border-box;
         }
 
-        .notification-heading {
+        .suggestion-heading {
             margin-bottom: 22px;
         }
 
-        .notification-heading h2 {
+        .suggestion-heading h2 {
             color: var(--purple-dark);
             font-size: 25px;
             margin-bottom: 8px;
         }
 
-        .notification-heading p {
+        .suggestion-heading p {
             color: var(--muted);
             font-size: 14px;
             line-height: 1.7;
         }
 
-        .recent-notifications-title {
-            color: var(--purple-dark);
-            margin: 20px 0 18px;
-        }
-
-        .notification-list {
+        .suggestion-list {
             display: grid;
             grid-template-columns: 1fr;
             gap: 22px;
             margin-top: 18px;
         }
 
-        .notification-card {
+        .suggestion-card {
             display: flex;
             align-items: flex-start;
             gap: 18px;
@@ -60,15 +54,11 @@
             transition: 0.2s ease;
         }
 
-        .notification-card:hover {
+        .suggestion-card:hover {
             transform: translateY(-3px);
         }
 
-        .notification-card.unread {
-            border-left: 4px solid #7142b5;
-        }
-
-        .notification-icon {
+        .suggestion-icon {
             width: 46px;
             height: 46px;
             min-width: 46px;
@@ -80,58 +70,32 @@
             font-size: 23px;
         }
 
-        .notification-content {
+        .suggestion-content {
             flex: 1;
             min-width: 0;
         }
 
-        .notification-content p {
-            color: var(--text);
-            font-size: 14px;
-            line-height: 1.7;
+        .suggestion-content h3 {
+            color: var(--purple-dark);
+            font-size: 17px;
             margin-bottom: 9px;
         }
 
-        .notification-content small {
+        .suggestion-content p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .suggestion-content small {
             display: block;
             color: var(--muted);
             font-size: 12px;
-            margin-bottom: 10px;
+            margin-top: 12px;
         }
 
-        .read-status {
-            display: inline-block;
-            color: #23834c;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .notification-card.unread .read-status {
-            color: #b7791f;
-        }
-
-        .mark-read-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 21px;
-            border: none;
-            border-radius: 9px;
-            background: linear-gradient(135deg, #7142b5, #9866d2);
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
-
-        .mark-read-btn:hover {
-            background: #5945c5;
-            transform: translateY(-2px);
-        }
-
-        .notification-empty {
+        .suggestion-empty {
             padding: 35px;
             border: 1px solid var(--border);
             border-radius: 15px;
@@ -140,21 +104,21 @@
             text-align: center;
         }
 
-        .notification-empty .notification-icon {
+        .suggestion-empty .suggestion-icon {
             margin: 0 auto;
         }
 
-        .notification-empty h3 {
+        .suggestion-empty h3 {
             color: var(--purple-dark);
             margin: 15px 0 10px;
         }
 
-        .notification-empty p {
+        .suggestion-empty p {
             color: var(--muted);
             line-height: 1.7;
         }
 
-        .notification-back {
+        .suggestion-back {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -169,10 +133,17 @@
             transition: 0.2s ease;
         }
 
-        .notification-back:hover {
+        .suggestion-back:hover {
             color: #ffffff;
             background: #5945c5;
             transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .suggestion-card {
+                padding: 17px;
+                gap: 12px;
+            }
         }
     </style>
 </head>
@@ -181,7 +152,7 @@
 
 <div class="layout">
 
-    <!-- SIDEBAR: SAME STRUCTURE AS SUGGESTIONS PAGE -->
+    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
 
         <!-- USER PROFILE -->
@@ -201,7 +172,6 @@
         <!-- NAVIGATION -->
         <nav class="menu">
 
-            <!-- DASHBOARD HOME -->
             <a href="/dashboard" class="menu-single">
                 <span class="mi">🏠</span>
                 Dashboard Home
@@ -327,13 +297,13 @@
 
                 <div class="submenu">
 
-                    <a href="/suggestions" class="submenu-link">
+                    <a href="/suggestions"
+                       class="submenu-link active"
+                       aria-current="page">
                         Suggestions
                     </a>
 
-                    <a href="/notifications"
-                       class="submenu-link active"
-                       aria-current="page">
+                    <a href="/notifications" class="submenu-link">
                         Notifications
                     </a>
 
@@ -357,7 +327,7 @@
         <!-- TOPBAR -->
         <header class="topbar">
 
-            <h1>Notifications</h1>
+            <h1>Suggestions</h1>
 
             <div class="top-right">
 
@@ -376,67 +346,49 @@
         <!-- PAGE CONTENT -->
         <main class="content">
 
-            <div class="notification-page-content">
+            <div class="suggestion-page-content">
 
                 <!-- PAGE HEADING -->
-                <div class="notification-heading">
+                <div class="suggestion-heading">
 
-                    <h2>Your Notifications</h2>
+                    <h2>Your Suggestions</h2>
 
                     <p>
-                        Important reminders and updates related to
-                        your wellness activities.
+                        Helpful recommendations to improve your
+                        work habits, reduce stress and maintain
+                        a healthy work-life balance.
                     </p>
 
                 </div>
 
-                <!-- RECENT NOTIFICATIONS -->
-                <h2 class="recent-notifications-title">
-                    Recent Notifications
+                <h2 class="suggestion-heading">
+                    Recommended for You
                 </h2>
 
-                {% if notifications %}
+                {% if suggestions %}
 
-                    <div class="notification-list">
+                    <div class="suggestion-list">
 
-                        {% for notification in notifications %}
+                        {% for suggestion in suggestions %}
 
-                            <div class="notification-card {% if not notification.is_read %}unread{% endif %}">
+                            <div class="suggestion-card">
 
-                                <div class="notification-icon">
-                                    🔔
+                                <div class="suggestion-icon">
+                                    💡
                                 </div>
 
-                                <div class="notification-content">
+                                <div class="suggestion-content">
+
+                                    <h3>Wellness Suggestion</h3>
 
                                     <p>
-                                        {{ notification.notification_text }}
+                                        {{ suggestion.suggestion_text }}
                                     </p>
 
-                                    <small>
-                                        {{ notification.created_at.strftime("%d-%m-%Y %I:%M %p")
-                                           if notification.created_at else "" }}
-                                    </small>
-
-                                    <span class="read-status">
-                                        {% if notification.is_read %}
-                                            Read
-                                        {% else %}
-                                            Unread
-                                        {% endif %}
-                                    </span>
-
-                                    {% if not notification.is_read %}
-
-                                        <form method="POST"
-                                              action="/notifications/mark-read/{{ notification.notification_id }}">
-
-                                            <button type="submit" class="mark-read-btn">
-                                                Mark as Read
-                                            </button>
-
-                                        </form>
-
+                                    {% if suggestion.created_at %}
+                                        <small>
+                                            {{ suggestion.created_at.strftime("%d-%m-%Y %I:%M %p") }}
+                                        </small>
                                     {% endif %}
 
                                 </div>
@@ -449,26 +401,25 @@
 
                 {% else %}
 
-                    <!-- EMPTY NOTIFICATIONS -->
-                    <div class="notification-empty">
+                    <div class="suggestion-empty">
 
-                        <div class="notification-icon">
-                            🔔
+                        <div class="suggestion-icon">
+                            💡
                         </div>
 
-                        <h3>No Notifications</h3>
+                        <h3>No Suggestions Available</h3>
 
                         <p>
-                            You don't have any notifications at the moment.
-                            New updates and reminders will appear here.
+                            You don't have any suggestions at the moment.
+                            Complete a burnout risk prediction or wellness
+                            questionnaire to receive recommendations.
                         </p>
 
                     </div>
 
                 {% endif %}
 
-                <!-- BACK TO DASHBOARD -->
-                <a href="/dashboard" class="notification-back">
+                <a href="/dashboard" class="suggestion-back">
                     ← Back to Dashboard
                 </a>
 

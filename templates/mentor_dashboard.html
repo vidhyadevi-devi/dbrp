@@ -341,48 +341,51 @@
 
     <div class="row g-4">
 
+        <!-- Mentor Profile -->
         <div class="col-md-6 col-xl-3">
             <div class="stat-card">
                 <div class="stat-icon purple">
                     <i class="fas fa-user"></i>
                 </div>
-                <h3>1</h3>
+                <h3>{{ profile_count }}</h3>
                 <p>Mentor Profile</p>
             </div>
         </div>
-
+    
+        <!-- Session Requests -->
         <div class="col-md-6 col-xl-3">
             <div class="stat-card">
                 <div class="stat-icon blue">
                     <i class="fas fa-calendar"></i>
                 </div>
-                <h3>0</h3>
+                <h3>{{ request_count }}</h3>
                 <p>Session Requests</p>
             </div>
         </div>
-
+    
+        <!-- Sessions Responded -->
         <div class="col-md-6 col-xl-3">
             <div class="stat-card">
                 <div class="stat-icon green">
                     <i class="fas fa-check-circle"></i>
                 </div>
-                <h3>0</h3>
+                <h3>{{ responded_count }}</h3>
                 <p>Sessions Responded</p>
             </div>
         </div>
-
+    
+        <!-- Availability Status -->
         <div class="col-md-6 col-xl-3">
             <div class="stat-card">
                 <div class="stat-icon orange">
                     <i class="fas fa-clock"></i>
                 </div>
-                <h3>--</h3>
+                <h3>{{ availability_status }}</h3>
                 <p>Availability Status</p>
             </div>
         </div>
-
-    </div>
-
+    
+    
     <h4 class="section-title">
         <i class="fas fa-bolt me-2"></i>
         Quick Actions
